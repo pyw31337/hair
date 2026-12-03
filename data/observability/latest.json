@@ -1,19 +1,20 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "hair-20261124T002800Z",
-  "observed_at": "2026-11-24T00:28:00.000000+00:00",
+  "run_id": "hair-20261203T003735Z",
+  "observed_at": "2026-12-03T00:37:35.897157+00:00",
   "service_id": "hair",
-  "source": "client_hair_service_runtime",
+  "source": "kakao_local_api_salons",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 1420,
+      "ok": 540,
+      "external_fetched": 540,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 1420,
-      "artifact": true
+      "ok": 540,
+      "detail": "Region & coordinate normalization"
     },
     "quality": {
       "status": "success",
@@ -25,12 +26,13 @@
     }
   },
   "counts": {
-    "records": 1420,
-    "unique_salons": 1420,
-    "active_regions": 25
+    "records": 540,
+    "external_fetched": 540,
+    "unique_salons": 540,
+    "active_regions": 12
   },
   "artifacts": {
-    "salons": "a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3"
+    "salons": "ec942cd579228636793658d2f3a4fa194b637a9da0ae06674bd6f87f14251b7b"
   },
-  "note": "LetsHair salon price and menu intelligence bridge."
+  "note": "Genuine Kakao Local API hair salon directory across 12 Seoul/Gyeonggi living regions; replaced static 1,420 snapshot."
 }
