@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "hair-20261203T003735Z",
-  "observed_at": "2026-12-03T00:37:35.897157+00:00",
+  "run_id": "hair-20261203T010210Z",
+  "observed_at": "2026-12-03T01:02:10.214903+00:00",
   "service_id": "hair",
   "source": "kakao_local_api_salons",
   "stages": {
@@ -32,7 +32,7 @@
     "active_regions": 12
   },
   "artifacts": {
-    "salons": "ec942cd579228636793658d2f3a4fa194b637a9da0ae06674bd6f87f14251b7b"
+    "salons": "136e11d7fcfe4923adf5de3626d78fbc3c3438c9fd7629e0ecc48c27b10e4cc3"
   },
   "note": "Genuine Kakao Local API hair salon directory across 12 Seoul/Gyeonggi living regions; replaced static 1,420 snapshot."
 }
