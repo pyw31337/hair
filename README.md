@@ -56,7 +56,9 @@ jhair/
 
 ## 🚀 기술 스택
 - **Frontend**: Vanilla JavaScript (ES6+), HTML5, CSS3 Grid/Flexbox, jQuery, PWA
-- **Database & Realtime**: Firebase Cloud Firestore
+- **Database & Realtime**: Firebase Cloud Firestore — 전용 프로젝트 `letshair-app`(무료 Spark, asia-northeast3).
+  2026-12-09 옛 `metro-live-2918e`(캘린더·라임리 통합)에서 분리했다. Firestore 구조는 `hairShops/{shopId}`
+  문서와 하위 `reservations`, `holidays` 컬렉션뿐이다.
 - **Deployment**: GitHub Pages, GitHub Actions CI/CD
 - **Share**: Kakao JavaScript SDK, Web Share API
 
