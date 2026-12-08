@@ -242,12 +242,12 @@ input, button, select, textarea { font-family: inherit; }
 .backdrop .time-main { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .backdrop .time-hour { font-size: 1.1rem; font-weight: 800; color: #1e1b20; }
 .backdrop .time.reserved .time-hour { color: #9e959f; }
-.backdrop .time-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.backdrop .time-badge { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
 .backdrop .time-badge.open { background: rgba(243, 83, 129, 0.12); color: #f35381; }
 .backdrop .time-badge.closed { background: #ebe5eb; color: #8e8590; }
 .backdrop .time-action-pill { margin-top: 8px; font-size: 0.78rem; font-weight: 800; color: #f35381; }
 .backdrop .time-sub { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.76rem; color: #6b636d; }
-.backdrop .time-style-tag { background: #eae3ea; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 0.7rem; }
+.backdrop .time-style-tag { display:inline-flex; align-items:center; justify-content:center; line-height:1; background: #eae3ea; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 0.7rem; }
 .btn_cancel_quick { border: 0; background: #fee2e2; color: #ef4444; border-radius: 4px; padding: 2px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
 @media screen and (max-width: 640px) {
     .backdrop { left: 0; right: 0; bottom: 0; transform: none; width: 100%; border-radius: 26px 26px 0 0; padding: 20px 18px calc(var(--lh-safe-bottom, 0px) + 24px); max-height: 82dvh; }
@@ -394,6 +394,8 @@ th:last-child, td:last-child {border-right:0;}
     margin-bottom: 8px;
 }
 .card .discount {
+  justify-content:center;
+  line-height:1;
     display: inline-flex;
     align-items: center;
     gap: 6px;
