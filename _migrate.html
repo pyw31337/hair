@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>렛츠헤어 Firestore 이관 (metro-live-2918e → letshair-app)</title>
+</head>
+<body style="font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:24px;white-space:pre-wrap;background:#fff;color:#111">
+<h2>렛츠헤어 Firestore 이관</h2>
+<p>metro-live-2918e 의 <code>hairShops</code>(하위 <code>reservations</code>·<code>holidays</code> 포함)를 letshair-app 으로 복사합니다.<br>
+<code>?dry=1</code> 이면 읽기만 합니다.</p>
+<pre id="out"></pre>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script>
+const SRC = {
+  apiKey: "AIzaSyAEtPNOA2IxUwEt62SSEG1FKdv1g2pQVMI",
+  authDomain: "metro-live-2918e.firebaseapp.com",
+  projectId: "metro-live-2918e",
+  storageBucket: "metro-live-2918e.firebasestorage.app",
+  messagingSenderId: "154827314076",
+  appId: "1:154827314076:web:9cf0148e89914033c5ee59"
+};
+const DST = {
+  apiKey: "AIzaSyA_Y8q3Uk6PTq8_RxEIcpxRVBIGVgyAsUU",
+  authDomain: "letshair-app.firebaseapp.com",
+  projectId: "letshair-app",
+  storageBucket: "letshair-app.firebasestorage.app",
+  messagingSenderId: "430892627945",
+  appId: "1:430892627945:web:6873b62824f440c1ccbd78"
+};
+const out = document.getElementById('out');
+const log = (m) => { out.textContent += m + "\n"; document.title = "이관 " + m.slice(0, 40); };
+const dry = new URLSearchParams(location.search).get('dry') === '1';
+
+(async () => {
+  log('mode: ' + (dry ? 'DRY RUN (읽기만)' : 'COPY'));
+  const srcApp = firebase.initializeApp(SRC, 'src');
+  const dstApp = firebase.initializeApp(DST, 'dst');
+  const sdb = srcApp.firestore();
+  const ddb = dstApp.firestore();
+  let shopsN = 0, subN = 0;
+  try {
+    const shops = await sdb.collection('hairShops').get();
+    log('원본 hairShops 문서: ' + shops.size + '건');
+    for (const doc of shops.docs) {
+      const data = doc.data();
+      log(' · shop "' + doc.id + '" 필드: ' + Object.keys(data).join(', '));
+      if (!dry) {
+        await ddb.collection('hairShops').doc(doc.id).set(data);
+        shopsN++;
+      }
+      for (const c of ['reservations', 'holidays']) {
+        const snap = await doc.ref.collection(c).get();
+        log('    - ' + c + ': ' + snap.size + '건');
+        if (!dry) {
+          for (const d of snap.docs) {
+            await ddb.collection('hairShops').doc(doc.id).collection(c).doc(d.id).set(d.data());
+            subN++;
+          }
+        }
+      }
+    }
+    if (!dry) {
+      const check = await ddb.collection('hairShops').get();
+      log('확인: 새 프로젝트 hairShops ' + check.size + '건');
+      let subCheck = 0;
+      for (const doc of check.docs) {
+        for (const c of ['reservations', 'holidays']) {
+          const s = await ddb.collection('hairShops').doc(doc.id).collection(c).get();
+          subCheck += s.size;
+        }
+      }
+      log('확인: 새 프로젝트 하위 documents ' + subCheck + '건');
+    }
+    log('DONE 복사 shop ' + shopsN + ' / 하위 ' + subN);
+    document.title = 'DONE ' + shopsN + '/' + subN;
+  } catch (e) {
+    log('ERROR ' + (e && e.code ? e.code + ' — ' : '') + (e && e.message ? e.message : String(e)));
+    document.title = 'ERROR ' + (e && e.code ? e.code : '');
+  }
+})();
+</script>
+</body>
+</html>
