@@ -568,3 +568,12 @@ textarea.inbox {
 
     .inbox {font-size:1rem;}
 }
+
+/* 가상 뷰 안내 — 본문에 펼쳐 두지 않고 접어 둔다 */
+.catalog-footnote.fineprint { margin-top: 10px; }
+.catalog-footnote.fineprint summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; letter-spacing: .04em; color: var(--muted, #8b8b8b); }
+.catalog-footnote.fineprint summary::-webkit-details-marker { display: none; }
+.catalog-footnote.fineprint summary::after { content: "＋"; font-size: 11px; }
+.catalog-footnote.fineprint[open] summary::after { content: "－"; }
+.catalog-footnote.fineprint > p { margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted, #8b8b8b); max-width: 70ch; }
