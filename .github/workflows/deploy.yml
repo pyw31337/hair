@@ -28,10 +28,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Build public site (exclude server code, scripts and docs)
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude '*.php' --exclude '*.py' --exclude '*.sql' --exclude '*.md' \
+            --exclude 'scripts/' --exclude 'docs/' --exclude 'tests/' \
+            --exclude 'firestore.rules' --exclude 'firebase.json' --exclude '.firebaserc'
+          test ! -e _site/admin.php
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

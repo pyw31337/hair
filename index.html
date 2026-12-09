@@ -1783,6 +1783,7 @@
     <!-- Firebase SDK (v10 compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 
     <!-- jQuery & Kakao SDK -->
     <script src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
@@ -1964,7 +1965,6 @@
         endHour: 20,
         holidayText: '매월 첫째주 / 셋째주 일요일 휴무',
         holidayRule: '1_3_sun', // 1,3주 일요일
-        adminPw: 'drem0428',
         notice: '영업시간 12:00 ~ 20:00 (인터넷 예약 후 방문 시 10% 결제 할인)',
         styles: ['커트', '염색', '파마', '기타']
     };
@@ -1992,10 +1992,10 @@
             listenReservations();
             listenHolidays();
         }, (err) => {
-            console.warn('Firestore shop sync fallback to local:', err);
+            console.warn('Firestore shop sync error:', err);
             currentShop = { ...DEFAULT_SHOP_DATA, id: currentShopId };
             updateShopUI();
-            fallbackLocalLoad();
+            showSyncError();
         });
     }
 
@@ -2049,8 +2049,12 @@
     function listenReservations() {
         if (unsubReservations) unsubReservations();
 
-        const resCol = db.collection('hairShops').doc(currentShopId).collection('reservations');
+        // 방문자는 공개 슬롯(날짜·시간·시술·이름 첫 글자)만 구독하고,
+        // 이름·연락처가 담긴 reservations 는 관리자 인증 후에만 구독합니다.
+        const shopRef = db.collection('hairShops').doc(currentShopId);
+        const resCol = isAdmin ? shopRef.collection('reservations') : shopRef.collection('slots');
         unsubReservations = resCol.onSnapshot((snapshot) => {
+            hideSyncError();
             liveReservations = [];
             snapshot.forEach((doc) => {
                 liveReservations.push({ id: doc.id, ...doc.data() });
@@ -2060,7 +2064,7 @@
             if (isAdmin) calculateMonthlyStats();
         }, (err) => {
             console.error('Reservation sync error:', err);
-            fallbackLocalLoad();
+            showSyncError();
         });
     }
 
@@ -2090,19 +2094,58 @@
     }
 
     // Fallback Local Storage
-    function fallbackLocalLoad() {
-        const localKey = `jhair_res_${currentShopId}`;
-        const stored = localStorage.getItem(localKey);
-        if (stored) {
-            try { liveReservations = JSON.parse(stored); } catch(e) {}
+    // 예약 현황 동기화 실패 안내 (로컬 임시 저장으로 대체하지 않습니다)
+    function showSyncError() {
+        let bar = document.getElementById('syncErrorBar');
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'syncErrorBar';
+            bar.setAttribute('role', 'alert');
+            bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#2e2632;color:#fff;font-size:0.875rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18);word-break:keep-all;';
+            bar.innerHTML = '<span style="flex:1 1 180px;min-width:0;">예약 현황을 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.</span><button type="button" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#2e2632;font-weight:700;">다시 시도</button>';
+            bar.querySelector('button').addEventListener('click', () => location.reload());
+            document.body.appendChild(bar);
         }
-        renderCalendars();
+        bar.style.display = 'flex';
     }
-
-    function saveFallbackLocal() {
-        const localKey = `jhair_res_${currentShopId}`;
-        localStorage.setItem(localKey, JSON.stringify(liveReservations));
+    function hideSyncError() {
+        const bar = document.getElementById('syncErrorBar');
+        if (bar) bar.style.display = 'none';
     }
+    // onclick 문자열 안에 넣는 값 이스케이프 (따옴표·태그 주입 방지)
+    function jsq(value) {
+        return String(value == null ? '' : value).replace(/[\\'"<>&\n\r]/g, (c) => '\\x' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+    }
+    function withTimeout(promise, ms) {
+        return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
+    }
+    function bytesToB64(buf) {
+        return btoa(String.fromCharCode(...new Uint8Array(buf)));
+    }
+    async function sha256B64(text) {
+        return bytesToB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+    }
+    // 보안 규칙의 hashing.sha256().toBase64() 와 같은 URL-safe base64
+    async function cancelHashFor(id, last4) {
+        return (await sha256B64(`${id}:${last4}`)).replace(/\+/g, '-').replace(/\//g, '_');
+    }
+    function randomSaltB64() {
+        const a = new Uint8Array(16);
+        crypto.getRandomValues(a);
+        return bytesToB64(a);
+    }
+    const ADMIN_HASH_ALGO = 'pbkdf2-sha256-150000';
+    async function hashAdminPassword(pw, saltB64) {
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+        const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 150000 }, key, 256);
+        return bytesToB64(bits);
+    }
+    // 매장 관리자 계정(Firebase Auth 이메일/비밀번호 방식). 실제 메일함이 아닌 로그인 식별자입니다.
+    function adminEmailFor(shopId) {
+        return `${shopId}-admin@letshair.app`;
+    }
+    const hasAuth = () => typeof firebase !== 'undefined' && typeof firebase.auth === 'function';
 
     // -------------------------------------------------------------
     // Calendar Helpers & Rules
@@ -2356,7 +2399,7 @@
                 }
                 for (let h = startH; h < endH; h++) {
                     const match = activeRes.find((r) => r.reserve_date === dateStr && Number(r.reserve_time) === h);
-                    if (match) html += `<div class="time reserved" onclick="popup_cancel('${currentYear}','${currentMonth}','${day}','${yoil}','${h}','${match.name || ''}','${match.style || ''}','${match.id}')">${h}시 <button type="button"><span class="del">예약</span>마감</button></div>`;
+                    if (match) html += `<div class="time reserved" onclick="popup_cancel('${currentYear}','${currentMonth}','${day}','${yoil}','${h}','${jsq(match.name)}','${jsq(match.style)}','${jsq(match.id)}')">${h}시 <button type="button"><span class="del">예약</span>마감</button></div>`;
                     else if (isToday && h <= currentHour) html += `<div class="time reserved">${h}시 <button type="button"><span class="del">예약</span>마감</button></div>`;
                     else html += `<div class="time" onclick="popup_reserve('${currentYear}','${currentMonth}','${day}','${yoil}','${h}')">${h}시 <button type="button">예약<span class="del">하기</span></button></div>`;
                 }
@@ -2826,7 +2869,7 @@
                     <div class="time-sub">
                         <span class="time-style-tag">${escapeHtml(match.style || '시술')}</span>
                         <span class="time-customer">${escapeHtml(displayName || '')}</span>
-                        <button type="button" class="btn_cancel_quick" onclick="popup_cancel('${year}','${month}','${String(day).padStart(2, '0')}','${yoil}','${h}','${match.name || ''}','${match.style || ''}','${match.id}')">취소</button>
+                        <button type="button" class="btn_cancel_quick" onclick="popup_cancel('${year}','${month}','${String(day).padStart(2, '0')}','${yoil}','${h}','${jsq(match.name)}','${jsq(match.style)}','${jsq(match.id)}')">취소</button>
                     </div>
                 </div>`;
             } else if (date === todayStr && h <= currentHour) {
@@ -3794,15 +3837,86 @@
         $('#apw').val('');
     }
 
-    function handleAdminLogin(e) {
+    // 관리자 인증
+    // 1) Firebase Auth 매장 관리자 계정으로 로그인(콘솔에서 이메일/비밀번호 로그인을 켠 뒤부터 동작)
+    // 2) 아직 계정이 없으면 비공개 문서(private/admin)의 해시로 확인하고, 가능하면 같은 비밀번호로 계정을 만들어 둡니다.
+    // 3) 예전 방식(매장 문서의 평문 비밀번호)이 남아 있으면 첫 로그인 때 해시로 옮기고 평문을 지웁니다.
+    async function verifyStoredAdminPassword(pw) {
+        const shopRef = db.collection('hairShops').doc(currentShopId);
+        try {
+            const priv = await withTimeout(shopRef.collection('private').doc('admin').get(), 12000);
+            if (priv.exists) {
+                const d = priv.data() || {};
+                if (!d.pwHash || !d.salt) return false;
+                return (await hashAdminPassword(pw, d.salt)) === d.pwHash;
+            }
+        } catch (err) {
+            // 보안 규칙 적용 후에는 이 문서를 읽을 수 없습니다(정상). Firebase Auth 경로만 사용합니다.
+            return false;
+        }
+        try {
+            const snap = await withTimeout(shopRef.get(), 12000);
+            const legacy = snap.exists ? (snap.data() || {}).adminPw : null;
+            if (legacy && legacy === pw) {
+                const salt = randomSaltB64();
+                await shopRef.collection('private').doc('admin').set({
+                    pwHash: await hashAdminPassword(pw, salt),
+                    salt,
+                    algo: ADMIN_HASH_ALGO,
+                    migratedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                await shopRef.update({ adminPw: firebase.firestore.FieldValue.delete() });
+                return true;
+            }
+        } catch (err) {
+            console.warn('Admin password migration skipped:', err);
+        }
+        return false;
+    }
+
+    async function handleAdminLogin(e) {
         e.preventDefault();
         const pw = $('#apw').val().trim();
-        const correctPw = (currentShop && currentShop.adminPw) || 'drem0428';
-
-        if (pw === correctPw) {
+        if (!pw) return;
+        const btn = $('#formAdmin button[type="submit"]');
+        btn.prop('disabled', true);
+        let ok = false;
+        let authReady = false;
+        try {
+            if (hasAuth()) {
+                try {
+                    await withTimeout(firebase.auth().signInWithEmailAndPassword(adminEmailFor(currentShopId), pw), 12000);
+                    ok = true;
+                    authReady = true;
+                } catch (authErr) {
+                    if (authErr && authErr.code === 'timeout') throw authErr;
+                }
+            }
+            if (!ok) {
+                ok = await verifyStoredAdminPassword(pw);
+                if (ok && hasAuth()) {
+                    try {
+                        await withTimeout(firebase.auth().createUserWithEmailAndPassword(adminEmailFor(currentShopId), pw), 12000);
+                        authReady = true;
+                    } catch (createErr) { /* 이메일/비밀번호 로그인이 꺼져 있으면 다음에 다시 시도합니다 */ }
+                }
+            }
+        } catch (err) {
+            btn.prop('disabled', false);
+            alert('네트워크가 불안정해 관리자 인증을 마치지 못했습니다. 잠시 후 다시 시도해 주세요.');
+            return;
+        }
+        btn.prop('disabled', false);
+        if (ok) {
             isAdmin = true;
+            $('#apw').val('');
+            if (currentShop && currentShop.adminPw) {
+                db.collection('hairShops').doc(currentShopId).update({ adminPw: firebase.firestore.FieldValue.delete() }).catch(() => {});
+                delete currentShop.adminPw;
+            }
             menuclose();
             updateShopUI();
+            listenReservations();
             calculateMonthlyStats();
             alert(`[${currentShop.name}] 관리자로 인증되었습니다.`);
             renderCalendars();
@@ -3814,6 +3928,8 @@
 
     function logoutAdmin() {
         isAdmin = false;
+        if (hasAuth()) firebase.auth().signOut().catch(() => {});
+        listenReservations();
         updateShopUI();
         renderCalendars();
         if (selectedDate) loadDropSchedule(selectedDate, selectedYoil);
@@ -3962,6 +4078,15 @@
             return;
         }
 
+        if (!navigator.onLine) {
+            alert('인터넷 연결이 끊겨 예약을 보낼 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.');
+            return;
+        }
+
+        const shopRef = db.collection('hairShops').doc(currentShopId);
+        const resRef = shopRef.collection('reservations').doc();
+        const slotRef = shopRef.collection('slots').doc(resRef.id);
+        const last4 = tel.replace(/[^0-9]/g, '').slice(-4);
         const newDoc = {
             name: name,
             tel: tel,
@@ -3970,24 +4095,39 @@
             reserve_date: dateStr,
             reserve_time: hour,
             trash: 0,
+            cancelHash: await cancelHashFor(resRef.id, last4),
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             createdDate: getTodayStr()
         };
+        const slotDoc = {
+            name: name.charAt(0),
+            style: styles.join(' '),
+            reserve_date: dateStr,
+            reserve_time: hour,
+            trash: 0,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
 
+        const submitBtn = $('#formReserve button[type="submit"]');
+        submitBtn.prop('disabled', true);
         try {
-            await db.collection('hairShops').doc(currentShopId).collection('reservations').add(newDoc);
-            alert(`예약이 성공적으로 완료되었습니다!\n${dateStr} ${hour}시 (${styles.join(', ')})`);
+            const batch = db.batch();
+            batch.set(resRef, newDoc);
+            batch.set(slotRef, slotDoc);
+            await withTimeout(batch.commit(), 15000);
+            alert(`예약이 완료되었습니다. ${dateStr} ${hour}시 (${styles.join(', ')})`);
             closeModal();
             $('#formReserve')[0].reset();
         } catch(err) {
             console.error('Reservation add error:', err);
-            // Fallback
-            newDoc.id = Date.now().toString();
-            liveReservations.push(newDoc);
-            saveFallbackLocal();
-            alert('예약이 접수되었습니다.');
-            closeModal();
-            renderCalendars();
+            const shopTel = (currentShop && currentShop.tel) || '';
+            if (err && err.code === 'timeout') {
+                alert(`응답이 늦어 예약 확정 여부를 확인하지 못했습니다. 잠시 후 달력에서 예약 여부를 확인하시거나 매장(${shopTel})으로 전화해 주세요.`);
+            } else {
+                alert(`예약이 전송되지 않았습니다. 다시 시도하시거나 매장(${shopTel})으로 전화해 주세요.`);
+            }
+        } finally {
+            submitBtn.prop('disabled', false);
         }
     }
 
@@ -4005,43 +4145,49 @@
             return;
         }
 
-        const cleanTel = (match.tel || '').replace(/[^0-9]/g, '');
-        const last4 = cleanTel.slice(-4);
-        const correctAdminPw = (currentShop && currentShop.adminPw) || 'drem0428';
+        const shopRef = db.collection('hairShops').doc(currentShopId);
+        const resRef = shopRef.collection('reservations').doc(id);
+        const slotRef = shopRef.collection('slots').doc(id);
+        const update = { trash: 1, cancelledAt: firebase.firestore.FieldValue.serverTimestamp() };
+        const resUpdate = { ...update };
 
-        if (pw === last4 || pw === correctAdminPw || isAdmin) {
-            try {
-                await db.collection('hairShops').doc(currentShopId).collection('reservations').doc(id).update({
-                    trash: 1,
-                    cancelledAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                alert('예약이 정상적으로 취소되었습니다.');
-                closeModal();
-            } catch(err) {
-                console.error('Cancel error:', err);
-                match.trash = 1;
-                saveFallbackLocal();
-                alert('예약이 취소되었습니다.');
-                closeModal();
-                renderCalendars();
+        if (!isAdmin) {
+            if (!/^[0-9]{4}$/.test(pw)) {
+                alert('휴대폰 뒷번호 4자리를 숫자로 입력해 주세요.');
+                return;
             }
-        } else {
-            alert('비밀번호(휴대폰 뒷번호 4자리)가 일치하지 않습니다.');
+            // 보안 규칙 적용 전에는 여기서 확인하고, 적용 후에는 규칙이 같은 값을 검증합니다.
+            let verified = null;
+            try {
+                const snap = await withTimeout(resRef.get(), 10000);
+                if (snap.exists) {
+                    const d = snap.data() || {};
+                    verified = d.cancelHash ? (await cancelHashFor(id, pw)) === d.cancelHash
+                        : String(d.tel || '').replace(/[^0-9]/g, '').slice(-4) === pw;
+                }
+            } catch (readErr) { verified = null; }
+            if (verified === false) {
+                alert('휴대폰 뒷번호 4자리가 일치하지 않습니다.');
+                return;
+            }
+            resUpdate.cancelProof = pw;
         }
-    }
 
-    // -------------------------------------------------------------
-    // New Shop Modal & Creation
-    // -------------------------------------------------------------
-    function openNewShopModal() {
-        closeBackdrop();
-        closeModal();
-        menuclose();
-        $('#modalNewShop').css('display', 'grid');
-    }
-
-    function closeNewShopModal() {
-        $('#modalNewShop').hide();
+        try {
+            const batch = db.batch();
+            batch.update(resRef, resUpdate);
+            batch.update(slotRef, update);
+            await withTimeout(batch.commit(), 15000);
+            alert('예약이 취소되었습니다.');
+            closeModal();
+        } catch(err) {
+            console.error('Cancel error:', err);
+            if (err && err.code === 'permission-denied') {
+                alert('휴대폰 뒷번호 4자리가 일치하지 않습니다.');
+            } else {
+                alert('예약을 취소하지 못했습니다. 잠시 후 다시 시도하시거나 매장으로 전화해 주세요.');
+            }
+        }
     }
 
     async function handleCreateShop(e) {
@@ -4063,7 +4209,6 @@
             name: shopName,
             title: shopName,
             tel: shopTel,
-            adminPw: adminPw,
             hoursText: hours,
             startHour: 11,
             endHour: 20,
@@ -4075,8 +4220,23 @@
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         };
 
+        if (!adminPw || adminPw.length < 6) {
+            alert('관리자 비밀번호는 6자 이상으로 정해 주세요.');
+            return;
+        }
         try {
-            await db.collection('hairShops').doc(shopId).set(shopData);
+            const shopRef = db.collection('hairShops').doc(shopId);
+            const existing = await withTimeout(shopRef.get(), 12000);
+            if (existing.exists) {
+                alert('이미 사용 중인 매장 아이디입니다. 다른 아이디를 입력해 주세요.');
+                return;
+            }
+            await withTimeout(shopRef.set(shopData), 15000);
+            const salt = randomSaltB64();
+            await withTimeout(shopRef.collection('private').doc('admin').set({ pwHash: await hashAdminPassword(adminPw, salt), salt, algo: ADMIN_HASH_ALGO }), 15000);
+            if (hasAuth()) {
+                try { await withTimeout(firebase.auth().createUserWithEmailAndPassword(adminEmailFor(shopId), adminPw), 12000); } catch (authErr) { /* 콘솔 설정 전이면 첫 관리자 로그인 때 다시 시도 */ }
+            }
             alert(`축하합니다! [${shopName}] 전용 예약시스템이 개설되었습니다.\n새 매장 주소로 이동합니다.`);
             window.location.href = `?shop=${shopId}`;
         } catch(err) {
@@ -4162,10 +4322,6 @@
         const urlParams = new URLSearchParams(location.search);
         if (urlParams.has('testYear')) currentYear = Number(urlParams.get('testYear'));
         if (urlParams.has('testMonth')) currentMonth = Number(urlParams.get('testMonth'));
-        if (urlParams.has('testAdmin')) {
-            isAdmin = true;
-            updateShopUI();
-        }
         if (urlParams.has('testView')) viewmode(Number(urlParams.get('testView')));
         renderCalendars();
 

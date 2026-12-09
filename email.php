@@ -10,7 +10,7 @@ if (!defined('MAIL_RECIPIENT')) {
     }
 }
 
-$recipient = defined('MAIL_RECIPIENT') ? MAIL_RECIPIENT : 'pyw213@naver.com';
+$recipient = defined('MAIL_RECIPIENT') ? MAIL_RECIPIENT : '';
 $mail_from = defined('MAIL_FROM') ? MAIL_FROM : 'reservation@jhairs.com';
 $base_url = defined('SITE_URL') ? SITE_URL : 'http://pyw31337.dothome.co.kr/reservation/jhair/';
 
@@ -79,4 +79,6 @@ $headers = [
     'X-Mailer: PHP/' . phpversion()
 ];
 
-@mail($recipient, $subject, $mail_body, implode("\r\n", $headers));
+if ($recipient !== '') {
+    @mail($recipient, $subject, $mail_body, implode("\r\n", $headers));
+}
