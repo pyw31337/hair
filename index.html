@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="hair">
 <head>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=search3"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, user-scalable=yes"/>
     <meta name="google" content="notranslate">
@@ -96,6 +95,10 @@
             box-shadow: none !important;
             transition: background-color 0.16s ease, transform 0.16s ease;
         }
+        /* 제이헤어 단일 매장: 헤더 오른쪽 끝에는 메뉴 버튼만 둡니다. */
+        .tenant-nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .tenant-menu { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+        .tenant-menu:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
         .tenant-menu:hover {
             background-color: rgba(255, 255, 255, 0.18) !important;
             transform: scale(1.05);
@@ -104,23 +107,6 @@
             display: block;
             width: 22px;
             height: 22px;
-        }
-        .btn-new-shop {
-            background: var(--lh-pink) !important;
-            color: #fff !important;
-            border: none;
-            border-radius: 9999px;
-            padding: 5px 13px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(243, 83, 129, 0.35);
-            transition: all 0.2s ease;
-        }
-        .btn-new-shop:hover {
-            background: var(--lh-pink-hover) !important;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(243, 83, 129, 0.45);
         }
         /* A taller, brighter editorial gallery makes the breadth of salon styles visible. */
         .header { height: 300px; }
@@ -170,109 +156,6 @@
             .store-notice-bar { bottom: 56px; padding: 5px 10px; font-size: 0.7rem; line-height: 1.25; gap: 6px; }
         }
 
-        /* Modal for New Shop Registration */
-        .modal-new-shop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(18, 12, 22, 0.65);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 100;
-            place-items: center;
-            padding: 16px;
-            box-sizing: border-box;
-        }
-        .modal-content-shop {
-            background: #ffffff;
-            border-radius: 26px;
-            max-width: 460px;
-            width: 100%;
-            padding: 28px 24px 26px;
-            box-shadow: 0 24px 64px rgba(18, 12, 28, 0.28), 0 4px 16px rgba(243, 83, 129, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-sizing: border-box;
-            position: relative;
-            max-height: min(90vh, 760px);
-            overflow-y: auto;
-            word-break: keep-all;
-            font-family: inherit;
-        }
-        .modal-content-shop::-webkit-scrollbar { width: 6px; }
-        .modal-content-shop::-webkit-scrollbar-track { background: transparent; margin-top: 24px; margin-bottom: 24px; }
-        .modal-content-shop::-webkit-scrollbar-thumb { background: rgba(243, 83, 129, 0.4); border-radius: 999px; }
-        .modal-content-shop form {
-            position: static;
-            bottom: auto;
-            display: block;
-            width: 100%;
-            margin: 0;
-            border-radius: 0;
-            box-shadow: none;
-            background: transparent;
-        }
-        .modal-content-shop h3 {
-            margin: 0 0 6px;
-            font-size: 1.25rem;
-            color: #111827;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-        .modal-content-shop p {
-            margin: 0 0 18px;
-            font-size: 0.85rem;
-            color: #6b7280;
-            line-height: 1.45;
-        }
-        .shop-form-row {
-            margin-bottom: 13px;
-        }
-        .shop-form-row label {
-            display: block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #374151;
-            margin-bottom: 4px;
-        }
-        .shop-form-row input, .shop-form-row select, .shop-form-row textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1.5px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            box-sizing: border-box;
-            font-family: inherit;
-            background: #faf9fb;
-            transition: all 0.16s ease;
-        }
-        .shop-form-row input:focus, .shop-form-row textarea:focus {
-            outline: none;
-            border-color: var(--lh-pink);
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(243, 83, 129, 0.18);
-        }
-        .shop-form-submit {
-            width: 100%;
-            padding: 13px;
-            background: linear-gradient(135deg, var(--lh-pink) 0%, #ff6b8b 100%);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            cursor: pointer;
-            margin-top: 10px;
-            box-shadow: 0 4px 16px rgba(243, 83, 129, 0.35);
-            transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-        }
-        .shop-form-submit:hover {
-            transform: translateY(-1px);
-            background: linear-gradient(135deg, #e04471 0%, #f35381 100%);
-            box-shadow: 0 6px 20px rgba(243, 83, 129, 0.45);
-        }
         .btn-modal-close {
             position: absolute;
             top: 18px;
@@ -367,8 +250,6 @@
         .aside-bottom-actions { margin-top: auto; padding: 18px 16px 20px; display: grid; gap: 9px; }
         .aside .side-action { width: 100%; min-height: 45px; margin: 0; padding: 11px 14px; border: 0; border-radius: 13px; background: linear-gradient(135deg, #171820, #2a2732); color: #fff; font: inherit; font-size: 0.86rem; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer; box-sizing: border-box; box-shadow: 0 8px 16px rgba(31, 24, 35, 0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .aside .side-action:hover { transform: translateY(-1px); box-shadow: 0 11px 20px rgba(23, 24, 32, 0.28); }
-        .aside .btn-new-shop.side-action { background: var(--lh-pink) !important; box-shadow: 0 4px 14px rgba(243, 83, 129, 0.35) !important; color: #fff !important; }
-        .aside .btn-new-shop.side-action:hover { background: var(--lh-pink-hover) !important; box-shadow: 0 6px 18px rgba(243, 83, 129, 0.45) !important; }
         .aside .admin.side-action { border: 0; color: #fff; backdrop-filter: none; }
 
         /* The LookBook: Interactive 360 Studio & Step-by-Step Consultation Journey */
@@ -730,7 +611,6 @@
         .calendar-grid-scroll-hint { display: none; }
         .backdrop { padding-bottom: max(5%, calc(var(--lh-safe-bottom) + 28px)); }
         .catalog-panel { padding-bottom: max(20px, calc(var(--lh-safe-bottom) + 20px)); }
-        .modal-new-shop { padding-top: max(16px, calc(var(--lh-safe-top) + 12px)); padding-bottom: max(16px, calc(var(--lh-safe-bottom) + 12px)); }
         .copyright { padding-bottom: max(16px, calc(var(--lh-safe-bottom) + 10px)); }
         .aside .close { top: max(18px, calc(var(--lh-safe-top) + 8px)); }
         .aside-bottom-actions { padding-bottom: max(24px, calc(var(--lh-safe-bottom) + 14px)); }
@@ -850,7 +730,7 @@
 
     <!-- 슬라이드 아웃 메뉴 & 팝업 커버 -->
     <div class="formcover">
-        <div class='aside'>
+        <div class='aside' id="sideMenu" role="dialog" aria-modal="true" aria-label="메뉴">
             <div class="aside-header-bar">
                 <div class="aside-store-badge">
                     <span class="aside-store-dot"></span>
@@ -885,7 +765,8 @@
                     <button type="button" class="form_admin_close" onclick="cancelAdminPrompt();" aria-label="로그인 닫기">×</button>
                 </div>
                 <p class="form_admin_desc">매장 관리를 위해 관리자 비밀번호를 입력해 주세요.</p>
-                <input type="password" id="apw" name="apw" class="form_admin_input" placeholder="관리자 비밀번호" required autocomplete="current-password">
+                <input type="password" id="apw" name="apw" class="form_admin_input" placeholder="관리자 비밀번호" required autocomplete="current-password" aria-describedby="adminLoginError">
+                <p class="form_admin_error" id="adminLoginError" role="alert" hidden></p>
                 <div class="form_admin_actions">
                     <button type="button" class="form_admin_btn_cancel" onclick="cancelAdminPrompt();">취소</button>
                     <button type="submit" class="form_admin_btn_submit">인증</button>
@@ -925,7 +806,6 @@
                 <div class="custom-holiday-list" id="customHolidayList"></div>
             </section>
             <div class="aside-bottom-actions">
-                <button type="button" class="btn-new-shop side-action" onclick="openNewShopModal()">+ 새 매장 개설</button>
                 <button type="button" class="admin side-action" id="menuAdminBtn" onclick="showAdminPrompt();">관리자 로그인</button>
             </div>
         </div>
@@ -1559,7 +1439,7 @@
             </a>
             <div class="tenant-nav-actions">
                 <button type="button" class="btn-holiday-quick-open" id="headerHolidayBtn" onclick="openHolidayModal();" style="display:none;" aria-label="매장 휴무일 설정">🗓️ 휴무일 설정</button>
-                <button type="button" class="tenant-menu" onclick="menuopen();" aria-label="메뉴 열기">
+                <button type="button" class="tenant-menu" id="tenantMenuBtn" onclick="menuopen();" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sideMenu">
                     <svg class="tenant-menu-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="4" y1="6" x2="20" y2="6"></line>
                         <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1567,7 +1447,6 @@
                     </svg>
                 </button>
             </div>
-            <div data-lets-account></div>
         </nav>
         <div class='store_name'>
             <div class='logo'>
@@ -1665,46 +1544,6 @@
     </div>
 
     <div class='copyright'>Copyright © 2024 J.Hairshop & Let's Hair All Rights Reserved.</div>
-
-    <!-- 신규 매장 개설 모달 -->
-    <div class="modal-new-shop" id="modalNewShop" onclick="if (event.target === this) closeNewShopModal()">
-        <div class="modal-content-shop">
-            <button type="button" class="btn-modal-close" onclick="closeNewShopModal()" aria-label="새 매장 개설 닫기">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <span style="display:block; font-size:0.68rem; font-weight:900; letter-spacing:0.14em; color:var(--lh-pink); margin-bottom:4px;">LET'S HAIR · PARTNER</span>
-            <h3>💈 새 미용실 예약시스템 개설</h3>
-            <p>나만의 고유 아이디를 발급받아 링크 하나로 10초 만에 예약받는 무료 시스템을 시작하세요.</p>
-            <form onsubmit="handleCreateShop(event)">
-                <div class="shop-form-row">
-                    <label for="newShopId">매장 영문 아이디 (URL 주소용) *</label>
-                    <input type="text" id="newShopId" placeholder="예: salon_gangnam, vogue_hair" pattern="[a-zA-Z0-9_-]+" required>
-                    <small style="color:#6b7280; font-size:0.75rem;">영문, 숫자, 하이픈(-)만 가능합니다.</small>
-                </div>
-                <div class="shop-form-row">
-                    <label for="newShopName">매장 상호명 *</label>
-                    <input type="text" id="newShopName" placeholder="예: 살롱 드 강남" required>
-                </div>
-                <div class="shop-form-row">
-                    <label for="newShopTel">문의 전화번호 *</label>
-                    <input type="tel" id="newShopTel" placeholder="예: 02-1234-5678" required>
-                </div>
-                <div class="shop-form-row">
-                    <label for="newShopAdminPw">관리자 비밀번호 *</label>
-                    <input type="password" id="newShopAdminPw" placeholder="예약 취소 및 매장 관리에 사용할 암호" required>
-                </div>
-                <div class="shop-form-row">
-                    <label for="newShopHours">영업시간</label>
-                    <input type="text" id="newShopHours" value="11:00 ~ 20:00">
-                </div>
-                <div class="shop-form-row">
-                    <label for="newShopHoliday">정기 휴무일</label>
-                    <input type="text" id="newShopHoliday" value="매주 월요일 휴무">
-                </div>
-                <button type="submit" class="shop-form-submit">지금 즉시 무료 개설하기</button>
-            </form>
-        </div>
-    </div>
 
     <!-- Let's Hair Design System Holiday Management Modal -->
     <div class="lh-modal-backdrop" id="modalHolidaySettings" role="dialog" aria-modal="true" aria-labelledby="holidayModalTitle" onclick="if (event.target === this) closeHolidayModal();">
@@ -1821,6 +1660,7 @@
     let customHolidays = [];
     let customHolidayDetails = {};
     let isAdmin = false;
+    let adminPromptOpen = false; // 관리자 로그인 입력 창을 사용자가 열어 둔 상태
 
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth() + 1;
@@ -2037,7 +1877,8 @@
             $('#menuHolidaySettingBtn').hide();
             $('#adminServiceEditor').hide();
             $('#adminHolidaySettings').hide();
-            $('#formAdmin').hide();
+            // 사용자가 연 관리자 로그인 창은 매장 정보 동기화 때마다 닫히지 않게 합니다.
+            if (!adminPromptOpen) $('#formAdmin').hide();
             $('#menuAdminBtn').text('관리자 로그인').attr('onclick', 'showAdminPrompt()');
         }
     }
@@ -2976,6 +2817,7 @@
     }
 
     function closeModal() {
+        setMenuButtonState(false);
         $(".formcover").stop(true, true).hide();
         $(".form_reserve, .form_cancel, #catalogPanel, .aside").removeClass('is-open').hide();
         $(".calcover, .calcovermini").css("filter", "none");
@@ -3809,29 +3651,76 @@
         closeBackdrop();
         closeModal();
         closeHolidayModal();
-        closeNewShopModal();
+        $(".admin").show();
+        $("#formAdmin").hide();
         $(".formcover").stop(true, true).show().css("display", "block");
         $(".aside").addClass('is-open').stop(true, true).show();
         $(".form_reserve, .form_cancel, #catalogPanel").hide();
         $(".calcover, .calcovermini").css("filter", "blur(2px) opacity(0.5)");
+        setMenuButtonState(true);
+        const closeBtn = document.querySelector('#sideMenu .aside-close-btn');
+        if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
     }
+
+    // /hair/admin/ 에서 넘어오면 메뉴와 관리자 비밀번호 입력 창을 엽니다. 비밀번호 확인은 평소와 같습니다.
+    function openAdminLoginFromRoute() {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+        if (isAdmin) return;
+        menuopen();
+        showAdminPrompt();
+    }
+
+    function setMenuButtonState(open) {
+        const btn = document.getElementById('tenantMenuBtn');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function isMenuOpen() {
+        return $('#sideMenu').hasClass('is-open') && $('.formcover').is(':visible');
+    }
+
+    // Esc: 관리자 로그인 폼이 열려 있으면 폼만, 아니면 메뉴 전체를 닫고 메뉴 버튼으로 포커스를 돌립니다.
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Escape' || !isMenuOpen()) return;
+        if ($('#formAdmin').is(':visible')) {
+            cancelAdminPrompt();
+        } else {
+            menuclose();
+        }
+        const btn = document.getElementById('tenantMenuBtn');
+        if (btn && !$('#formAdmin').is(':visible')) btn.focus({ preventScroll: true });
+    });
 
     function menuclose() {
         $(".calcover, .calcovermini").css("filter", "none");
         $(".formcover").stop(true, true).hide();
         $(".aside, #catalogPanel").removeClass('is-open').hide();
         $(".admin").show();
+        adminPromptOpen = false;
         $("#formAdmin").hide();
+        setAdminLoginError('');
+        setMenuButtonState(false);
     }
 
     function showAdminPrompt() {
+        adminPromptOpen = true;
         $(".qr").hide();
         $(".admin").hide();
+        setAdminLoginError('');
         $("#formAdmin").fadeIn('fast');
         $('#apw').val('').trigger('focus');
     }
 
+    function setAdminLoginError(msg) {
+        const el = document.getElementById('adminLoginError');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.hidden = !msg;
+        $('#apw').attr('aria-invalid', msg ? 'true' : 'false');
+    }
+
     function cancelAdminPrompt() {
+        adminPromptOpen = false;
         $("#formAdmin").hide();
         $(".admin").show();
         $('#apw').val('');
@@ -3903,7 +3792,7 @@
             }
         } catch (err) {
             btn.prop('disabled', false);
-            alert('네트워크가 불안정해 관리자 인증을 마치지 못했습니다. 잠시 후 다시 시도해 주세요.');
+            setAdminLoginError('네트워크가 불안정해 관리자 인증을 마치지 못했습니다. 잠시 후 다시 시도해 주세요.');
             return;
         }
         btn.prop('disabled', false);
@@ -3922,7 +3811,8 @@
             renderCalendars();
             if (selectedDate) loadDropSchedule(selectedDate, selectedYoil);
         } else {
-            alert('관리자 비밀번호가 일치하지 않습니다.');
+            setAdminLoginError('관리자 비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+            $('#apw').trigger('focus').select();
         }
     }
 
@@ -4190,61 +4080,6 @@
         }
     }
 
-    async function handleCreateShop(e) {
-        e.preventDefault();
-        const shopId = $('#newShopId').val().trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-        const shopName = $('#newShopName').val().trim();
-        const shopTel = $('#newShopTel').val().trim();
-        const adminPw = $('#newShopAdminPw').val().trim();
-        const hours = $('#newShopHours').val().trim() || '11:00 ~ 20:00';
-        const holiday = $('#newShopHoliday').val().trim() || '매주 월요일 휴무';
-
-        if (!shopId) {
-            alert('매장 영문 아이디를 입력해 주세요.');
-            return;
-        }
-
-        const shopData = {
-            id: shopId,
-            name: shopName,
-            title: shopName,
-            tel: shopTel,
-            hoursText: hours,
-            startHour: 11,
-            endHour: 20,
-            holidayText: holiday,
-            holidayRule: 'mon',
-            notice: `${shopName}에 오신 것을 환영합니다! 인터넷 예약으로 대기 없이 시술받으세요.`,
-            styles: ['커트', '염색', '파마', '기타'],
-            services: getDefaultServices(),
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-
-        if (!adminPw || adminPw.length < 6) {
-            alert('관리자 비밀번호는 6자 이상으로 정해 주세요.');
-            return;
-        }
-        try {
-            const shopRef = db.collection('hairShops').doc(shopId);
-            const existing = await withTimeout(shopRef.get(), 12000);
-            if (existing.exists) {
-                alert('이미 사용 중인 매장 아이디입니다. 다른 아이디를 입력해 주세요.');
-                return;
-            }
-            await withTimeout(shopRef.set(shopData), 15000);
-            const salt = randomSaltB64();
-            await withTimeout(shopRef.collection('private').doc('admin').set({ pwHash: await hashAdminPassword(adminPw, salt), salt, algo: ADMIN_HASH_ALGO }), 15000);
-            if (hasAuth()) {
-                try { await withTimeout(firebase.auth().createUserWithEmailAndPassword(adminEmailFor(shopId), adminPw), 12000); } catch (authErr) { /* 콘솔 설정 전이면 첫 관리자 로그인 때 다시 시도 */ }
-            }
-            alert(`축하합니다! [${shopName}] 전용 예약시스템이 개설되었습니다.\n새 매장 주소로 이동합니다.`);
-            window.location.href = `?shop=${shopId}`;
-        } catch(err) {
-            console.error('Shop create error:', err);
-            alert('매장 개설 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-        }
-    }
-
     // -------------------------------------------------------------
     // Share & Actions
     // -------------------------------------------------------------
@@ -4361,9 +4196,8 @@
                 showToast(`✨ 스튜디오 1:1 맞춤 레시피가 예약 폼에 연동되었습니다!`, 'success');
             }
         }
-        if (new URLSearchParams(location.search).has('openNewShop')) {
-            openNewShopModal();
-            $('#modalNewShop').css('display', 'grid').show();
+        if (new URLSearchParams(location.search).get('admin') === 'login') {
+            openAdminLoginFromRoute();
         }
         if (new URLSearchParams(location.search).has('openHoliday')) {
             openHolidayModal();

@@ -117,6 +117,20 @@ input, button, select, textarea { font-family: inherit; }
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(243, 83, 129, 0.18) !important;
 }
+/* 관리자 로그인 오류: 입력창 바로 아래에 인라인으로 안내 */
+.form_admin_error {
+    margin: -4px 0 0;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #fff1f3;
+    border: 1px solid #fecdd6;
+    color: #be123c;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+.form_admin_error[hidden] { display: none; }
 .form_admin_actions {
     display: flex;
     gap: 8px;
