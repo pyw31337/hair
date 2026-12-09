@@ -35,7 +35,7 @@ jobs:
             --exclude '.git' --exclude '.github' --exclude '_site' \
             --exclude '*.php' --exclude '*.py' --exclude '*.sql' --exclude '*.md' \
             --exclude 'scripts/' --exclude 'docs/' --exclude 'tests/' \
-            --exclude 'firestore.rules' --exclude 'firebase.json' --exclude '.firebaserc'
+            --exclude '*.rules' --exclude 'firebase.json' --exclude '.firebaserc'
           test ! -e _site/admin.php
 
       - name: Upload artifact
