@@ -37,8 +37,8 @@
     <meta name="msapplication-TileColor" content="#0b1020">
     <meta name="theme-color" content="#0b1020">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link href="css/common.css?v=hero-lookbook-20261029" rel="stylesheet" />
-    <link href="css/design-system.css?v=20261029b" rel="stylesheet" />
+    <link href="css/common.css?v=20261210a" rel="stylesheet" />
+    <link href="css/design-system.css?v=20261210a" rel="stylesheet" />
     <link href="css/checkbox.css" rel="stylesheet" />
     <link href="css/infinite-carousel-css-only.webflow.182ee2047.css" rel="stylesheet" type="text/css"/>
 
@@ -205,7 +205,7 @@
         /* Holiday Setting Button */
         .btn-holiday-toggle {
             background: #fee2e2;
-            color: #ef4444;
+            color: #b91c1c;
             border: 1px solid #fca5a5;
             border-radius: 4px;
             padding: 4px 8px;
@@ -262,10 +262,10 @@
 
         .catalog-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #ede5ea; }
         .catalog-heading > div:first-child { flex: 1; min-width: 0; }
-        .catalog-kicker { display: block; margin-bottom: 5px; color: #e3376b; font-size: 0.64rem; font-weight: 900; letter-spacing: 0.16em; }
+        .catalog-kicker { display: block; margin-bottom: 5px; color: #c92557; font-size: 0.64rem; font-weight: 900; letter-spacing: 0.16em; }
         .catalog-heading h2 { margin: 0; color: #171827; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
         .catalog-heading p { margin: 4px 0 0; color: #6b7280; font-size: 0.84rem; }
-        .catalog-edition { display: grid; min-width: 74px; gap: 2px; padding: 6px 10px; border-left: 1px solid #e6dce2; color: #9a8c94; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.12em; text-align: right; }
+        .catalog-edition { display: grid; min-width: 74px; gap: 2px; padding: 6px 10px; border-left: 1px solid #e6dce2; color: #6b6270; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.12em; text-align: right; }
         .catalog-edition b { color: #24202a; font-family: Georgia, serif; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
         .catalog-close { border: 0; background: var(--lh-surface-soft, #f7f3f6); color: var(--lh-muted-strong, #5b545d); width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: all 0.16s ease; padding: 0; }
         .catalog-close:hover { background: #ffe4ed; color: var(--lh-pink); transform: scale(1.08); }
@@ -277,7 +277,7 @@
         .catalog-sticky-col { position: sticky; top: 0; display: flex; flex-direction: column; gap: 12px; }
         .catalog-stage-frame { position: relative; overflow: hidden; border: 1px solid rgba(235, 222, 228, 0.9); border-radius: 20px; background: #beb8bc; box-shadow: 0 10px 28px rgba(24, 18, 28, 0.10); }
         .catalog-preview-topline { display: flex; justify-content: space-between; padding: 10px 14px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #7b6873; font-size: 0.61rem; font-weight: 900; letter-spacing: 0.1em; }
-        .catalog-preview-topline span:last-child { color: #e3376b; }
+        .catalog-preview-topline span:last-child { color: #c92557; }
         
         .catalog-360-stage { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 460px; overflow: hidden; background: #beb8bc; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; --catalog-angle: 0deg; border-radius: 18px; }
         .catalog-360-stage.is-rotating, .catalog-360-stage:active { cursor: grabbing; }
@@ -313,25 +313,25 @@
 
         .catalog-rotation-scrubber { padding: 10px 12px; border: 1px solid rgba(243,83,129,0.16); border-radius: 12px; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
         .catalog-rotation-scrubber label { display: flex; justify-content: space-between; align-items: center; color: #4b5563; font-size: 0.73rem; font-weight: 800; }
-        .catalog-rotation-scrubber output { color: #e3376b; font-weight: 800; }
+        .catalog-rotation-scrubber output { color: #c92557; font-weight: 800; }
         .catalog-rotation-ticks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: 4px; }
         .catalog-rotation-ticks i { height: 3px; border-radius: 999px; background: #e5e7eb; }
         .catalog-rotation-ticks i:nth-child(2n + 1) { background: #f6a3bf; }
 
         .catalog-view-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
         .catalog-view-controls button { min-height: 31px; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; color: #6b7280; font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
-        .catalog-view-controls button:hover, .catalog-view-controls button.is-active { border-color: #f35381; background: #fff0f5; color: #df2e66; box-shadow: 0 2px 6px rgba(243,83,129,0.16); }
+        .catalog-view-controls button:hover, .catalog-view-controls button.is-active { border-color: #f35381; background: #fff0f5; color: #c92557; box-shadow: 0 2px 6px rgba(243,83,129,0.16); }
 
         .btn-studio-fullscreen { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg, #f35381, #e3376b); color: #ffffff !important; text-decoration: none; font-size: 0.72rem; font-weight: 800; box-shadow: 0 3px 10px rgba(243, 83, 129, 0.3); transition: all 0.16s ease; margin-left: 8px; }
         .btn-studio-fullscreen:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(243, 83, 129, 0.45); }
 
         .catalog-recipe { padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, rgba(243,83,129,0.10), rgba(255,255,255,0.7)); border: 1px solid rgba(243,83,129,0.2); color: #524755; font-size: 0.68rem; font-weight: 700; line-height: 1.5; }
-        .catalog-recipe b { color: #e3376b; font-weight: 900; }
+        .catalog-recipe b { color: #c92557; font-weight: 900; }
 
         /* Custom Elegant Range Sliders */
         .lh-range-wrap { margin-top: 10px; }
         .lh-range-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; color: #4b5563; font-size: 0.77rem; font-weight: 800; }
-        .lh-range-header output { color: #e3376b; font-size: 0.72rem; font-weight: 800; background: #fff0f5; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(243, 83, 129, 0.2); }
+        .lh-range-header output { color: #c92557; font-size: 0.72rem; font-weight: 800; background: #fff0f5; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(243, 83, 129, 0.2); }
         
         input[type="range"].lh-slider {
             -webkit-appearance: none;
@@ -380,12 +380,12 @@
         .catalog-step-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: #ffffff; cursor: pointer; user-select: none; border-bottom: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease; }
         .catalog-step-card.is-open .catalog-step-header { border-bottom-color: transparent; background: #f35381; }
         .catalog-step-title-wrap { display: flex; align-items: center; gap: 10px; }
-        .catalog-step-num { padding: 3px 8px; border-radius: 999px; background: #fbebf1; color: #e3376b; font-size: 0.64rem; font-weight: 900; letter-spacing: 0.06em; transition: all 0.2s ease; }
+        .catalog-step-num { padding: 3px 8px; border-radius: 999px; background: #fbebf1; color: #c92557; font-size: 0.64rem; font-weight: 900; letter-spacing: 0.06em; transition: all 0.2s ease; }
         .catalog-step-card.is-open .catalog-step-num { background: transparent; color: #ffffff; padding: 0; font-size: 0.72rem; letter-spacing: 0.04em; }
         .catalog-step-header h3 { margin: 0; font-size: 0.88rem; font-weight: 800; color: #1f2937; transition: color 0.2s ease; }
         .catalog-step-card.is-open .catalog-step-header h3 { color: #ffffff; }
-        .catalog-step-toggle-btn { font-size: 0.72rem; color: #e3376b; font-weight: 800; background: #fff0f5; padding: 4px 10px; border-radius: 999px; transition: all 0.16s ease; }
-        .catalog-step-card.is-open .catalog-step-toggle-btn { background: #ffffff; color: #f35381; font-weight: 800; padding: 5px 14px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+        .catalog-step-toggle-btn { font-size: 0.72rem; color: #c92557; font-weight: 800; background: #fff0f5; padding: 4px 10px; border-radius: 999px; transition: all 0.16s ease; }
+        .catalog-step-card.is-open .catalog-step-toggle-btn { background: #ffffff; color: #c92557; font-weight: 800; padding: 5px 14px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
         .catalog-step-card.is-open .catalog-step-toggle-btn:hover { background: #fff5f8; transform: translateY(-1px); }
         
         .catalog-step-summary { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: #fdfafc; border-top: 1px solid #f6edf2; cursor: pointer; gap: 12px; }
@@ -394,10 +394,10 @@
         .step-summary-thumb { width: 42px; height: 50px; border-radius: 8px; object-fit: cover; background: #eee; flex-shrink: 0; border: 1px solid rgba(243, 83, 129, 0.25); }
         .step-summary-text { min-width: 0; }
         .step-summary-text strong { display: block; font-size: 0.82rem; color: #1f2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; }
-        .step-summary-text span { display: block; font-size: 0.7rem; color: #8b8590; margin-top: 2px; }
-        .btn-step-edit { border: 1px solid rgba(243, 83, 129, 0.4); background: #ffffff; color: #e3376b; padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.16s ease; }
+        .step-summary-text span { display: block; font-size: 0.7rem; color: #6b6270; margin-top: 2px; }
+        .btn-step-edit { border: 1px solid rgba(243, 83, 129, 0.4); background: #ffffff; color: #c92557; padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.16s ease; }
         .btn-step-edit:hover { background: #f35381; color: #ffffff; box-shadow: 0 3px 10px rgba(243, 83, 129, 0.25); }
-        .btn-step-next { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 14px; height: 38px; border: 0; border-radius: 10px; background: #fdf2f6; color: #e3376b; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
+        .btn-step-next { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 14px; height: 38px; border: 0; border-radius: 10px; background: #fdf2f6; color: #c92557; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
         .btn-step-next:hover { background: #f35381; color: #ffffff; box-shadow: 0 4px 12px rgba(243, 83, 129, 0.28); }
 
         .catalog-step-body { padding: 15px 18px 18px; }
@@ -405,12 +405,12 @@
         /* Step 01: Style Filters & Grid */
         .catalog-gender { display: flex; gap: 8px; margin: 0 0 10px; }
         .catalog-gender button { flex: 1; padding: 9px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; color: #6b7280; font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
-        .catalog-gender button.is-active { border-color: #f35381; background: #fff0f5; color: #e3376b; }
+        .catalog-gender button.is-active { border-color: #f35381; background: #fff0f5; color: #c92557; }
         .catalog-service-filter { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; }
         .catalog-service-filter::-webkit-scrollbar { display: none; }
         .catalog-service-filter button { flex: 0 0 auto; min-width: 52px; padding: 6px 11px; border: 1px solid #ece7ec; border-radius: 999px; background: #fff; color: #6b7280; font: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
         .catalog-service-filter button.is-active { border-color: #f35381; background: #f35381; color: #fff; box-shadow: 0 4px 10px rgba(243, 83, 129, 0.22); }
-        .catalog-style-count { margin-left: auto; padding-left: 6px; color: #9ca3af; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
+        .catalog-style-count { margin-left: auto; padding-left: 6px; color: #6b6270; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
         .catalog-style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; align-content: start; max-height: 480px; overflow-y: auto; padding: 8px 6px 12px; margin: 0 -6px; }
         .catalog-style-grid::-webkit-scrollbar { width: 5px; }
         .catalog-style-grid::-webkit-scrollbar-thumb { background: rgba(243, 83, 129, 0.3); border-radius: 999px; }
@@ -421,12 +421,12 @@
         .catalog-style-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; background: #eeeaf0; }
         .catalog-style-card::after { content: attr(data-service); position: absolute; top: 6px; left: 6px; padding: 3px 6px; border-radius: 999px; background: rgba(24, 22, 31, 0.68); color: #fff; font-size: 0.54rem; font-weight: 900; letter-spacing: 0.05em; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
         .catalog-style-card span { display: block; padding: 7px 8px 2px; color: #1f2937; font-size: 0.75rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .catalog-style-card small { display: block; padding: 0 8px 7px; color: #9ca3af; font-size: 0.68rem; }
+        .catalog-style-card small { display: block; padding: 0 8px 7px; color: #6b6270; font-size: 0.68rem; }
 
         /* Step 02: Style DNA Pills */
         .catalog-style-dna { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0 6px; }
         .catalog-style-dna div { min-width: 0; padding: 8px 10px; border: 1px solid rgba(72,63,76,0.09); border-radius: 9px; background: #faf7f9; }
-        .catalog-style-dna dt { margin-bottom: 2px; color: #96909a; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.04em; }
+        .catalog-style-dna dt { margin-bottom: 2px; color: #6b6270; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.04em; }
         .catalog-style-dna dd { overflow: hidden; margin: 0; color: #38333d; font-size: 0.68rem; font-weight: 800; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 
         /* Step 03: Bangs & Detail Choice */
@@ -434,7 +434,7 @@
         .catalog-choice > span { display: block; margin-bottom: 7px; color: #4b5563; font-size: 0.77rem; font-weight: 800; }
         .catalog-choice-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
         .catalog-choice-group button { min-height: 32px; padding: 5px 6px; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; color: #74717a; font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
-        .catalog-choice-group button:hover, .catalog-choice-group button.is-active { border-color: #f35381; background: #fff0f5; color: #df2e66; box-shadow: 0 2px 6px rgba(243, 83, 129, 0.16); }
+        .catalog-choice-group button:hover, .catalog-choice-group button.is-active { border-color: #f35381; background: #fff0f5; color: #c92557; box-shadow: 0 2px 6px rgba(243, 83, 129, 0.16); }
 
         /* Step 04: Color Studio */
         .catalog-color-picker { margin-top: 4px; }
@@ -448,7 +448,7 @@
 
         /* LookBook Stage: Model C Hybrid Pipeline Badge */
         .catalog-pipeline-tag { position: absolute; z-index: 4; bottom: 34px; left: 10px; right: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(18, 16, 26, 0.76); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #ffffff; font-size: 0.63rem; font-weight: 800; pointer-events: none; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 4px 14px rgba(0,0,0,0.24); transition: all 0.2s ease; }
-        .catalog-pipeline-tag b { color: #f472b6; font-weight: 900; }
+        .catalog-pipeline-tag b { color: #c92557; font-weight: 900; }
         .pipeline-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; flex-shrink: 0; animation: pipelinePulse 1.8s infinite; }
         @keyframes pipelinePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
 
@@ -483,7 +483,7 @@
         .ai-stage-wrapper { padding: 14px; border-radius: 16px; background: #faf9fb; border: 1px solid #ebdbe3; display: flex; flex-direction: column; gap: 12px; }
         .ai-view-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #ede8ed; padding: 3px; border-radius: 10px; }
         .ai-view-switcher button { border: 0; padding: 7px 4px; border-radius: 7px; background: transparent; color: #6b7280; font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
-        .ai-view-switcher button.is-active { background: #ffffff; color: #e3376b; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        .ai-view-switcher button.is-active { background: #ffffff; color: #c92557; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
         .ai-canvas-box { position: relative; width: 100%; max-width: 320px; aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #232028; box-shadow: 0 8px 24px rgba(0,0,0,0.14); touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
         .ai-canvas-box canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
@@ -498,11 +498,11 @@
 
         .ai-metrics-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 10px; border-radius: 10px; background: #ffffff; border: 1px solid #f0e6ed; }
         .ai-metric-item { display: flex; flex-direction: column; gap: 2px; }
-        .ai-metric-item span { font-size: 0.62rem; color: #94a3b8; font-weight: 700; }
+        .ai-metric-item span { font-size: 0.62rem; color: #6b6270; font-weight: 700; }
         .ai-metric-item strong { font-size: 0.72rem; color: #1e293b; font-weight: 800; }
 
         .ai-compare-row { display: flex; }
-        .btn-compare { width: 100%; height: 34px; border: 1.5px dashed rgba(243, 83, 129, 0.45); border-radius: 8px; background: #fff0f5; color: #e3376b; font: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; user-select: none; -webkit-user-select: none; }
+        .btn-compare { width: 100%; height: 34px; border: 1.5px dashed rgba(243, 83, 129, 0.45); border-radius: 8px; background: #fff0f5; color: #c92557; font: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; user-select: none; -webkit-user-select: none; }
         .btn-compare:active { background: #ffe2eb; }
 
         /* AI Report Collapsible Sheet */
@@ -511,7 +511,7 @@
         .ai-report-toggle:hover { background: #f3f4f6; }
         .ai-report-icon { font-size: 1rem; margin-right: 8px; }
         .ai-report-title { flex: 1; font-size: 0.73rem; font-weight: 800; color: #374151; }
-        .ai-report-arrow { font-size: 0.65rem; color: #9ca3af; transition: transform 0.2s ease; }
+        .ai-report-arrow { font-size: 0.65rem; color: #6b6270; transition: transform 0.2s ease; }
         .ai-report-sheet { padding: 14px 16px; border-top: 1px solid #f0f0f0; background: #ffffff; font-size: 0.73rem; color: #4b5563; line-height: 1.55; }
         .ai-report-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.7rem; }
         .ai-report-table th, .ai-report-table td { padding: 8px 10px; border: 1px solid #ebebeb; text-align: left; }
@@ -527,7 +527,7 @@
         .btn-catalog-book span { display: block; font-size: 0.88rem; font-weight: 900; }
         .btn-catalog-book small { display: block; margin-top: 3px; font-size: 0.7rem; color: rgba(255,255,255,0.9); }
 
-        .catalog-footnote { margin: 12px 0 0; color: #8b8590; font-size: 0.67rem; line-height: 1.45; }
+        .catalog-footnote { margin: 12px 0 0; color: #6b6270; font-size: 0.67rem; line-height: 1.45; }
         .admin-service-editor { margin: 14px 16px; padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.95); border: 1px solid rgba(243,83,129,0.18); box-shadow: 0 4px 16px rgba(0,0,0,0.04); box-sizing: border-box; }
         .admin-service-editor { margin: 14px 16px; padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.95); border: 1px solid rgba(243,83,129,0.18); box-shadow: 0 4px 16px rgba(0,0,0,0.04); box-sizing: border-box; }
         .admin-service-editor h3 { margin: 0 0 4px; color: #1f2937; font-size: 0.95rem; font-weight: 800; }
@@ -536,13 +536,13 @@
         .service-row-top { display: flex; align-items: center; gap: 8px; }
         .service-name-input { flex: 1; height: 34px; padding: 0 10px; border: 1.5px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: 0.82rem; font-weight: 700; color: #1f2937; background: #ffffff; outline: none; box-sizing: border-box; transition: border-color 0.16s ease; }
         .service-name-input:focus { border-color: #f35381; }
-        .service-editor-row .service-delete { width: 30px; height: 30px; min-width: 30px; border: 0; border-radius: 8px; background: #fee2e2; color: #ef4444; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.16s ease; }
+        .service-editor-row .service-delete { width: 30px; height: 30px; min-width: 30px; border: 0; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.16s ease; }
         .service-editor-row .service-delete:hover { background: #fecaca; }
         .service-row-bottom { display: flex; gap: 8px; }
         .service-field-pill { flex: 1; display: flex; align-items: center; gap: 4px; background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 0 8px; height: 32px; box-sizing: border-box; }
         .service-pill-label { font-size: 0.72rem; font-weight: 700; color: #6b7280; white-space: nowrap; }
         .service-pill-num { width: 100%; border: 0; background: transparent; font: inherit; font-size: 0.8rem; font-weight: 700; color: #1f2937; text-align: right; outline: none; padding: 0; min-width: 0; }
-        .service-pill-unit { font-size: 0.72rem; color: #9ca3af; white-space: nowrap; }
+        .service-pill-unit { font-size: 0.72rem; color: #6b6270; white-space: nowrap; }
         .service-editor-actions { display: flex; gap: 8px; margin-top: 12px; }
         .service-editor-actions button { flex: 1; border: 0; border-radius: 10px; height: 38px; font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
         .service-editor-add { background: #f3f4f6; color: #374151; }
@@ -1219,7 +1219,7 @@
                                             </div>
                                             <div class="ai-metric-item">
                                                 <span>화질 평가</span>
-                                                <strong style="color:#10b981;">A+ Studio Grade</strong>
+                                                <strong style="color:#047857;">A+ Studio Grade</strong>
                                             </div>
                                         </div>
 
