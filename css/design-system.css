@@ -566,7 +566,7 @@ button,
   aspect-ratio: 1 / 1;
   padding: 0 !important;
   border: none !important;
-  background: linear-gradient(135deg, #c92557 0%, #b81f4c 100%) !important;
+  background: linear-gradient(135deg, var(--lh-pink) 0%, #ff5287 100%) !important;
   color: #ffffff !important;
   font-weight: 900;
   box-shadow: 0 4px 14px rgba(243, 83, 129, 0.45);
