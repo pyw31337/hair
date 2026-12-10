@@ -1456,7 +1456,7 @@
             <div class='info'>영업시간&nbsp; <b id="storeHoursTxt">12:00 ~ 20:00</b></div>
             <div class='info' id="storeHolidayTxt">매월 첫째주 / 셋째주 일요일 휴무</div>
             <!-- TODO(데이터 갱신 시각): 매장 목록 스냅샷 data/salons_live.json의 updated_at은 정적 목록 기준일이라 이 화면의 실시간 예약 현황 날짜가 아니다. 날짜를 여기에 하드코딩하지 말고, Firestore 동기화 시각을 표시하는 방식으로 연결할 것. -->
-            <div class='info' id="storeFirstStepTxt">날짜를 고르고 → 빈 시간을 눌러 → 예약하기 · 예약 현황은 실시간으로 반영돼요</div>
+            <div class='info' id="storeFirstStepTxt"><button class="lds-i tip-d" type="button" aria-label="예약 방법" aria-expanded="false" data-tip="날짜를 고르고 빈 시간을 누른 뒤 예약하기를 누르면 됩니다. 예약 현황은 실시간으로 반영됩니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button></div>
 
             <!-- 관리자 모드 전용 통계 카드 -->
             <div id="adminStatsWrap" style="display:none; width:100%; margin-top:6px;">
@@ -4209,5 +4209,6 @@
     });
     </script>
 <script src="js/lds-controls.js" defer></script>
+<script src="js/lds-tip.js?v=20261211a"></script>
 </body>
 </html>
