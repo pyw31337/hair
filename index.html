@@ -567,8 +567,6 @@
         /* 매장 전용 페이지 안내: 헤더 바로 아래·캘린더 위에 두어, 헤더 안 공지 오버레이와 겹치지 않게 한다. */
         /* 전용 페이지 안내가 헤더 갤러리 레이어에 가려지지 않게 쌓임 순서를 올리고 배경을 둔다.
            (PR #7 뒤 라이브 확인에서 문구가 안 보이고 (i) 클릭이 가려졌던 문제 수정) */
-        .store-scope-note { position: relative; z-index: 10; margin: 14px 5% 0; padding: 8px 12px; border-radius: 12px; background: var(--lh-surface, #fff); color: var(--lh-muted-strong, #5b545d); font-size: 0.82rem; font-weight: 700; line-height: 1.5; text-align: center; }
-        .store-scope-note .lds-i { color: var(--lh-muted-strong, #5b545d); }
         .form_reserve.is-done > *:not(#reserveDone) { display: none !important; }
         .reserve-done { padding: 26px 20px 20px; text-align: center; }
         .reserve-done-check { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--lh-pink, #f35381); color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 56px; }
@@ -1597,8 +1595,6 @@
         </div>
     </div>
 
-    <!-- 이 페이지는 특정 매장 전용 예약 페이지라는 안내: 매장 목록·플랫폼 홈이 없어 첫 화면에서 범위를 밝힌다. 매장명은 updateShopUI()가 현재 매장으로 채운다. -->
-    <p class="store-scope-note"><b id="storeScopeName">J.Hair Shop</b> 전용 예약 페이지입니다 <button class="lds-i tip-d" type="button" aria-label="이 페이지 안내" aria-expanded="false" data-tip="렛츠헤어는 미용실 예약 서비스입니다. 이 페이지는 이 매장 전용 예약 페이지라 다른 매장 예약은 여기서 할 수 없습니다. 다른 매장이나 서비스 문의는 메뉴의 문의전화로 연락해 주세요."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button></p>
 
     <!-- 탭 네비게이션 -->
     <div class="container_tab">
@@ -1934,7 +1930,6 @@
         document.title = `${currentShop.name} 시술예약 | 렛츠헤어`;
         $('#storeTitleTxt').text(currentShop.title || currentShop.name);
         $('#asideStoreName').text(currentShop.title || currentShop.name);
-        $('#storeScopeName').text(currentShop.title || currentShop.name);
         $('#cardStoreName').text(currentShop.name);
         $('#cancelCardStoreName').text(currentShop.name);
         $('#storeHoursTxt').text(currentShop.hoursText || `${currentShop.startHour || 12}:00 ~ ${currentShop.endHour || 20}:00`);
