@@ -94,7 +94,7 @@ input, button, select, textarea { font-family: inherit; }
 .form_admin_close:hover { color: #c92557; }
 .form_admin_desc {
     margin: 0 0 12px;
-    font-size: 0.74rem;
+    font-size: max(12px, 0.74rem);
     color: #6b7280;
     line-height: 1.4;
 }
@@ -245,7 +245,7 @@ input, button, select, textarea { font-family: inherit; }
 .backdrop::-webkit-scrollbar-track { background: transparent; margin-top: 24px; margin-bottom: 24px; }
 .backdrop::-webkit-scrollbar-thumb { background: rgba(243, 83, 129, 0.4); border-radius: 999px; }
 .backdrop-header { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #f0eaf0; }
-.backdrop-kicker { display: block; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.14em; color: #c92557; margin-bottom: 4px; }
+.backdrop-kicker { display: block; font-size: max(12px, 0.68rem); font-weight: 900; letter-spacing: 0.14em; color: #c92557; margin-bottom: 4px; }
 .backdrop .bday { margin: 0; font-size: 1.25rem; font-weight: 800; color: #1e1b20; letter-spacing: -0.02em; display: block; }
 .backdrop .close { position: static; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--lh-surface-soft, #f7f3f6); color: var(--lh-muted-strong, #5b545d); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.16s ease, transform 0.16s ease, color 0.16s ease; padding: 0; flex-shrink: 0; filter: none; }
 .backdrop .close:hover { background: #ffe4ed; color: #c92557; transform: scale(1.08); }
@@ -256,13 +256,13 @@ input, button, select, textarea { font-family: inherit; }
 .backdrop .time-main { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .backdrop .time-hour { font-size: 1.1rem; font-weight: 800; color: #1e1b20; }
 .backdrop .time.reserved .time-hour { color: #6b6270; }
-.backdrop .time-badge { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.backdrop .time-badge { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size: max(12px, 0.72rem); font-weight: 800; padding: 3px 8px; border-radius: 999px; }
 .backdrop .time-badge.open { background: rgba(243, 83, 129, 0.12); color: #c92557; }
 .backdrop .time-badge.closed { background: #ebe5eb; color: #6b6270; }
-.backdrop .time-action-pill { margin-top: 8px; font-size: 0.78rem; font-weight: 800; color: #c92557; }
-.backdrop .time-sub { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.76rem; color: #6b636d; }
-.backdrop .time-style-tag { display:inline-flex; align-items:center; justify-content:center; line-height:1; background: #eae3ea; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 0.7rem; }
-.btn_cancel_quick { border: 0; background: #fee2e2; color: #b91c1c; border-radius: 4px; padding: 2px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+.backdrop .time-action-pill { margin-top: 8px; font-size: max(12px, 0.78rem); font-weight: 800; color: #c92557; }
+.backdrop .time-sub { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: max(12px, 0.76rem); color: #6b636d; }
+.backdrop .time-style-tag { display:inline-flex; align-items:center; justify-content:center; line-height:1; background: #eae3ea; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: max(12px, 0.7rem); }
+.btn_cancel_quick { border: 0; background: #fee2e2; color: #b91c1c; border-radius: 4px; padding: 2px 6px; font-size: max(12px, 0.72rem); font-weight: 700; cursor: pointer; }
 @media screen and (max-width: 640px) {
     .backdrop { left: 0; right: 0; bottom: 0; transform: none; width: 100%; border-radius: 26px 26px 0 0; padding: 20px 18px calc(var(--lh-safe-bottom, 0px) + 24px); max-height: 82dvh; }
     .backdrop .div_content { grid-template-columns: 1fr; gap: 8px; }
@@ -296,7 +296,7 @@ input, button, select, textarea { font-family: inherit; }
 
 .calendar .reserved {background-color: #eee; color: #6b6270;}
 .calendar .reserved:hover {border:1px solid #666; color:#333;}
-.calendar .style {border: 1px solid #bbb; border-radius: 20px; padding: 2px 6px; font-size: 0.5rem; font-weight: 800;}
+.calendar .style {border: 1px solid #bbb; border-radius: 20px; padding: 2px 6px; font-size: max(12px, 0.5rem); font-weight: 800;}
 th {background-color: #fff;padding: 0.5% 0; border-right: 1px solid #eee; background-color:transparent}
 td {border: 1px solid #eee; padding: 0.5rem; border-left: 0; border-bottom: 0;width: 14%; vertical-align: baseline;}
 th:last-child, td:last-child {border-right:0;}
@@ -416,7 +416,7 @@ th:last-child, td:last-child {border-right:0;}
     padding: 4px 10px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.22);
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     font-weight: 700;
     margin-top: 6px;
     position: static;
@@ -424,7 +424,7 @@ th:last-child, td:last-child {border-right:0;}
     color: #ffffff;
 }
 .card .discount div {
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     opacity: 1;
     font-weight: 700;
 }
@@ -440,7 +440,7 @@ th:last-child, td:last-child {border-right:0;}
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.25);
     color: #ffffff;
-    font-size: 0.72rem;
+    font-size: max(12px, 0.72rem);
     font-weight: 700;
 }
 
@@ -519,7 +519,7 @@ textarea.inbox {
 
 .reservehere {margin-bottom:-30px; background-color: #f35381; color: #fff; font-size: 0.8rem; padding: 5px 10px; border-radius: 20px; transform: translate(0, -32px); filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.5)); text-align: center; word-break: keep-all;}
 .reservehere span {width: 20px; height: 20px; background-color: #f35381; transform: translate(-50%,6px)rotate(45deg); position: absolute;left: 50%; z-index: -1;}
-.close_set {font-size: 0.7rem; border-radius: 2px; background-color: #6b6b6b; color: #fff; line-height: 110%; padding: 5px 2px;}
+.close_set {font-size: max(12px, 0.7rem); border-radius: 2px; background-color: #6b6b6b; color: #fff; line-height: 110%; padding: 5px 2px;}
 .close_cancel {background-color: #ddd; color:#4a4a4a;}
 
 .del {font-size: inherit;}
@@ -537,7 +537,7 @@ textarea.inbox {
 @media screen and (max-width: 960px) {
     .calendar .style { display: block; text-align: center; margin: 4px 0px;}
     .time button {padding:0;}
-    .status {font-size:0.5rem;}
+    .status {font-size:max(12px, 0.5rem);}
 }
 
 @media screen and (max-width: 834px) {
@@ -551,14 +551,14 @@ textarea.inbox {
     .date {font-size:0.8rem;}
     .calendar .style {padding:2px; line-height: 120%; margin:4px; border-radius: 5px; }
 
-    .time {font-size:0.6rem;padding: 5px 0;}
+    .time {font-size:max(12px, 0.6rem);padding: 5px 0;}
     .time span {margin-left:0;}
     .time button {display: contents;}
 
-    .close_set {font-size: 0.6rem; padding: 7px 2px;}
+    .close_set {font-size: max(12px, 0.6rem); padding: 7px 2px;}
     .reservehere {transform: translate(0, -30px);}
 
-    .holiday {font-size: 0.6rem; text-align: center;}
+    .holiday {font-size: max(12px, 0.6rem); text-align: center;}
     .status { float:none; }
     .del {display:none;}
 }
@@ -568,7 +568,7 @@ textarea.inbox {
     .month_prev {width:40px; height:40px; background-position-x: 11px;}
     .month_next {width:40px; height:40px; background-position-x: 14px;}
 
-    .copyright {font-size: 0.6rem;}
+    .copyright {font-size: max(12px, 0.6rem);}
     
 }
 
@@ -588,8 +588,8 @@ textarea.inbox {
 /* 가상 뷰 안내 — 본문에 펼쳐 두지 않고 접어 둔다 */
 .catalog-footnote.fineprint { margin-top: 10px; }
 .catalog-footnote.fineprint summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; letter-spacing: .04em; color: var(--muted, #8b8b8b); }
+  font-size: 12px; letter-spacing: .04em; color: var(--muted, #8b8b8b); }
 .catalog-footnote.fineprint summary::-webkit-details-marker { display: none; }
-.catalog-footnote.fineprint summary::after { content: "＋"; font-size: 11px; }
+.catalog-footnote.fineprint summary::after { content: "＋"; font-size: 12px; }
 .catalog-footnote.fineprint[open] summary::after { content: "－"; }
-.catalog-footnote.fineprint > p { margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted, #8b8b8b); max-width: 70ch; }
+.catalog-footnote.fineprint > p { margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted, #8b8b8b); max-width: 70ch; }
