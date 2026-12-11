@@ -716,6 +716,12 @@
             .catalog-action-bar { flex-direction: column; align-items: stretch; margin: 12px -20px -20px; padding: 12px 20px; }
             .btn-catalog-book-strong { width: 100%; }
         }
+        /* (i) 정보 마크: 안내 문구는 화면에 직접 쓰지 않고 (i) 뒤에 둔다.
+           hover(마우스)·click·touch(탭)로 열리고 바깥 클릭·Esc로 닫힌다. */
+        .info-tip { position: relative; display: inline-flex; vertical-align: middle; }
+        .info-tip-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #cbd5e1; background: #fff; color: #64748b; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+        .info-tip-pop { position: absolute; left: 0; top: 28px; z-index: 60; width: min(320px, 80vw); padding: 10px 12px; border-radius: 12px; background: #fff; color: #334155; font-size: 0.8125rem; line-height: 1.55; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); text-align: left; }
+        .info-tip-pop[hidden] { display: none; }
 </style>
 <link href="css/lds-controls.css" rel="stylesheet" />
 </head>
@@ -1315,7 +1321,30 @@
                                             <small id="catalogCtaSummary">소프트 레이어드 · 미디엄 · 사이드 뱅 · 로즈 브라운</small>
                                         </button>
                                     </div>
-                                    <details class="catalog-footnote fineprint"><summary>가상 뷰 안내</summary><p>360° 뷰와 헤어 합성 및 컬러 시뮬레이션은 상담 참고용 가상 뷰이며, 실제 시술 결과는 고객님의 모발 컨디션 및 디자이너 맞춤 상담에 따라 최적화됩니다.</p></details>
+                                    <span class="info-tip" data-info-tip>
+                                        <button type="button" class="info-tip-btn" aria-label="가상 뷰 안내 보기" aria-expanded="false">i</button>
+                                        <span class="info-tip-pop" role="tooltip" hidden>360° 뷰와 헤어 합성 및 컬러 시뮬레이션은 상담 참고용 가상 뷰이며, 실제 시술 결과는 고객님의 모발 컨디션 및 디자이너 맞춤 상담에 따라 최적화됩니다.</span>
+                                    </span>
+                                    <script>
+                                    // (i) 정보 마크: hover(마우스만)·click·touch(탭)로 열고,
+                                    // 150ms 닫힘 지연으로 버튼-말풍선 사이 틈에서 깜빡이지 않게 한다.
+                                    // 바깥 클릭·Esc로 닫힌다.
+                                    (function () {
+                                        var wrap = document.querySelector('[data-info-tip]');
+                                        if (!wrap) return;
+                                        var btn = wrap.querySelector('.info-tip-btn');
+                                        var pop = wrap.querySelector('.info-tip-pop');
+                                        var timer = null;
+                                        function open() { if (timer) { clearTimeout(timer); timer = null; } pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+                                        function closeSoon() { if (timer) clearTimeout(timer); timer = setTimeout(function () { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }, 150); }
+                                        function closeNow() { if (timer) { clearTimeout(timer); timer = null; } pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+                                        wrap.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(); });
+                                        wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') closeSoon(); });
+                                        btn.addEventListener('click', function () { if (pop.hidden) open(); else closeNow(); });
+                                        document.addEventListener('mousedown', function (e) { if (!wrap.contains(e.target)) closeNow(); });
+                                        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNow(); });
+                                    })();
+                                    </script>
                                 </div>
                             </div>
                         </div>
