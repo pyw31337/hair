@@ -569,6 +569,17 @@
            (PR #7 뒤 라이브 확인에서 문구가 안 보이고 (i) 클릭이 가려졌던 문제 수정) */
         .store-scope-note { position: relative; z-index: 10; margin: 14px 5% 0; padding: 8px 12px; border-radius: 12px; background: var(--lh-surface, #fff); color: var(--lh-muted-strong, #5b545d); font-size: 0.82rem; font-weight: 700; line-height: 1.5; text-align: center; }
         .store-scope-note .lds-i { color: var(--lh-muted-strong, #5b545d); }
+        .form_reserve.is-done > *:not(#reserveDone) { display: none !important; }
+        .reserve-done { padding: 26px 20px 20px; text-align: center; }
+        .reserve-done-check { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--lh-pink, #f35381); color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 56px; }
+        .reserve-done-title { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: var(--lh-ink, #2e2632); }
+        .reserve-done-summary { margin: 0 0 6px; font-size: 0.95rem; font-weight: 700; line-height: 1.6; color: var(--lh-ink, #2e2632); }
+        .reserve-done-note { margin: 0 0 18px; font-size: 0.82rem; line-height: 1.55; color: var(--lh-muted-strong, #5b545d); }
+        .reserve-done-share-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .reserve-done-share { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--lh-pink, #f35381); color: #fff; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+        .reserve-done-copy { width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid rgba(243, 83, 129, 0.35); border-radius: 12px; background: #fff; color: var(--lh-pink-deep, #d6336c); font: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+        .reserve-done-close { width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--lh-surface-soft, #f7f3f6); color: var(--lh-muted-strong, #5b545d); font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+        .copyright .lets-hub-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
         .store-notice-bar { bottom: 54px; min-height: 44px; box-sizing: border-box; }
         .container_tab .tabs { min-height: 60px; box-sizing: border-box; background: var(--lh-surface); border: 1px solid var(--lh-line-subtle); box-shadow: var(--lh-shadow-md); margin: 0 5%; }
         .container_tab .tab { appearance: none; -webkit-appearance: none; border: 0; outline: none; background: transparent; color: var(--lh-muted); min-height: 48px; box-sizing: border-box; font: inherit; font-weight: 700; border-radius: var(--lh-radius-pill); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
@@ -1453,6 +1464,19 @@
                 <textarea id="rcomment" name="rcomment" class="inbox" placeholder='요청사항을 입력하세요'></textarea>
             </div>
             <button type="submit" class="submit">예약하기</button>
+
+            <div class="reserve-done" id="reserveDone" style="display:none;" role="status">
+                <div class="reserve-done-check" aria-hidden="true">✓</div>
+                <h2 class="reserve-done-title">예약이 완료되었습니다</h2>
+                <p class="reserve-done-summary"><span id="reserveDoneName"></span><br><span id="reserveDoneWhen"></span><br><span id="reserveDoneStyle"></span></p>
+                <p class="reserve-done-note">예약하신 시간에 매장으로 방문해 주세요.</p>
+                <div class="reserve-done-share-row">
+                    <button type="button" class="reserve-done-share" onclick="shareKakao();">카카오톡으로 공유하기</button>
+                    <button class="lds-i tip-d" type="button" aria-label="공유 안내" aria-expanded="false" data-tip="예약 페이지 링크를 카카오톡으로 공유합니다. 예약한 날짜·시간·이름은 함께 보내지지 않습니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>
+                </div>
+                <button type="button" class="reserve-done-copy" onclick="share();">예약 링크 복사</button>
+                <button type="button" class="reserve-done-close" onclick="closeModal();">확인</button>
+            </div>
         </form>
 
         <!-- 예약 취소 폼 모달 -->
@@ -1609,7 +1633,7 @@
         <!-- JS 실시간 렌더링 -->
     </div>
 
-    <div class='copyright'>Copyright © 2024 J.Hairshop & Let's Hair All Rights Reserved.</div>
+    <div class='copyright'>Copyright © 2024 J.Hairshop & Let's Hair All Rights Reserved.<br><a class="lets-hub-link" href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></div>
 
     <!-- Let's Hair Design System Holiday Management Modal -->
     <div class="lh-modal-backdrop" id="modalHolidaySettings" role="dialog" aria-modal="true" aria-labelledby="holidayModalTitle" onclick="if (event.target === this) closeHolidayModal();">
@@ -2832,6 +2856,8 @@
         $(".aside, #catalogPanel").removeClass('is-open').hide();
         $(".formcover").stop(true, true).show().css("display", "flex");
         $(".form_reserve").stop(true, true).show();
+        $('#formReserve').removeClass('is-done');
+        $('#reserveDone').hide();
         $(".form_cancel").hide();
         $(".calcover, .calcovermini").css("filter", "blur(2px) opacity(0.5)");
 
@@ -2885,6 +2911,8 @@
 
     function closeModal() {
         setMenuButtonState(false);
+        $('#formReserve').removeClass('is-done');
+        $('#reserveDone').hide();
         $(".formcover").stop(true, true).hide();
         $(".form_reserve, .form_cancel, #catalogPanel, .aside").removeClass('is-open').hide();
         $(".calcover, .calcovermini").css("filter", "none");
@@ -4072,8 +4100,12 @@
             batch.set(resRef, newDoc);
             batch.set(slotRef, slotDoc);
             await withTimeout(batch.commit(), 15000);
-            alert(`예약이 완료되었습니다. ${dateStr} ${hour}시 (${styles.join(', ')})`);
-            closeModal();
+            $('#reserveDoneName').text(name ? `${name} 고객님` : '');
+            $('#reserveDoneWhen').text(`${dateStr} (${$('#cyoil').val()}) ${hour}시`);
+            $('#reserveDoneStyle').text(styles.join(', '));
+            if (activeTimer) clearInterval(activeTimer);
+            $('#formReserve').addClass('is-done');
+            $('#reserveDone').show();
             $('#formReserve')[0].reset();
         } catch(err) {
             console.error('Reservation add error:', err);
