@@ -721,6 +721,8 @@
         .info-tip { position: relative; display: inline-flex; vertical-align: middle; }
         .info-tip-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #cbd5e1; background: #fff; color: #64748b; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
         .info-tip-pop { position: absolute; left: 0; top: 28px; z-index: 60; width: min(320px, 80vw); padding: 10px 12px; border-radius: 12px; background: #fff; color: #334155; font-size: 0.8125rem; line-height: 1.55; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); text-align: left; }
+        /* 아래로 열릴 공간이 부족할 때(대화상자 하단 등)는 위로 연다 */
+        .info-tip-pop.up { top: auto; bottom: 28px; }
         .info-tip-pop[hidden] { display: none; }
 </style>
 <link href="css/lds-controls.css" rel="stylesheet" />
@@ -1335,7 +1337,26 @@
                                         var btn = wrap.querySelector('.info-tip-btn');
                                         var pop = wrap.querySelector('.info-tip-pop');
                                         var timer = null;
-                                        function open() { if (timer) { clearTimeout(timer); timer = null; } pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+                                        function open() {
+                                            if (timer) { clearTimeout(timer); timer = null; }
+                                            pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+                                            // 아래로 열릴 공간이 부족하면 위로 연다. (i)가 카탈로그 대화상자
+                                            // 스크롤 영역 맨 아래에 있을 때 말풍선이 잘려 보이지 않던 문제 방지.
+                                            pop.classList.remove('up');
+                                            var r = pop.getBoundingClientRect();
+                                            var limit = window.innerHeight - 8;
+                                            var p = wrap.parentElement;
+                                            while (p) {
+                                                var cs = getComputedStyle(p);
+                                                if (/(auto|scroll|hidden)/.test(cs.overflowY)) { limit = Math.min(limit, p.getBoundingClientRect().bottom - 4); break; }
+                                                p = p.parentElement;
+                                            }
+                                            if (r.bottom > limit) {
+                                                pop.classList.add('up');
+                                                r = pop.getBoundingClientRect();
+                                                if (r.top < 8) pop.classList.remove('up');
+                                            }
+                                        }
                                         function closeSoon() { if (timer) clearTimeout(timer); timer = setTimeout(function () { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }, 150); }
                                         function closeNow() { if (timer) { clearTimeout(timer); timer = null; } pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
                                         wrap.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(); });
