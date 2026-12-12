@@ -79,7 +79,7 @@
     left: 0;
     -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
-    border-radius: 4px;
+    border-radius: var(--lds-r-sm, 6px);
   }
   .checkbox-wrapper-10 .tgl-flip + .tgl-btn:after {
     content: attr(data-tg-on);
