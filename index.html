@@ -3726,10 +3726,10 @@
 
     // Pre-check corresponding service checkbox
     $('#cb1, #cb2, #cb3, #cb4').prop('checked', false);
-    if (selectedCategory === 'cut') $('#cb1').prop('checked', true);
-    else if (selectedCategory === 'perm') $('#cb2').prop('checked', true);
-    else if (selectedCategory === 'color') $('#cb3').prop('checked', true);
-    else if (selectedCategory === 'clinic') $('#cb4').prop('checked', true);
+    if (category === 'cut') $('#cb1').prop('checked', true);
+    else if (category === 'perm') $('#cb3').prop('checked', true);
+    else if (category === 'color') $('#cb2').prop('checked', true);
+    else $('#cb1').prop('checked', true);
 
     // 내일 14시부터 영업시간 내 첫 빈 시간을 최대 7일 탐색 (휴무일 제외)
     const startHour = Number(currentShop && currentShop.startHour) || 12;
