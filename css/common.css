@@ -1,4 +1,6 @@
-@import url(https://fonts.googleapis.com/earlyaccess/notosanskr.css); 
+/* 2026-12-13: earlyaccess(전 웨이트 전체 선언 → CSS 209KB) 대신 css2 동적 서브셋.
+   CSS 는 수 KB 로 줄고, 폰트 파일은 화면에 쓰인 글자 조각만 받는다. */
+@import url(https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap); 
 
 .items-holder { animation: moveSlideshow 55s linear infinite; }
 
