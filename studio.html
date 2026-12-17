@@ -819,6 +819,26 @@
             pointer-events: none;
         }
         .studio-toast.is-show { transform: translateX(-50%) translateY(0); }
+
+        /* ---------- 좁은 화면(≤720px) 대응 — 헤더·스테이지 넘침 방지 (2026-12-17) ---------- */
+        @media (max-width: 720px) {
+            .studio-nav { flex-wrap: wrap; gap: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); }
+            .studio-brand { flex: 1 1 auto; min-width: 0; }
+            .studio-title-wrap h1 { flex-wrap: wrap; }
+            .studio-gender-tabs { order: 3; flex: 1 1 100%; min-width: 0; }
+            .studio-gender-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); text-align: center; flex-wrap: wrap; }
+            .studio-nav-actions { flex: 0 0 auto; }
+            .studio-main { min-width: 0; }
+            .studio-main > *, .studio-stage-col, .stage-frame { min-width: 0; max-width: 100%; }
+            .stage-quick-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stage-topbar { flex-wrap: wrap; gap: var(--lds-sp-1, 4px); }
+            .stage-scrubber-card, .stage-recipe-card, .buildup-stack-card { max-width: 100%; }
+            .custom-select-dropdown { max-width: calc(100vw - 32px); }
+        }
+        @media (max-width: 400px) {
+            .studio-nav-actions .btn-nav-home { padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); }
+            .stage-pipeline-tag { white-space: normal; }
+        }
     </style>
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
