@@ -34,12 +34,10 @@
     wrap('menuopen', '#sideMenu');
   }
 
-  /* 07 당기면 늘어나기 — 터치 기기에서 맨 위를 당기면 새로고침 */
+  /* 07 당기면 늘어나기 — 맨 위를 당기면 새로고침(공용 SDK bindPull) */
   function initPull() {
     var M = L();
     if (!M || !M.bindPull) return;
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (!coarse) return;
     if (document.documentElement.__ldsPullBound) return;
     M.bindPull(document.documentElement, {
       content: document.body,
