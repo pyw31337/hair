@@ -64,11 +64,13 @@
         }
         .studio-title-wrap h1 { font-size: var(--lds-fs-lg, 17px); font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: var(--lds-sp-2, 8px); }
         .studio-title-wrap h1 span { font-family: 'Playfair Display', serif; font-style: italic; color: #f472b6; font-size: var(--lds-fs-lg, 17px); }
-        .studio-title-wrap small { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-sub); display: block; }
+        .studio-title-wrap small { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-sub); display: block; word-break: keep-all; }
 
         .studio-gender-tabs { display: flex; gap: var(--lds-sp-1, 4px); background: rgba(255, 255, 255, 0.05); padding: var(--lds-sp-1, 4px); border-radius: var(--studio-radius-full); border: 1px solid var(--studio-border); }
         .studio-gender-btn {
             border: 0;
+            white-space: nowrap;
+            word-break: keep-all;
             padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-full);
             background: transparent;
@@ -91,6 +93,8 @@
 
         .studio-nav-actions { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
         .btn-nav-home {
+            white-space: nowrap;
+            word-break: keep-all;
             padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-full);
             border: 1px solid var(--studio-border);
@@ -242,7 +246,10 @@
             left: 12px;
             right: 12px;
             padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
-            border-radius: var(--studio-radius-full);
+            border-radius: var(--lds-r-box, 16px); /* §28 — 여러 줄이 되는 배경에는 캡슐(999px) 금지 */
+            line-height: 1.45;
+            word-break: keep-all;
+            overflow-wrap: break-word;
             background: rgba(18, 16, 26, 0.82);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -798,6 +805,8 @@
         .btn-final-book:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(243, 83, 129, 0.55); }
         .btn-final-book strong { display: block; font-size: var(--lds-fs-body, 15px); font-weight: 800; }
         .btn-final-book small { display: block; margin-top: 3px; font-size: var(--lds-fs-caption, 12px); opacity: 0.9; }
+        .btn-save-style { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 16px; border: 1px solid var(--studio-border); border-radius: var(--studio-radius-full); background: rgba(255,255,255,.04); color: var(--studio-text-sub); font: inherit; font-size: var(--lds-fs-sm, 13px); font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
+        .btn-save-style:hover { background: rgba(255,255,255,.1); color: #fff; }
 
         /* Toast notification */
         .studio-toast {
@@ -819,6 +828,18 @@
             pointer-events: none;
         }
         .studio-toast.is-show { transform: translateX(-50%) translateY(0); }
+
+        /* ---------- 태블릿(721~920px) 대응 — 헤더 한 줄에 다 못 들어가 라벨이 단어 중간에서 꺾이던 문제 (2026-12-19) ---------- */
+        @media (max-width: 920px) {
+            .studio-nav { flex-wrap: wrap; gap: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); }
+            .studio-brand { flex: 1 1 auto; min-width: 0; }
+            .studio-gender-tabs { order: 3; flex: 1 1 100%; min-width: 0; }
+            .studio-gender-btn { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
+            .studio-nav-actions { flex: 0 0 auto; }
+        }
+        @media (max-width: 479px) {
+            .studio-gender-btn { flex-direction: column; gap: 2px; padding: var(--lds-sp-2, 8px) var(--lds-sp-1, 4px); }
+        }
 
         /* ---------- 좁은 화면(≤720px) 대응 — 헤더·스테이지 넘침 방지 (2026-12-17) ---------- */
         @media (max-width: 720px) {
@@ -888,16 +909,17 @@
                     
                         <img id="stageModelImg" src="image/catalog-turntable/female-len3-side.jpg" alt="헤어 모델 8각도 회전 프리뷰" draggable="false">
                         <span class="stage-color-mask" id="stageColorMask"></span>
-                    </div>
 
-                    <span class="stage-angle-badge" id="stageAngleBadge">정면 · 0° · 1/8</span>
-                    <span class="stage-compass" aria-hidden="true"></span>
-                    
-                    <div class="stage-pipeline-tag" id="stagePipelineTag">
-                        <span id="stagePipelineText"><b>MODEL C</b> · 정면 45컷 실사 앞머리 연동 (3단계 · 내추럴 오픈)</span>
-                    </div>
+                        <!-- 이미지 위 정보 칩 — 스테이지 뷰포트 안에 두어 상단바 문구를 가리지 않는다 (2026-12-19) -->
+                        <span class="stage-angle-badge" id="stageAngleBadge">정면 · 0° · 1/8</span>
+                        <span class="stage-compass" aria-hidden="true"></span>
 
-                    <span class="stage-drag-tip">좌우 드래그로 360° 회전</span>
+                        <div class="stage-pipeline-tag" id="stagePipelineTag">
+                            <span id="stagePipelineText"><b>MODEL C</b> · 정면 45컷 실사 앞머리 연동 (3단계 · 내추럴 오픈)</span>
+                        </div>
+
+                        <span class="stage-drag-tip">좌우 드래그로 360° 회전</span>
+                    </div>
                 </div>
             </div>
 
@@ -1393,6 +1415,7 @@
                         <strong>✂️ 이 1:1 맞춤 헤어 레시피로 10% 할인 예약하기</strong>
                         <small id="finalCtaMeta">소프트 레이어드 · 미디엄 기장 · 내추럴 오픈 · 내추럴 브라운</small>
                     </button>
+                    <button type="button" class="btn-save-style" onclick="saveStudioStyle()">♡ 이 스타일 저장 — 마이페이지에서 다시 보기</button>
                 </div>
             </div>
 
@@ -1949,6 +1972,30 @@
             
             // Redirect to index.html with reservation param
             window.location.href = `index.html?openReserve=1&styleRecipe=${encodeURIComponent(recipe)}`;
+        }
+
+        function saveStudioStyle() {
+            const lengthLabels = { 1: '숏', 2: '단발', 3: '미디엄', 4: '세미롱', 5: '롱' };
+            const bangLabels = { open: '내추럴 오픈', bangs: '시스루 뱅', side: '사이드 뱅' };
+            const texLabels = { straight: '직모', wavy: '반곱슬', curly: '강한 곱슬' };
+            const volLabels = { normal: '보통 숱', thick: '숱 많음', thin: '얇고 숱 적음' };
+            const damLabels = { healthy: '건강모', colored: '염색/펌 유경험모', bleached: '탈색/극손상모' };
+            const faceLabels = { oval: '계란형', round: '둥근형', square: '각진형', long: '긴형' };
+            const item = {
+                kind: 'studio',
+                label: `${studioState.styleName} · ${lengthLabels[studioState.length]} · ${bangLabels[studioState.bangs]}`,
+                meta: `${studioState.colorName} ${studioState.colorStrength}% · ${texLabels[studioState.diagTexture]} · ${volLabels[studioState.diagVolume]} · ${damLabels[studioState.diagDamage]} · ${faceLabels[studioState.diagFace]}`,
+                at: Date.now()
+            };
+            try {
+                const list = JSON.parse(localStorage.getItem('lets_hair_saved_styles') || '[]');
+                const arr = Array.isArray(list) ? list : [];
+                arr.unshift(item);
+                localStorage.setItem('lets_hair_saved_styles', JSON.stringify(arr.slice(0, 12)));
+                showToast('이 스타일을 저장했어요 — 마이페이지에서 다시 볼 수 있습니다');
+            } catch (e) {
+                showToast('스타일을 저장하지 못했어요');
+            }
         }
 
         function switchGender(g) {
