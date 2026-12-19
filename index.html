@@ -627,7 +627,7 @@
         .calendar-holiday-legend { display: none; }
         /* 320px: 셀 폭(약 41px)이 라벨 글자(크리스마스·정기 휴무)보다 좁아 잘리던 문제 — 점으로 바꾸고 달 아래 범례에 이름을 적는다 */
         @media screen and (max-width: 420px) {
-            .calendar-holiday-label { width: 8px; height: 8px; min-height: 0; margin: 4px auto 0; padding: 0; border: 0 !important; border-radius: 50%; background: transparent !important; font-size: 0; line-height: 0; overflow: visible; }
+            .calendar-holiday-label { width: 8px; height: 8px; min-height: 0; margin: 4px auto 0; padding: 0; border: 0 !important; border-radius: 50%; background: transparent !important; font-size: 0 !important; line-height: 0 !important; color: transparent !important; overflow: visible; }
             .calendar-holiday-label::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--lh-danger); }
             .calendar-holiday-label--muted::before { background: #b9aab3; }
             .calendar-holiday-label--open::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--lh-pink-deep); }
