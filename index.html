@@ -37,10 +37,12 @@
     <meta name="msapplication-TileColor" content="#0b1020">
     <meta name="theme-color" content="#0b1020">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-<link href="css/common.css?v=20261212a" rel="stylesheet" />
-    <link href="css/design-system.css?v=20261212a" rel="stylesheet" />
+    <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
+<script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
+<link href="css/common.css?v=20261220a" rel="stylesheet" />
+    <link href="css/design-system.css?v=20261220a" rel="stylesheet" />
     <link href="css/checkbox.css?v=20261212a" rel="stylesheet" />
     <link href="css/infinite-carousel-css-only.webflow.182ee2047.css" rel="stylesheet" type="text/css"/>
 
@@ -783,7 +785,7 @@
                 </button>
             </div>
             <button type="button" class="catalog-menu" onclick="openCatalog()">
-                <span class="catalog-menu-thumb"><img src="image/hero-glam-wave.webp" alt="롱 웨이브 헤어스타일 모델" loading="lazy" decoding="async"></span>
+                <span class="catalog-menu-thumb"><img data-lds-blur src="image/hero-glam-wave.webp" alt="롱 웨이브 헤어스타일 모델" loading="lazy" decoding="async"></span>
                 <span class="catalog-menu-copy"><em>HAIR CATALOG</em><strong>헤어 카탈로그</strong><small>스타일을 고르고 360°로<br>상담 준비를 시작하세요</small></span>
             </button>
             <div class="aside-nav-list">
@@ -886,7 +888,7 @@
                             </div>
                             <div class="catalog-360-stage" id="catalog360Stage" role="slider" aria-label="모델 360도 8각도 회전 미리보기" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" tabindex="0" draggable="false" ondragstart="return false" onpointerdown="startCatalogRotation(event)" onpointermove="moveCatalogRotation(event)" onpointerup="endCatalogRotation(event)" onpointercancel="endCatalogRotation(event)" onkeydown="handleCatalogRotationKey(event)">
                                 <div class="catalog-preview-image">
-                                    <img id="catalogModelImage" src="image/catalog-turntable/female-medium-8a-00.webp" alt="소프트 레이어드 여성 스타일 8각도 회전 프리뷰 정면" draggable="false" loading="lazy" decoding="async">
+                                    <img data-lds-blur id="catalogModelImage" src="image/catalog-turntable/female-medium-8a-00.webp" alt="소프트 레이어드 여성 스타일 8각도 회전 프리뷰 정면" draggable="false" loading="lazy" decoding="async">
                                     <span class="catalog-color-wash" id="catalogColorWash"></span>
                                     <div class="catalog-bangs-layer" id="catalogBangsLayer">
                                         <svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid meet" id="catalogBangsSvg"></svg>
@@ -938,7 +940,7 @@
                             <!-- Collapsed Summary -->
                             <div class="catalog-step-summary" id="catalogStep1Summary" onclick="toggleCatalogStep(1)" style="display:none;">
                                 <div class="step-summary-left">
-                                    <img class="step-summary-thumb" id="step1Thumb" src="image/generated-female-layered.webp" alt="선택한 헤어스타일 썸네일" loading="lazy" decoding="async">
+                                    <img data-lds-blur class="step-summary-thumb" id="step1Thumb" src="image/generated-female-layered.webp" alt="선택한 헤어스타일 썸네일" loading="lazy" decoding="async">
                                     <div class="step-summary-text">
                                         <strong id="step1ChosenName">소프트 레이어드</strong>
                                         <span id="step1ChosenMeta">여성 · 커트 · 미디엄</span>
@@ -961,85 +963,85 @@
                                 </div>
                                 <div class="catalog-style-grid" id="catalogStyleGrid" aria-label="스타일 목록">
                                     <button type="button" class="catalog-style-card is-selected" data-gender="female" data-category="cut" data-service="CUT" data-name="소프트 레이어드" data-length="3" data-length-label="미디엄" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-layered.webp" alt="소프트 레이어드 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 레이어드</span><small>미디엄</small>
+                                        <img data-lds-blur src="image/generated-female-layered.webp" alt="소프트 레이어드 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 레이어드</span><small>미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="cut" data-service="CUT" data-name="프렌치 보브" data-length="1" data-length-label="숏" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-bob.webp" alt="프렌치 보브 스타일 참고 이미지" loading="lazy" decoding="async"><span>프렌치 보브</span><small>숏</small>
+                                        <img data-lds-blur src="image/generated-female-bob.webp" alt="프렌치 보브 스타일 참고 이미지" loading="lazy" decoding="async"><span>프렌치 보브</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="cut" data-service="CUT" data-name="허쉬컷" data-length="4" data-length-label="미디엄 롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-hush.webp" alt="허쉬컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>허쉬컷</span><small>미디엄 롱</small>
+                                        <img data-lds-blur src="image/generated-female-hush.webp" alt="허쉬컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>허쉬컷</span><small>미디엄 롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="cut" data-service="CUT" data-name="C컬 보브" data-length="2" data-length-label="보브" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-lob.webp" alt="C컬 보브 스타일 참고 이미지" loading="lazy" decoding="async"><span>C컬 보브</span><small>보브</small>
+                                        <img data-lds-blur src="image/generated-female-lob.webp" alt="C컬 보브 스타일 참고 이미지" loading="lazy" decoding="async"><span>C컬 보브</span><small>보브</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="cut" data-service="CUT" data-name="시스루 뱅 롱" data-length="5" data-length-label="롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-bangs.webp" alt="시스루 뱅 롱 스타일 참고 이미지" loading="lazy" decoding="async"><span>시스루 뱅 롱</span><small>롱</small>
+                                        <img data-lds-blur src="image/generated-female-bangs.webp" alt="시스루 뱅 롱 스타일 참고 이미지" loading="lazy" decoding="async"><span>시스루 뱅 롱</span><small>롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="cut" data-service="CUT" data-name="롱 레이어드 컷" data-length="5" data-length-label="롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-korean-ribbon-wave.webp" alt="롱 레이어드 컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>롱 레이어드 컷</span><small>롱</small>
+                                        <img data-lds-blur src="image/hero-korean-ribbon-wave.webp" alt="롱 레이어드 컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>롱 레이어드 컷</span><small>롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="perm" data-service="PERM" data-name="빌드펌 롱웨이브" data-length="5" data-length-label="롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-wave.webp" alt="빌드펌 롱웨이브 스타일 참고 이미지" loading="lazy" decoding="async"><span>빌드펌 롱웨이브</span><small>롱</small>
+                                        <img data-lds-blur src="image/generated-female-wave.webp" alt="빌드펌 롱웨이브 스타일 참고 이미지" loading="lazy" decoding="async"><span>빌드펌 롱웨이브</span><small>롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="perm" data-service="PERM" data-name="레이어드 S펌" data-length="5" data-length-label="롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-korean-ribbon-wave.webp" alt="레이어드 S펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>레이어드 S펌</span><small>롱</small>
+                                        <img data-lds-blur src="image/hero-korean-ribbon-wave.webp" alt="레이어드 S펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>레이어드 S펌</span><small>롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="perm" data-service="PERM" data-name="소프트 히피펌" data-length="4" data-length-label="미디엄 롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-glam-wave.webp" alt="소프트 히피펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 히피펌</span><small>미디엄 롱</small>
+                                        <img data-lds-blur src="image/hero-glam-wave.webp" alt="소프트 히피펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 히피펌</span><small>미디엄 롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="perm" data-service="PERM" data-name="볼륨 C컬펌" data-length="3" data-length-label="미디엄" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-layered.webp" alt="볼륨 C컬펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>볼륨 C컬펌</span><small>미디엄</small>
+                                        <img data-lds-blur src="image/generated-female-layered.webp" alt="볼륨 C컬펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>볼륨 C컬펌</span><small>미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="perm" data-service="PERM" data-name="로우 번 업스타일" data-length="4" data-length-label="미디엄 롱" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-korean-curly-updo.webp" alt="로우 번 업스타일 참고 이미지" loading="lazy" decoding="async"><span>로우 번 업스타일</span><small>미디엄 롱</small>
+                                        <img data-lds-blur src="image/hero-korean-curly-updo.webp" alt="로우 번 업스타일 참고 이미지" loading="lazy" decoding="async"><span>로우 번 업스타일</span><small>미디엄 롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="color" data-service="COLOR" data-name="코코아 브라운" data-length="3" data-length-label="미디엄" data-tone="코코아 브라운" data-wash="rgba(103,65,44,0.24)" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-layered.webp" alt="코코아 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>코코아 브라운</span><small>컬러 · 미디엄</small>
+                                        <img data-lds-blur src="image/generated-female-layered.webp" alt="코코아 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>코코아 브라운</span><small>컬러 · 미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="color" data-service="COLOR" data-name="애쉬 베이지" data-length="5" data-length-label="롱" data-tone="애쉬 베이지" data-wash="rgba(192,176,150,0.22)" onclick="selectCatalogStyle(this)">
-                                        <img src="image/generated-female-wave.webp" alt="애쉬 베이지 컬러 참고 이미지" loading="lazy" decoding="async"><span>애쉬 베이지</span><small>컬러 · 롱</small>
+                                        <img data-lds-blur src="image/generated-female-wave.webp" alt="애쉬 베이지 컬러 참고 이미지" loading="lazy" decoding="async"><span>애쉬 베이지</span><small>컬러 · 롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="color" data-service="COLOR" data-name="코퍼 오렌지" data-length="3" data-length-label="미디엄" data-tone="코퍼 오렌지" data-wash="rgba(182,72,32,0.28)" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-korean-copper-wolf.webp" alt="코퍼 오렌지 컬러 참고 이미지" loading="lazy" decoding="async"><span>코퍼 오렌지</span><small>컬러 · 미디엄</small>
+                                        <img data-lds-blur src="image/hero-korean-copper-wolf.webp" alt="코퍼 오렌지 컬러 참고 이미지" loading="lazy" decoding="async"><span>코퍼 오렌지</span><small>컬러 · 미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="female" data-category="color" data-service="COLOR" data-name="로즈 브라운" data-length="2" data-length-label="보브" data-tone="로즈 브라운" data-wash="rgba(154,74,92,0.23)" onclick="selectCatalogStyle(this)">
-                                        <img src="image/hero-cute-bob.webp" alt="로즈 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>로즈 브라운</span><small>컬러 · 보브</small>
+                                        <img data-lds-blur src="image/hero-cute-bob.webp" alt="로즈 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>로즈 브라운</span><small>컬러 · 보브</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="cut" data-service="CUT" data-name="텍스처 투블럭" data-length="1" data-length-label="숏" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-twoblock.webp" alt="텍스처 투블럭 스타일 참고 이미지" loading="lazy" decoding="async"><span>텍스처 투블럭</span><small>숏</small>
+                                        <img data-lds-blur src="image/generated-male-twoblock.webp" alt="텍스처 투블럭 스타일 참고 이미지" loading="lazy" decoding="async"><span>텍스처 투블럭</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="cut" data-service="CUT" data-name="댄디 크롭" data-length="1" data-length-label="숏" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-crop.webp" alt="댄디 크롭 스타일 참고 이미지" loading="lazy" decoding="async"><span>댄디 크롭</span><small>숏</small>
+                                        <img data-lds-blur src="image/generated-male-crop.webp" alt="댄디 크롭 스타일 참고 이미지" loading="lazy" decoding="async"><span>댄디 크롭</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="cut" data-service="CUT" data-name="리프컷" data-length="4" data-length-label="미디엄 롱" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-leaf.webp" alt="리프컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>리프컷</span><small>미디엄 롱</small>
+                                        <img data-lds-blur src="image/generated-male-leaf.webp" alt="리프컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>리프컷</span><small>미디엄 롱</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="cut" data-service="CUT" data-name="소프트 울프컷" data-length="3" data-length-label="미디엄" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/hero-wolf-cut.webp" alt="소프트 울프컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 울프컷</span><small>미디엄</small>
+                                        <img data-lds-blur src="image/hero-wolf-cut.webp" alt="소프트 울프컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>소프트 울프컷</span><small>미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="cut" data-service="CUT" data-name="쉐도우 다운컷" data-length="2" data-length-label="숏" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/hero-korean-dandy-perm.webp" alt="쉐도우 다운컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>쉐도우 다운컷</span><small>숏</small>
+                                        <img data-lds-blur src="image/hero-korean-dandy-perm.webp" alt="쉐도우 다운컷 스타일 참고 이미지" loading="lazy" decoding="async"><span>쉐도우 다운컷</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="perm" data-service="PERM" data-name="가르마 펌" data-length="3" data-length-label="미디엄" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-part.webp" alt="가르마 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>가르마 펌</span><small>미디엄</small>
+                                        <img data-lds-blur src="image/generated-male-part.webp" alt="가르마 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>가르마 펌</span><small>미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="perm" data-service="PERM" data-name="애즈 펌" data-length="3" data-length-label="미디엄" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/catalog-spin-male-00.webp" alt="애즈 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>애즈 펌</span><small>미디엄</small>
+                                        <img data-lds-blur src="image/catalog-spin-male-00.webp" alt="애즈 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>애즈 펌</span><small>미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="perm" data-service="PERM" data-name="쉐도우 펌" data-length="2" data-length-label="숏" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/hero-korean-dandy-perm.webp" alt="쉐도우 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>쉐도우 펌</span><small>숏</small>
+                                        <img data-lds-blur src="image/hero-korean-dandy-perm.webp" alt="쉐도우 펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>쉐도우 펌</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="perm" data-service="PERM" data-name="볼륨 다운펌" data-length="1" data-length-label="숏" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-twoblock.webp" alt="볼륨 다운펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>볼륨 다운펌</span><small>숏</small>
+                                        <img data-lds-blur src="image/generated-male-twoblock.webp" alt="볼륨 다운펌 스타일 참고 이미지" loading="lazy" decoding="async"><span>볼륨 다운펌</span><small>숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="color" data-service="COLOR" data-name="블루 블랙" data-length="2" data-length-label="숏" data-tone="블루 블랙" data-wash="rgba(25,48,85,0.26)" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/hero-korean-dandy-perm.webp" alt="블루 블랙 컬러 참고 이미지" loading="lazy" decoding="async"><span>블루 블랙</span><small>컬러 · 숏</small>
+                                        <img data-lds-blur src="image/hero-korean-dandy-perm.webp" alt="블루 블랙 컬러 참고 이미지" loading="lazy" decoding="async"><span>블루 블랙</span><small>컬러 · 숏</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="color" data-service="COLOR" data-name="애쉬 브라운" data-length="3" data-length-label="미디엄" data-tone="애쉬 브라운" data-wash="rgba(125,100,84,0.23)" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/hero-wolf-cut.webp" alt="애쉬 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>애쉬 브라운</span><small>컬러 · 미디엄</small>
+                                        <img data-lds-blur src="image/hero-wolf-cut.webp" alt="애쉬 브라운 컬러 참고 이미지" loading="lazy" decoding="async"><span>애쉬 브라운</span><small>컬러 · 미디엄</small>
                                     </button>
                                     <button type="button" class="catalog-style-card" data-gender="male" data-category="color" data-service="COLOR" data-name="스모키 그레이" data-length="1" data-length-label="숏" data-tone="스모키 그레이" data-wash="rgba(109,116,129,0.28)" onclick="selectCatalogStyle(this)" style="display:none;">
-                                        <img src="image/generated-male-crop.webp" alt="스모키 그레이 컬러 참고 이미지" loading="lazy" decoding="async"><span>스모키 그레이</span><small>컬러 · 숏</small>
+                                        <img data-lds-blur src="image/generated-male-crop.webp" alt="스모키 그레이 컬러 참고 이미지" loading="lazy" decoding="async"><span>스모키 그레이</span><small>컬러 · 숏</small>
                                     </button>
                                 </div>
                             </div>
@@ -1565,12 +1567,12 @@
 
             <!-- 관리자 모드 전용 통계 카드 -->
             <div id="adminStatsWrap" style="display:none; width:100%; margin-top:6px;">
-                <div class='info admin_total'><span id="statsMonthTxt"></span>월 누적 총계 <b id="statsTotalCount">0</b>건</div>
+                <div class='info admin_total'><span id="statsMonthTxt"></span>월 누적 총계 <b id="statsTotalCount" data-lds-roll>0</b>건</div>
                 <div class='info'>
-                    <span id="statsCutCount">커트 0건</span>
-                    <span id="statsColorCount">염색 0건</span>
-                    <span id="statsPermCount">파마 0건</span>
-                    <span id="statsEtcCount">기타 0건</span>
+                    <span id="statsCutCount" data-lds-roll>커트 0건</span>
+                    <span id="statsColorCount" data-lds-roll>염색 0건</span>
+                    <span id="statsPermCount" data-lds-roll>파마 0건</span>
+                    <span id="statsEtcCount" data-lds-roll>기타 0건</span>
                 </div>
             </div>
         </div>
@@ -1586,32 +1588,32 @@
         <div class="slider-wrapper">
             <div class="items-holder">
                 <div class="items">
-                    <img src="image/hero-lookbook-01.webp" loading="eager" class="item" alt="보브 컷의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-02.webp" loading="eager" class="item" alt="텍스처 펌의 한국인 성인 남성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-03.webp" loading="eager" class="item" alt="롱 레이어드 웨이브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-04.webp" loading="lazy" class="item" alt="투블럭 텍스처 컷의 한국인 성인 남성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-05.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-06.webp" loading="lazy" class="item" alt="로우 업스타일의 한국인 성인 여성 모델 후면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-07.webp" loading="lazy" class="item" alt="블런트 보브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-08.webp" loading="lazy" class="item" alt="내추럴 웨이브 펌의 한국인 성인 남성 모델 헤어 스타일"/>
-                    <img src="image/hero-lookbook-09.webp" loading="lazy" class="item" alt="볼륨 파마의 한국인 성인 남성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-10.webp" loading="lazy" class="item" alt="레이어드 롱 웨이브의 한국인 성인 여성 모델 헤어 스타일"/>
-                    <img src="image/hero-lookbook-11.webp" loading="lazy" class="item" alt="가르마 펌의 한국인 성인 남성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-12.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 후면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-01.webp" loading="eager" class="item" alt="보브 컷의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-02.webp" loading="eager" class="item" alt="텍스처 펌의 한국인 성인 남성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-03.webp" loading="eager" class="item" alt="롱 레이어드 웨이브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-04.webp" loading="lazy" class="item" alt="투블럭 텍스처 컷의 한국인 성인 남성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-05.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-06.webp" loading="lazy" class="item" alt="로우 업스타일의 한국인 성인 여성 모델 후면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-07.webp" loading="lazy" class="item" alt="블런트 보브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-08.webp" loading="lazy" class="item" alt="내추럴 웨이브 펌의 한국인 성인 남성 모델 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-09.webp" loading="lazy" class="item" alt="볼륨 파마의 한국인 성인 남성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-10.webp" loading="lazy" class="item" alt="레이어드 롱 웨이브의 한국인 성인 여성 모델 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-11.webp" loading="lazy" class="item" alt="가르마 펌의 한국인 성인 남성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-12.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 후면 헤어 스타일"/>
                 </div>
                 <div class="items">
-                    <img src="image/hero-lookbook-01.webp" loading="lazy" class="item" alt="보브 컷의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-02.webp" loading="lazy" class="item" alt="텍스처 펌의 한국인 성인 남성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-03.webp" loading="lazy" class="item" alt="롱 레이어드 웨이브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-04.webp" loading="lazy" class="item" alt="투블럭 텍스처 컷의 한국인 성인 남성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-05.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-06.webp" loading="lazy" class="item" alt="로우 업스타일의 한국인 성인 여성 모델 후면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-07.webp" loading="lazy" class="item" alt="블런트 보브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-08.webp" loading="lazy" class="item" alt="내추럴 웨이브 펌의 한국인 성인 남성 모델 헤어 스타일"/>
-                    <img src="image/hero-lookbook-09.webp" loading="lazy" class="item" alt="볼륨 파마의 한국인 성인 남성 모델 45도 헤어 스타일"/>
-                    <img src="image/hero-lookbook-10.webp" loading="lazy" class="item" alt="레이어드 롱 웨이브의 한국인 성인 여성 모델 헤어 스타일"/>
-                    <img src="image/hero-lookbook-11.webp" loading="lazy" class="item" alt="가르마 펌의 한국인 성인 남성 모델 측면 헤어 스타일"/>
-                    <img src="image/hero-lookbook-12.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 후면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-01.webp" loading="lazy" class="item" alt="보브 컷의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-02.webp" loading="lazy" class="item" alt="텍스처 펌의 한국인 성인 남성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-03.webp" loading="lazy" class="item" alt="롱 레이어드 웨이브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-04.webp" loading="lazy" class="item" alt="투블럭 텍스처 컷의 한국인 성인 남성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-05.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-06.webp" loading="lazy" class="item" alt="로우 업스타일의 한국인 성인 여성 모델 후면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-07.webp" loading="lazy" class="item" alt="블런트 보브의 한국인 성인 여성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-08.webp" loading="lazy" class="item" alt="내추럴 웨이브 펌의 한국인 성인 남성 모델 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-09.webp" loading="lazy" class="item" alt="볼륨 파마의 한국인 성인 남성 모델 45도 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-10.webp" loading="lazy" class="item" alt="레이어드 롱 웨이브의 한국인 성인 여성 모델 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-11.webp" loading="lazy" class="item" alt="가르마 펌의 한국인 성인 남성 모델 측면 헤어 스타일"/>
+                    <img data-lds-blur src="image/hero-lookbook-12.webp" loading="lazy" class="item" alt="롱 웨이브의 한국인 성인 여성 모델 후면 헤어 스타일"/>
                 </div>
             </div>
         </div>
@@ -1644,11 +1646,13 @@
     <!-- 미니 달력 (날짜별 보기) -->
     <div class='calcovermini' id="calCoverMini">
         <!-- JS 실시간 렌더링 -->
+        <div class="lds-skeleton-group" aria-hidden="true" style="padding:var(--lds-sp-4, 16px)"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--block"></span></div>
     </div>
 
     <!-- 대형 달력 (한번에 보기) -->
     <div class='calcover' id="calCoverAll" style="display:none;">
         <!-- JS 실시간 렌더링 -->
+        <div class="lds-skeleton-group" aria-hidden="true" style="padding:var(--lds-sp-4, 16px)"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--block"></span></div>
     </div>
 
     <div class='copyright'>Copyright © 2024 J.Hairshop & Let's Hair All Rights Reserved.</div>
@@ -1884,19 +1888,24 @@
             };
         }).get().filter(Boolean);
 
+        const saveSvcBtn = document.querySelector('.service-editor-save');
         if (!services.length) {
+            if (saveSvcBtn && window.LDSMotion) window.LDSMotion.shake(saveSvcBtn);
             alert('시술명을 하나 이상 입력해 주세요.');
             return;
         }
 
         const legacyStyles = services.map((service) => service.name);
+        if (window.LDSMotion && saveSvcBtn) window.LDSMotion.setButtonLoading(saveSvcBtn, true);
         try {
             await db.collection('hairShops').doc(currentShopId).update({ services, styles: legacyStyles });
             currentShop = { ...currentShop, services, styles: legacyStyles };
             updateShopUI();
+            if (window.LDSMotion && saveSvcBtn) { window.LDSMotion.setButtonLoading(saveSvcBtn, false); window.LDSMotion.setButtonDone(saveSvcBtn, { resetAfter: 1600 }); }
             alert('시술 메뉴가 저장되었습니다.');
         } catch (error) {
             console.error('Service save error:', error);
+            if (window.LDSMotion && saveSvcBtn) window.LDSMotion.setButtonLoading(saveSvcBtn, false);
             alert('시술 메뉴를 저장하지 못했습니다. 네트워크 연결을 확인해 주세요.');
         }
     }
@@ -2653,10 +2662,15 @@
         const dateInput = $('#modalHolidayDate').val().trim();
         const reasonInput = $('#modalHolidayReason').val().trim() || '임시 휴무';
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateInput)) {
+            const md = document.getElementById('modalHolidayDate');
+            if (md) { md.setAttribute('aria-invalid', 'true'); if (window.LDSMotion) window.LDSMotion.shake(md); }
             showToast('올바른 날짜 형식(YYYY-MM-DD)을 입력해 주세요.', 'error');
             return;
         }
+        const addHolidayBtn = document.querySelector('#modalHolidaySettings [onclick*="submitCustomHolidayModal"]');
+        if (window.LDSMotion && addHolidayBtn) window.LDSMotion.setButtonLoading(addHolidayBtn, true);
         await addCustomHolidayAdmin(dateInput, reasonInput);
+        if (window.LDSMotion && addHolidayBtn) { window.LDSMotion.setButtonLoading(addHolidayBtn, false); window.LDSMotion.setButtonDone(addHolidayBtn, { resetAfter: 1500 }); }
         $('#modalHolidayDate').val('');
         $('#modalHolidayReason').val('');
     }
@@ -4051,6 +4065,8 @@
         const date = normaliseCustomHolidayDate($('#customHolidayDate').val());
         const name = String($('#customHolidayName').val() || '').trim().slice(0, 18) || '임시 휴무';
         if (!date) {
+            const cd = document.getElementById('customHolidayDate');
+            if (cd) { cd.setAttribute('aria-invalid', 'true'); if (window.LDSMotion) window.LDSMotion.shake(cd); }
             showToast('날짜를 YYYY-MM-DD 형식으로 입력해 주세요.', 'error');
             $('#customHolidayDate').trigger('focus');
             return;
@@ -4088,6 +4104,14 @@
         const hour = parseInt(timeStr);
         const comment = $('#rcomment').val().trim();
 
+        const telDigits = tel.replace(/[^0-9]/g, '');
+        if (!/^01[016789][0-9]{7,8}$/.test(telDigits)) {
+            const telEl = document.getElementById('rtel');
+            if (window.LDSMotion && telEl) window.LDSMotion.shake(telEl);
+            showToast('연락처를 휴대폰 번호 11자리로 입력해 주세요.', 'error');
+            return;
+        }
+
         const [reserveYear, reserveMonth, reserveDay] = dateStr.split('-').map(Number);
         const closedInfo = getClosedDateInfo(reserveYear, reserveMonth, reserveDay);
         if (closedInfo.closed) {
@@ -4103,6 +4127,11 @@
 
         if (!styles.length) {
             $('.caution_style').fadeIn();
+            var styleBox = document.getElementById('styleCheckboxes');
+            if (styleBox) {
+                styleBox.setAttribute('aria-invalid', 'true');
+                if (window.LDSMotion) window.LDSMotion.shake(styleBox);
+            }
             return;
         }
 
@@ -4145,6 +4174,7 @@
 
         const submitBtn = $('#formReserve button[type="submit"]');
         submitBtn.prop('disabled', true);
+        if (window.LDSMotion && submitBtn[0]) window.LDSMotion.setButtonLoading(submitBtn[0], true);
         try {
             const batch = db.batch();
             batch.set(resRef, newDoc);
@@ -4166,6 +4196,7 @@
                 alert(`예약이 전송되지 않았습니다. 다시 시도하시거나 매장(${shopTel})으로 전화해 주세요.`);
             }
         } finally {
+            if (window.LDSMotion && submitBtn[0]) window.LDSMotion.setButtonLoading(submitBtn[0], false);
             submitBtn.prop('disabled', false);
         }
     }
@@ -4192,6 +4223,8 @@
 
         if (!isAdmin) {
             if (!/^[0-9]{4}$/.test(pw)) {
+                var pwEl = document.getElementById('rpw');
+                if (pwEl) { pwEl.setAttribute('aria-invalid', 'true'); if (window.LDSMotion) window.LDSMotion.shake(pwEl); }
                 alert('휴대폰 뒷번호 4자리를 숫자로 입력해 주세요.');
                 return;
             }
@@ -4212,15 +4245,19 @@
             resUpdate.cancelProof = pw;
         }
 
+        const cancelBtnEl = document.querySelector('#formCancel button[type="submit"]');
+        if (window.LDSMotion && cancelBtnEl) window.LDSMotion.setButtonLoading(cancelBtnEl, true);
         try {
             const batch = db.batch();
             batch.update(resRef, resUpdate);
             batch.update(slotRef, update);
             await withTimeout(batch.commit(), 15000);
+            if (window.LDSMotion && cancelBtnEl) { window.LDSMotion.setButtonLoading(cancelBtnEl, false); window.LDSMotion.setButtonDone(cancelBtnEl, { resetAfter: 1400 }); }
             alert('예약이 취소되었습니다.');
             closeModal();
         } catch(err) {
             console.error('Cancel error:', err);
+            if (window.LDSMotion && cancelBtnEl) window.LDSMotion.setButtonLoading(cancelBtnEl, false);
             if (err && err.code === 'permission-denied') {
                 alert('휴대폰 뒷번호 4자리가 일치하지 않습니다.');
             } else {
@@ -4271,9 +4308,14 @@
     function share() {
         $(".qr").show();
         const urlToShare = window.location.href;
+        const shareBtn = document.querySelector('.reserve-done-copy, .aside .share');
+        const M = window.LDSMotion;
+        if (M && shareBtn) M.setButtonLoading(shareBtn, true);
         navigator.clipboard.writeText(urlToShare).then(() => {
+            if (M && shareBtn) { M.setButtonLoading(shareBtn, false); M.setButtonDone(shareBtn, { resetAfter: 1600 }); }
             alert(`[${currentShop ? currentShop.name : '미용실'}] 전용 예약 링크가 복사되었습니다:\n${urlToShare}`);
         }).catch(() => {
+            if (M && shareBtn) { M.setButtonLoading(shareBtn, false); M.shake(shareBtn); }
             alert('예약 주소: ' + urlToShare);
         });
     }
@@ -4357,6 +4399,7 @@
     </script>
 <script src="js/lds-controls.js" defer></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
+<script src="js/hair-motion.js?v=20261220a" defer></script>
 
 <script>
 /* 서비스 워커 등록 — /hair/ 스코프 */

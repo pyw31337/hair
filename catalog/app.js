@@ -107,7 +107,7 @@
         ${open ? `<div class="gbody">${g.axes.map(a => `
           <div class="axis"><h4>${axesOf(gender)[a].label}${axesOf(gender)[a].image ? '' : (a === 'color' ? '' : ' <span class="tag">이미지 준비중</span>')}</h4>
           <div class="chips ${a === 'color' ? 'colors' : ''}">${valuesOf(gender, a).map(v => chip(a, v)).join('')}</div></div>`).join('')}
-          ${g.id === 'color' ? `<label class="range"><span>컬러 강도 <b id="sv">${strength}%</b></span><input type="range" min="0" max="100" value="${strength}" id="str"></label>` : ''}
+          ${g.id === 'color' ? `<label class="range"><span>컬러 강도 <b id="sv" data-lds-roll>${strength}%</b></span><input type="range" min="0" max="100" value="${strength}" id="str"></label>` : ''}
           ${gi < D.groups.length - 1 ? `<button class="next" data-group="${D.groups[gi + 1].id}">다음: ${D.groups[gi + 1].title} →</button>` : ''}
         </div>` : ''}
       </div>`;
@@ -138,8 +138,13 @@
       const arr = Array.isArray(list) ? list : [];
       arr.unshift(item);
       localStorage.setItem('lets_hair_saved_styles', JSON.stringify(arr.slice(0, 12)));
+      saveBtn.setAttribute('aria-pressed', 'true');
+      if (window.LDSMotion) {
+        window.LDSMotion.heartBurst(saveBtn, { target: saveBtn, size: 104 });
+        window.LDSMotion.setButtonDone(saveBtn, { resetAfter: 1600 });
+      }
       toast('이 스타일을 저장했어요');
-    } catch (e) { toast('저장하지 못했어요'); }
+    } catch (e) { if (window.LDSMotion) window.LDSMotion.shake(saveBtn); toast('저장하지 못했어요'); }
   });
   const cmp = $('#cmp');
   const hold = on => { if (!prev) return toast('먼저 옵션을 하나 바꿔보세요'); show(on ? prev : state, on ? '이전 모습' : null); };

@@ -861,8 +861,10 @@
             .stage-pipeline-tag { white-space: normal; }
         }
     </style>
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
+<script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
 <link href="css/lds-controls.css?v=20261212a" rel="stylesheet" />
 </head>
 <body>
@@ -907,7 +909,7 @@
                      role="slider" aria-label="8각도 회전 턴테이블" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" tabindex="0"
                      onpointerdown="startRotation(event)" onpointermove="moveRotation(event)" onpointerup="endRotation(event)" onpointercancel="endRotation(event)" onkeydown="handleRotationKey(event)">
                     
-                        <img id="stageModelImg" src="image/catalog-turntable/female-len3-side.jpg" alt="헤어 모델 8각도 회전 프리뷰" draggable="false">
+                        <img data-lds-blur id="stageModelImg" src="image/catalog-turntable/female-len3-side.jpg" alt="헤어 모델 8각도 회전 프리뷰" draggable="false">
                         <span class="stage-color-mask" id="stageColorMask"></span>
 
                         <!-- 이미지 위 정보 칩 — 스테이지 뷰포트 안에 두어 상단바 문구를 가리지 않는다 (2026-12-19) -->
@@ -927,7 +929,7 @@
             <div class="stage-scrubber-card">
                 <div class="stage-scrubber-header">
                     <span>360° 8각도 턴테이블 제어</span>
-                    <output id="stageScrubberOutput">1 / 8 앵글</output>
+                    <output id="stageScrubberOutput" data-lds-roll>1 / 8 앵글</output>
                 </div>
                 <input type="range" class="studio-slider" id="stageScrubber" min="0" max="7" step="1" value="0" oninput="setAngleFrame(this.value)">
                 <div class="stage-ticks-8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1105,7 +1107,7 @@
                 </div>
                 <div class="step-summary-bar" id="stepSummary1" onclick="toggleStep(1)">
                     <div class="step-summary-left">
-                        <img class="step-summary-thumb" id="summaryThumb1" src="image/catalog-turntable/thumb-layered.jpg" alt="선택 헤어스타일 썸네일">
+                        <img data-lds-blur class="step-summary-thumb" id="summaryThumb1" src="image/catalog-turntable/thumb-layered.jpg" alt="선택 헤어스타일 썸네일">
                         <div>
                             <strong id="summaryStyleName">소프트 레이어드</strong>
                             <span id="summaryStyleMeta">여성 · 커트 · 미디엄</span>
@@ -1124,7 +1126,7 @@
                     <div class="style-cards-grid" id="styleCardsGrid">
                         <!-- 1. 소프트 레이어드 -->
                         <div class="style-card-item is-selected" data-gender="female" data-category="cut" data-style-key="layered" data-name="소프트 레이어드" data-length="3" data-bangs="side" data-label="미디엄" data-thumb="image/catalog-turntable/thumb-layered.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-layered.jpg" alt="소프트 레이어드">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-layered.jpg" alt="소프트 레이어드">
                             <div class="style-card-info">
                                 <span class="style-card-name">소프트 레이어드</span>
                                 <span class="style-card-length">미디엄 · 사이드 뱅</span>
@@ -1133,7 +1135,7 @@
 
                         <!-- 2. 프렌치 보브 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="frenchbob" data-name="프렌치 보브" data-length="1" data-bangs="open" data-label="숏" data-thumb="image/catalog-turntable/thumb-frenchbob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-frenchbob.jpg" alt="프렌치 보브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-frenchbob.jpg" alt="프렌치 보브">
                             <div class="style-card-info">
                                 <span class="style-card-name">프렌치 보브</span>
                                 <span class="style-card-length">숏 · 내추럴 오픈</span>
@@ -1142,7 +1144,7 @@
 
                         <!-- 3. C컬 보브 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="ccurlbob" data-name="C컬 보브" data-length="2" data-bangs="open" data-label="단발" data-thumb="image/catalog-turntable/thumb-ccurlbob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-ccurlbob.jpg" alt="C컬 보브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-ccurlbob.jpg" alt="C컬 보브">
                             <div class="style-card-info">
                                 <span class="style-card-name">C컬 보브</span>
                                 <span class="style-card-length">단발 · 턱선 라인</span>
@@ -1151,7 +1153,7 @@
 
                         <!-- 4. 허쉬컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="hush" data-name="허쉬컷" data-length="4" data-bangs="bangs" data-label="세미롱" data-thumb="image/catalog-turntable/thumb-hush.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-hush.jpg" alt="허쉬컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-hush.jpg" alt="허쉬컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">허쉬컷</span>
                                 <span class="style-card-length">세미롱 · 시스루 뱅</span>
@@ -1160,7 +1162,7 @@
 
                         <!-- 5. 빌드펌 롱웨이브 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="buildwave" data-name="빌드펌 롱웨이브" data-length="5" data-bangs="side" data-label="롱" data-thumb="image/catalog-turntable/thumb-buildwave.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-buildwave.jpg" alt="빌드펌 롱웨이브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-buildwave.jpg" alt="빌드펌 롱웨이브">
                             <div class="style-card-info">
                                 <span class="style-card-name">빌드펌 롱웨이브</span>
                                 <span class="style-card-length">롱 · 사이드 뱅</span>
@@ -1169,7 +1171,7 @@
 
                         <!-- 6. 시스루 뱅 롱 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="seethrough" data-name="시스루 뱅 롱" data-length="5" data-bangs="bangs" data-label="롱" data-thumb="image/catalog-turntable/thumb-seethrough.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-seethrough.jpg" alt="시스루 뱅 롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-seethrough.jpg" alt="시스루 뱅 롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">시스루 뱅 롱</span>
                                 <span class="style-card-length">롱 · 시스루 뱅</span>
@@ -1178,7 +1180,7 @@
 
                         <!-- 7. 단발 태슬컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="tassel" data-name="단발 태슬컷" data-length="2" data-bangs="open" data-label="단발" data-thumb="image/catalog-turntable/thumb-tassel.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-tassel.jpg" alt="단발 태슬컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-tassel.jpg" alt="단발 태슬컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">단발 태슬컷</span>
                                 <span class="style-card-length">단발 · 스트레이트</span>
@@ -1187,7 +1189,7 @@
 
                         <!-- 8. 볼륨 C컬 단발 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="volumebob" data-name="볼륨 C컬 단발" data-length="2" data-bangs="bangs" data-label="단발" data-thumb="image/catalog-turntable/thumb-volumebob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-volumebob.jpg" alt="볼륨 C컬 단발">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-volumebob.jpg" alt="볼륨 C컬 단발">
                             <div class="style-card-info">
                                 <span class="style-card-name">볼륨 C컬 단발</span>
                                 <span class="style-card-length">단발 · 풍성한 볼륨</span>
@@ -1196,7 +1198,7 @@
 
                         <!-- 9. 픽시 숏컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="pixie" data-name="픽시 숏컷" data-length="1" data-bangs="open" data-label="숏" data-thumb="image/catalog-turntable/thumb-pixie.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-pixie.jpg" alt="픽시 숏컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-pixie.jpg" alt="픽시 숏컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">픽시 숏컷</span>
                                 <span class="style-card-length">숏 · 도회적 무드</span>
@@ -1205,7 +1207,7 @@
 
                         <!-- 10. 히피펌 세미롱 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="hippie" data-name="히피펌 세미롱" data-length="4" data-bangs="open" data-label="세미롱" data-thumb="image/catalog-turntable/thumb-hippie.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-hippie.jpg" alt="히피펌 세미롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-hippie.jpg" alt="히피펌 세미롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">히피펌 세미롱</span>
                                 <span class="style-card-length">세미롱 · 자유로운 컬</span>
@@ -1214,7 +1216,7 @@
 
                         <!-- 11. 슬릭 레이어드 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="sleek" data-name="슬릭 레이어드" data-length="3" data-bangs="open" data-label="미디엄" data-thumb="image/catalog-turntable/thumb-sleek.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-sleek.jpg" alt="슬릭 레이어드">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-sleek.jpg" alt="슬릭 레이어드">
                             <div class="style-card-info">
                                 <span class="style-card-name">슬릭 레이어드</span>
                                 <span class="style-card-length">미디엄 · 매끄러운 결</span>
@@ -1223,7 +1225,7 @@
 
                         <!-- 12. 젤리펌 롱 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="jelly" data-name="젤리펌 롱" data-length="5" data-bangs="bangs" data-label="롱" data-thumb="image/catalog-turntable/thumb-jelly.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-jelly.jpg" alt="젤리펌 롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-jelly.jpg" alt="젤리펌 롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">젤리펌 롱</span>
                                 <span class="style-card-length">롱 · 탱글한 탄력</span>
@@ -1258,7 +1260,7 @@
                     <div class="stage-scrubber-card" style="background:var(--studio-surface-raised);">
                         <div class="stage-scrubber-header">
                             <label for="sliderLength">희망 기장 단계 (1단계 숏 ~ 5단계 롱)</label>
-                            <output id="outputLength">3단계 · 미디엄</output>
+                            <output id="outputLength" data-lds-roll>3단계 · 미디엄</output>
                         </div>
                         <input type="range" class="studio-slider" id="sliderLength" min="1" max="5" step="1" value="3" oninput="changeLength(this.value)">
                         <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:max(12px, 0.65rem); color:var(--studio-text-sub);">
@@ -1345,7 +1347,7 @@
                     <div class="stage-scrubber-card" style="background:var(--studio-surface-raised);">
                         <div class="stage-scrubber-header">
                             <label for="sliderColorStrength">컬러 발색 강도</label>
-                            <output id="outputColorStrength">50%</output>
+                            <output id="outputColorStrength" data-lds-roll>50%</output>
                         </div>
                         <input type="range" class="studio-slider" id="sliderColorStrength" min="0" max="100" step="5" value="50" oninput="changeColorStrength(this.value)">
                     </div>
@@ -1415,7 +1417,7 @@
                         <strong>✂️ 이 1:1 맞춤 헤어 레시피로 10% 할인 예약하기</strong>
                         <small id="finalCtaMeta">소프트 레이어드 · 미디엄 기장 · 내추럴 오픈 · 내추럴 브라운</small>
                     </button>
-                    <button type="button" class="btn-save-style" onclick="saveStudioStyle()">♡ 이 스타일 저장 — 마이페이지에서 다시 보기</button>
+                    <button type="button" class="btn-save-style" onclick="saveStudioStyle()" aria-pressed="false">♡ 이 스타일 저장 — 마이페이지에서 다시 보기</button>
                 </div>
             </div>
 
@@ -1992,8 +1994,18 @@
                 const arr = Array.isArray(list) ? list : [];
                 arr.unshift(item);
                 localStorage.setItem('lets_hair_saved_styles', JSON.stringify(arr.slice(0, 12)));
+                const saveBtn = document.querySelector('.btn-save-style');
+                if (saveBtn) {
+                    saveBtn.setAttribute('aria-pressed', 'true');
+                    if (window.LDSMotion) {
+                        window.LDSMotion.heartBurst(saveBtn, { target: saveBtn, size: 112 });
+                        window.LDSMotion.setButtonDone(saveBtn, { resetAfter: 1600 });
+                    }
+                }
                 showToast('이 스타일을 저장했어요 — 마이페이지에서 다시 볼 수 있습니다');
             } catch (e) {
+                const saveBtn = document.querySelector('.btn-save-style');
+                if (saveBtn && window.LDSMotion) window.LDSMotion.shake(saveBtn);
                 showToast('스타일을 저장하지 못했어요');
             }
         }
@@ -2079,6 +2091,7 @@
         });
     </script>
 <script src="js/lds-controls.js" defer></script>
+<script src="js/hair-motion.js?v=20261220a" defer></script>
 
 <script>
 /* 서비스 워커 등록 — /hair/ 스코프 */
