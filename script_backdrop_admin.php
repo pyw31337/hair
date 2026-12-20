@@ -1,17 +1,19 @@
 <?php 
-session_start();
+require_once('admin_auth.php');
+
+// 관리자 + POST + CSRF 검증(실패 시 403)
+admin_require_read();
+
+// 인증을 통과한 뒤에만 DB 에 연결한다
 require_once('dbconn.php');
 
-if (!isset($_SESSION['apw']) || $_SESSION['apw'] !== ADMIN_PASSWORD) {
+$date = isset($_POST['date']) ? trim($_POST['date']) : '';
+$target_yoil = isset($_POST['yoil']) ? trim($_POST['yoil']) : '';
+
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
     exit;
 }
-
-$date = isset($_REQUEST['date']) ? trim($_REQUEST['date']) : ''; 
-$target_yoil = isset($_REQUEST['yoil']) ? trim($_REQUEST['yoil']) : ''; 
-
-if (empty($date)) {
-    exit;
-}
+$target_yoil = htmlspecialchars($target_yoil, ENT_QUOTES, 'UTF-8');
 
 $year = substr($date, 0, 4);
 $month = substr($date, 5, 2);

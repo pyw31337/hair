@@ -1,0 +1,22 @@
+name: Admin auth test
+
+on:
+  pull_request:
+    paths:
+      - '*.php'
+      - 'tests/admin_auth_test.sh'
+      - '.github/workflows/admin-auth-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  admin-auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 문법 검사
+        run: for f in *.php; do php -l "$f"; done
+      - name: 관리자 인증 점검(로그인 잠금·CSRF·쿠키 속성)
+        run: bash tests/admin_auth_test.sh
