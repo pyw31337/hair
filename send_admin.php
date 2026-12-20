@@ -1,14 +1,13 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 
-session_start();
-require_once('dbconn.php');
+require_once('admin_auth.php');
 
-// 관리자 세션 검증
-if (!isset($_SESSION['apw']) || $_SESSION['apw'] !== ADMIN_PASSWORD) {
-    echo "<script>alert('관리자 로그인이 필요합니다.'); location.href='admin.php';</script>";
-    exit;
-}
+// 관리자 + POST + CSRF 검증(실패 시 종료)
+admin_require_write('admin.php');
+
+// 인증을 통과한 뒤에만 DB 에 연결한다
+require_once('dbconn.php');
 
 $rname = isset($_POST['rname']) ? trim($_POST['rname']) : '';
 $rtel = isset($_POST['rtel']) ? trim($_POST['rtel']) : '';
@@ -30,9 +29,15 @@ $wip = isset($_SERVER["REMOTE_ADDR"]) ? $_SERVER["REMOTE_ADDR"] : '';
 
 $hstyle = trim(implode(' ', array_map('trim', $rstyle)));
 
-$holidate = isset($_REQUEST['holidate']) ? trim($_REQUEST['holidate']) : '';
-$method = isset($_REQUEST['method']) ? trim($_REQUEST['method']) : '';
-$hid = isset($_REQUEST['hid']) ? trim($_REQUEST['hid']) : '';
+$holidate = isset($_POST['holidate']) ? trim($_POST['holidate']) : '';
+$method = isset($_POST['method']) ? trim($_POST['method']) : '';
+$hid = isset($_POST['hid']) ? trim($_POST['hid']) : '';
+
+// 날짜 형식 검증(휴무 지정용)
+if ($holidate !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $holidate)) {
+    http_response_code(400);
+    exit;
+}
 
 if ($rcomment === '') {
     $rcomment = '-';

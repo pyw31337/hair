@@ -28,7 +28,9 @@ $connected = @mysqli_real_connect(
 );
 
 if (!$connected) {
-    die("데이터베이스 연결 실패: " . mysqli_connect_error());
+    error_log("[jhair] DB 연결 실패: " . mysqli_connect_error());
+    http_response_code(503);
+    die("일시적으로 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.");
 }
 
 $conn->set_charset(defined('DB_CHARSET') ? DB_CHARSET : "utf8mb4");

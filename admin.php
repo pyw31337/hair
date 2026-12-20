@@ -1,27 +1,37 @@
 <?php
-    session_start();
-    require_once('dbconn.php');
+    require_once('admin_auth.php');
+    admin_session_start();
+    admin_security_headers();
 
-    $apw = isset($_POST['apw']) ? $_POST['apw'] : null;
-
-    if ($apw !== null) {
-        if ($apw === ADMIN_PASSWORD) {
-            $_SESSION["apw"] = $apw;
-            session_regenerate_id(true);
-        } else {
+    // 로그인 시도(POST) — 실패 5회/15분이면 잠금
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apw'])) {
+        $login = admin_login((string)$_POST['apw']);
+        if ($login === 'locked') {
+            $min = (int)ceil(admin_locked_seconds() / 60);
+            echo "<script>alert('로그인 시도가 너무 많습니다. {$min}분 뒤에 다시 시도해 주세요.'); location.href='./';</script>";
+            exit;
+        }
+        if ($login === 'bad') {
             echo "<script>alert('비밀번호가 일치하지 않습니다.'); window.history.back();</script>";
             exit;
         }
+        // 성공: 새로고침 시 재전송 경고가 뜨지 않도록 GET 으로 이동
+        header('Location: admin.php');
+        exit;
     }
 
-    if (!isset($_SESSION["apw"]) || $_SESSION["apw"] !== ADMIN_PASSWORD) {
+    if (!admin_is_logged_in()) {
         echo "<script>alert('관리자 로그인이 필요합니다.'); location.href='./';</script>";
         exit;
     }
+
+    // 인증을 통과한 뒤에만 DB 에 연결한다
+    require_once('dbconn.php');
 ?>
 <?php 
-	$year = isset($_GET['year']) ? $_GET['year'] : date('Y');
-	$month = isset($_GET['month']) ? $_GET['month'] : date('m');
+	// 쿼리값은 숫자·날짜 형식만 허용(출력에 그대로 쓰이므로 XSS 방지)
+	$year = (isset($_GET['year']) && preg_match('/^\d{4}$/', $_GET['year'])) ? $_GET['year'] : date('Y');
+	$month = (isset($_GET['month']) && preg_match('/^(0?[1-9]|1[0-2])$/', $_GET['month'])) ? sprintf('%02d', (int)$_GET['month']) : date('m');
 
 	$date = "$year-$month-01"; 
 	$time = strtotime($date); 
@@ -32,9 +42,9 @@
     $today = date("Y-m-d");
     $today_time = date("H:i:s");
 
-    $sdate = isset($_REQUEST['date']) ? $_REQUEST['date'] : '';
-    $stime = isset($_REQUEST['time']) ? $_REQUEST['time'] : '';
-    $sname = isset($_REQUEST['name']) ? $_REQUEST['name'] : '';
+    $sdate = (isset($_REQUEST['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_REQUEST['date'])) ? $_REQUEST['date'] : '';
+    $stime = (isset($_REQUEST['time']) && preg_match('/^\d{1,2}$/', $_REQUEST['time'])) ? $_REQUEST['time'] : '';
+    $sname = isset($_REQUEST['name']) ? htmlspecialchars($_REQUEST['name'], ENT_QUOTES, 'UTF-8') : '';
     
     $limit_future = date('Y-m-d', strtotime($today. ' + 90 days'));
     $limit_past = date('Y-m-d', strtotime($today. ' - 30 days'));
@@ -169,6 +179,7 @@ foreach( $num as $key => $value ){
 
 
             <form class="form_notice" method="post" action="send_notice.php">
+            <?php echo admin_csrf_field(); ?>
                 <div class=list><div class='icon_notice'></div>
                 <?php
                     $select_query = "SELECT * FROM `jhair` WHERE id = '1'";
@@ -191,6 +202,7 @@ foreach( $num as $key => $value ){
         </div>
 
         <form class="form_reserve" method="post" action="send_admin.php">
+            <?php echo admin_csrf_field(); ?>
     
             <div class="card">
                 <div class="content">
@@ -234,6 +246,7 @@ foreach( $num as $key => $value ){
         </form>
 
         <form class="form_cancel" method="post" action="send_admin.php">
+            <?php echo admin_csrf_field(); ?>
             <div class="card">
                 <div class="content">
                     <div class="close"></div>
@@ -735,13 +748,15 @@ foreach( $num as $key => $value ){
         
     }
 
+    const ADMIN_CSRF = <?php echo json_encode(admin_csrf_token()); ?>;
+
     function drop_loadmore(date,yoil) {
 
         $.ajax({
             type: 'POST',
             url: 'script_backdrop_admin.php',
             dataType: 'html',    
-            data: {date,yoil},
+            data: {date,yoil,csrf: ADMIN_CSRF},
             success: function(data) {
                 $(".div_content").html(data); 
                 // $(".div_content").append(data);
@@ -759,7 +774,7 @@ foreach( $num as $key => $value ){
             type: 'POST',
             url: 'send_admin.php',
             dataType: 'html',    
-            data: {holidate,method,hid},
+            data: {holidate,method,hid,csrf: ADMIN_CSRF},
             success: function(data) {
                 const urlParams = new URL(location.href).searchParams;
                 const viewmode = urlParams.get('view');
