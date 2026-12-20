@@ -760,7 +760,9 @@
         /* 아래로 열릴 공간이 부족할 때(대화상자 하단 등)는 위로 연다 */
         .info-tip-pop.up { top: auto; bottom: 28px; }
         .info-tip-pop[hidden] { display: none; }
-</style>
+        /* LDS §2 caption 하한: 기본 small(작게) 이 12px 아래로 내려가지 않게 */
+        body small { font-size: max(12px, .85em); }
+    </style>
 <link href="css/lds-controls.css?v=20261212a" rel="stylesheet" />
 </head>
 <body>
