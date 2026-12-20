@@ -1,7 +1,7 @@
 // 렛츠헤어 서비스 워커 — /hair/ 스코프. 화면은 네트워크 우선(최신), 끊기면 저장본.
 // 이전에는 "구버전 정리용" no-op 워커였다(2026-12-17 실제 셸 캐시 워커로 교체).
 // 캐시 삭제는 자기 접두사(lets-hair-)만 — github.io 한 출처에 다른 서비스 캐시가 함께 있다.
-const CACHE = 'lets-hair-shell-v1';
+const CACHE = 'lets-hair-shell-v2';
 const PREFIX = 'lets-hair-';
 const CORE = ['./', './favicon/manifest.json', './favicon/android-icon-192x192.png', './favicon/512x512.png', './og-1200x630.png'];
 
