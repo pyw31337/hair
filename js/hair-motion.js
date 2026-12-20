@@ -40,7 +40,7 @@
     if (!M || !M.bindPull) return;
     if (document.documentElement.__ldsPullBound) return;
     M.bindPull(document.documentElement, {
-      content: document.body,
+      content: document.documentElement, // body 에 will-change 가 붙으면 fixed 모달의 기준이 body 로 바뀐다
       threshold: 72,
       onRefresh: function () { window.location.reload(); }
     });
