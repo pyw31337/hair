@@ -363,6 +363,7 @@ th:last-child, td:last-child {border-right:0;}
     position: absolute;
     top: 16px;
     right: 16px;
+    z-index: 3; /* 매장명(.store, opacity<1 stacking context)이 닫기 버튼 위에 그려져 클릭을 가로채지 않게 */
     width: 34px;
     height: 34px;
     border-radius: 50%;
