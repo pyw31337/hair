@@ -140,8 +140,8 @@ button,
   align-items: center;
   justify-content: center;
   gap: var(--lds-sp-2, 8px);
-  min-height: var(--lh-touch-target);
-  padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px);
+  min-height: var(--lds-btn-h, 40px); /* 얇고 넓게 (LDS §33-3) */
+  padding: var(--lds-sp-1, 4px) var(--lds-sp-5, 20px);
   border: 1px solid transparent;
   border-radius: var(--lh-radius-md);
   background: var(--lh-pink);
@@ -278,7 +278,7 @@ button,
   line-height: 1.2;
   border-radius: var(--lh-radius-pill);
   padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
-  min-height: var(--lds-hit, 44px);
+  min-height: var(--lds-btn-h, 40px);
   cursor: pointer;
   text-align: center;
   transition: color var(--lh-duration-fast) ease,

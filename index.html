@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
 <script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
 <link href="css/common.css?v=20261220b" rel="stylesheet" />
-    <link href="css/design-system.css?v=20261220a" rel="stylesheet" />
+    <link href="css/design-system.css?v=20261222s" rel="stylesheet" />
     <link href="css/checkbox.css?v=20261212a" rel="stylesheet" />
     <link href="css/infinite-carousel-css-only.webflow.182ee2047.css" rel="stylesheet" type="text/css"/>
 
@@ -584,7 +584,7 @@
         .reserve-done-close { width: 100%; min-height: 48px; margin-top: var(--lds-sp-2, 8px); border: 0; border-radius: var(--lds-r-lg, 16px); background: var(--lh-surface-soft, #f7f3f6); color: var(--lh-muted-strong, #5b545d); font: inherit; font-size: var(--lds-fs-body, 15px); font-weight: 700; cursor: pointer; }
                 .store-notice-bar { bottom: 54px; min-height: var(--lds-hit, 44px); box-sizing: border-box; }
         .container_tab .tabs { min-height: 60px; box-sizing: border-box; background: var(--lh-surface); border: 1px solid var(--lh-line-subtle); box-shadow: var(--lh-shadow-md); margin: 0 5%; }
-        .container_tab .tab { appearance: none; -webkit-appearance: none; border: 0; outline: none; background: transparent; color: var(--lh-muted); min-height: 48px; box-sizing: border-box; font: inherit; font-weight: 700; border-radius: var(--lh-radius-pill); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
+        .container_tab .tab { appearance: none; -webkit-appearance: none; border: 0; outline: none; background: transparent; color: var(--lh-muted); min-height: 40px; box-sizing: border-box; font: inherit; font-weight: 700; border-radius: var(--lh-radius-pill); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
         .container_tab .tab:hover:not(.tab_select) { background: var(--lh-pink-soft); color: var(--lh-pink-deep); }
         .container_tab .tab.tab_select { background: var(--lh-pink) !important; color: #ffffff !important; box-shadow: 0 4px 14px rgba(243, 83, 129, 0.35); }
 
@@ -653,10 +653,10 @@
         .admin-holiday-settings h3 { margin: 0 0 var(--lds-sp-1, 4px); color: var(--lh-ink); font-size: var(--lds-fs-body, 15px); }
         .admin-holiday-settings p { margin: 0 0 var(--lds-sp-3, 12px); color: var(--lh-muted); font-size: var(--lds-fs-caption, 12px); line-height: 1.45; }
         .holiday-rule-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lds-sp-2, 8px); }
-        .holiday-rule-chip { min-height: 42px; padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); border: 1px solid var(--lh-line); border-radius: var(--lds-r-md, 10px); background: rgba(255,255,255,0.8); color: var(--lh-muted-strong); font: inherit; font-size: var(--lds-fs-caption, 12px); font-weight: 800; cursor: pointer; }
+        .holiday-rule-chip { min-height: var(--lds-btn-h, 40px); padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); border: 1px solid var(--lh-line); border-radius: var(--lds-r-md, 10px); background: rgba(255,255,255,0.8); color: var(--lh-muted-strong); font: inherit; font-size: var(--lds-fs-caption, 12px); font-weight: 800; cursor: pointer; }
         .holiday-rule-chip.is-active { border-color: var(--lh-pink); background: var(--lh-pink-soft); color: var(--lh-pink-deep); }
         .holiday-date-entry { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-3, 12px); }
-        .holiday-date-entry .lh-button { grid-column: span 2; min-height: 42px; border: 0; background: var(--lh-pink); color: #fff; font-size: var(--lds-fs-sm, 13px); }
+        .holiday-date-entry .lh-button { grid-column: span 2; min-height: var(--lds-btn-h, 40px); border: 0; background: var(--lh-pink); color: #fff; font-size: var(--lds-fs-sm, 13px); }
         .custom-holiday-list { display: grid; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-3, 12px); }
         .custom-holiday-row { display: flex; align-items: center; justify-content: space-between; gap: var(--lds-sp-2, 8px); padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); border-radius: var(--lds-r-md, 10px); background: rgba(255,255,255,0.7); color: var(--lh-muted-strong); font-size: var(--lds-fs-caption, 12px); font-weight: 700; }
         .custom-holiday-row button { min-width: 34px; min-height: 34px; border: 0; border-radius: var(--lds-r-md, 10px); background: #fff0f3; color: var(--lh-pink-deep); font-size: var(--lds-fs-lg, 17px); cursor: pointer; }
@@ -668,7 +668,7 @@
             .tenant-bar { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
             .store-notice-bar { bottom: 52px; font-size: var(--lds-fs-caption, 12px); line-height: 1.35; }
             .container_tab .tabs { margin: 0 var(--lds-sp-5, 20px); }
-            .container_tab .tab { min-height: 46px; padding: 0.65rem 0.35rem; font-size: var(--lds-fs-body, 15px); }
+            .container_tab .tab { min-height: 36px; padding: var(--lds-sp-1, 4px) var(--lds-sp-2, 8px); font-size: var(--lds-fs-body, 15px); }
             .calendar-head { grid-template-columns: 1fr auto 1fr; gap: var(--lds-sp-2, 8px); margin-bottom: var(--lds-sp-5, 20px); }
             .calendar-month-label { font-size: var(--lds-fs-caption, 12px); }
             .calendar-month-button { width: 44px; height: 44px; }
@@ -1714,7 +1714,7 @@
                         <button type="button" class="lh-chip" style="flex:1; font-size:max(12px, 0.75rem); min-height:32px; padding:4px;" onclick="quickSetHolidayDate(2)">모레</button>
                         <button type="button" class="lh-chip" style="flex:1; font-size:max(12px, 0.75rem); min-height:32px; padding:4px;" onclick="quickSetHolidayDate(7)">다음주</button>
                     </div>
-                    <button type="button" class="lh-button" style="width: 100%; min-height:42px;" onclick="submitCustomHolidayModal()">+ 이 날짜를 휴무일로 등록</button>
+                    <button type="button" class="lh-button" style="width: 100%;" onclick="submitCustomHolidayModal()">+ 이 날짜를 휴무일로 등록</button>
                 </div>
 
                 <!-- 3. 현재 등록된 휴무일 목록 -->
@@ -1728,7 +1728,7 @@
                 </div>
             </div>
             <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--lh-line-subtle);">
-                <button type="button" class="lh-button" style="width: 100%; min-height:46px;" onclick="closeHolidayModal()">설정 완료 및 캘린더 반영</button>
+                <button type="button" class="lh-button" style="width: 100%;" onclick="closeHolidayModal()">설정 완료 및 캘린더 반영</button>
             </div>
         </div>
     </div>
