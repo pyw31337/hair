@@ -417,7 +417,7 @@
         }
         .custom-select-trigger {
             width: 100%;
-            height: 42px;
+            height: var(--lds-btn-h, 40px);
             padding: 0 var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: var(--studio-surface-raised);
@@ -540,6 +540,7 @@
             color: #fff;
         }
         .stack-pulse-dot {
+            flex: none;
             width: 7px;
             height: 7px;
             border-radius: 50%;
@@ -775,7 +776,7 @@
         /* Next Step Action Button */
         .btn-step-next {
             width: 100%;
-            height: 42px;
+            height: var(--lds-btn-h, 40px);
             border-radius: var(--studio-radius-md);
             border: 0;
             background: rgba(255, 255, 255, 0.08);
@@ -805,7 +806,7 @@
         .btn-final-book:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(243, 83, 129, 0.55); }
         .btn-final-book strong { display: block; font-size: var(--lds-fs-body, 15px); font-weight: 800; }
         .btn-final-book small { display: block; margin-top: 3px; font-size: var(--lds-fs-caption, 12px); opacity: 0.9; }
-        .btn-save-style { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 16px; border: 1px solid var(--studio-border); border-radius: var(--studio-radius-full); background: rgba(255,255,255,.04); color: var(--studio-text-sub); font: inherit; font-size: var(--lds-fs-sm, 13px); font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
+        .btn-save-style { display: block; width: 100%; min-height: var(--lds-btn-h, 40px); margin-top: 10px; padding: 10px 16px; border: 1px solid var(--studio-border); border-radius: var(--studio-radius-full); background: rgba(255,255,255,.04); color: var(--studio-text-sub); font: inherit; font-size: var(--lds-fs-sm, 13px); font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
         .btn-save-style:hover { background: rgba(255,255,255,.1); color: #fff; }
 
         /* Toast notification */
