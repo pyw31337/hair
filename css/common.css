@@ -596,3 +596,45 @@ textarea.inbox {
 .catalog-footnote.fineprint summary::after { content: "＋"; font-size: var(--lds-fs-caption, 12px); }
 .catalog-footnote.fineprint[open] summary::after { content: "－"; }
 .catalog-footnote.fineprint > p { margin: var(--lds-sp-2, 8px) 0 0; font-size: var(--lds-fs-caption, 12px); line-height: 1.6; color: var(--muted, #8b8b8b); max-width: 70ch; }
+
+/* ⓘ 안내 버튼: 1:1 정원 비율 유지 및 텍스트 우측 인라인 정렬 */
+.lds-i {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    padding: 0;
+    margin-left: 4px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: currentColor;
+    vertical-align: -3px;
+    cursor: pointer;
+    opacity: 0.85;
+}
+.lds-i::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+}
+.lds-i svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.store_name .info .lds-i {
+    color: #fff;
+    opacity: 0.9;
+}
