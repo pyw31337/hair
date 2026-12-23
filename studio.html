@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>LET'S HAIR STUDIO · 360° AI 1:1 맞춤 헤어 컨설팅 시뮬레이터</title>
-    <meta name="description" content="미용실 방문 전, 모바일과 태블릿으로 본인의 모발 컨디션에 맞춘 기장, 앞머리, 살롱 컬러를 8각도 360°로 시뮬레이션하고 내 얼굴에 실사 AI로 가상 착용해보세요.">
+    <title>LET'S HAIR STUDIO · 360° 1:1 맞춤 헤어 컨설팅 시뮬레이터</title>
+    <meta name="description" content="미용실 방문 전, 모바일과 태블릿으로 본인의 모발 컨디션에 맞춘 기장, 앞머리, 살롱 컬러를 8각도 360°로 시뮬레이션하고 샘플 스타일 이미지를 상담 참고용으로 확인해보세요.">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -876,7 +876,7 @@
             <div class="studio-logo-badge">✂️</div>
             <div class="studio-title-wrap">
                 <h1>LET'S HAIR <span>Studio</span></h1>
-                <small>360° AI 1:1 맞춤 헤어 컨설팅 시뮬레이터</small>
+                <small>360° 1:1 맞춤 헤어 컨설팅 시뮬레이터</small>
             </div>
         </a>
 
@@ -1353,7 +1353,7 @@
                         <input type="range" class="studio-slider" id="sliderColorStrength" min="0" max="100" step="5" value="50" oninput="changeColorStrength(this.value)">
                     </div>
 
-                    <button type="button" class="btn-step-next" onclick="goToStep(5)">다음: 대안 3번 실사 AI 내 얼굴 가상 착용 →</button>
+                    <button type="button" class="btn-step-next" onclick="goToStep(5)">다음: 샘플 스타일 미리보기 →</button>
                 </div>
             </div>
 
@@ -1362,32 +1362,32 @@
                 <div class="step-header" onclick="toggleStep(5)">
                     <div class="step-title-wrap">
                         <span class="step-badge">STEP 05</span>
-                        <h3>실사 AI 내 얼굴 가상 착용 (Try-On)</h3>
+                        <h3>샘플 스타일 미리보기</h3>
                     </div>
                     <span class="step-toggle-btn" id="stepToggle5">피팅 하기</span>
                 </div>
                 <div class="step-body" id="stepBody5" style="display:none;">
                     <div class="ai-banner">
                         <div class="ai-badge-row">
-                            <span class="badge-ai-spec">✨ 대안 3번 서버리스 AI 인페인팅</span>
-                            <span class="badge-ai-cost">⚡ 1.4s · 💰 건당 약 2.4원 ($0.0018)</span>
+                            <span class="badge-ai-spec">샘플 미리보기 안내</span>
+                            <span class="badge-ai-cost">서버 전송 없음 · AI 합성 아님</span>
                         </div>
-                        <h4 style="font-size:0.88rem; font-weight:800;">초저가 고화질 실사 AI 얼굴 합성 스튜디오</h4>
-                        <p style="font-size:max(12px, 0.72rem); color:var(--studio-text-sub); line-height:1.45;">고객님의 고유한 이목구비 윤곽을 100% 보존하면서 선택하신 기장, 앞머리, 살롱 컬러를 완벽한 스튜디오 화보급으로 정합합니다.</p>
+                        <h4 style="font-size:0.88rem; font-weight:800;">샘플 스타일 미리보기</h4>
+                        <p style="font-size:max(12px, 0.72rem); color:var(--studio-text-sub); line-height:1.45;">이 화면은 실제 AI 합성이 아닙니다. 서버로 사진을 전송하지 않으며, 준비된 샘플 이미지를 상담 참고용으로만 보여드립니다. 표시되는 이미지는 고객님 얼굴에 합성된 결과가 아닙니다.</p>
                     </div>
 
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <button type="button" class="btn-ai-generate" onclick="runAiSampleFitting()">
                             <span class="sparkle">✨</span>
                             <div>
-                                <strong>샘플 고객 실사로 AI 품질 즉시 확인 (Before &amp; After)</strong>
-                                <small>대안 3번 실사 디퓨전 인페인팅 퀄리티 실시간 체감</small>
+                                <strong>샘플 이미지로 스타일 미리보기 (Before &amp; After)</strong>
+                                <small>실제 합성 결과가 아닌 샘플 이미지입니다</small>
                             </div>
                         </button>
 
                         <label for="studioSelfieInput" class="btn-upload-direct">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span>내 사진 직접 촬영 / 업로드하여 피팅</span>
+                            <span>내 사진과 샘플 스타일 나란히 보기 (서버 전송 없음)</span>
                         </label>
                         <input type="file" id="studioSelfieInput" accept="image/*" capture="user" onchange="handleUserSelfieUpload(event)" style="display:none;">
                     </div>
@@ -1403,7 +1403,7 @@
 
                         <div style="display:flex; justify-content:space-between; font-size:max(12px, 0.68rem); color:var(--studio-text-sub); padding:0 4px;">
                             <span>◀ 좌측: 시술 전 원본 (BEFORE)</span>
-                            <span>우측: 실사 AI 맞춤 합성 (AFTER) ▶</span>
+                            <span>우측: 샘플 스타일 이미지 (AFTER) ▶</span>
                         </div>
 
                         <button type="button" class="btn-hold-original"
@@ -1827,7 +1827,7 @@
         }
 
         function runAiSampleFitting() {
-            showToast('⚡ RunPod Serverless GPU 텐서 연산 가동 중... (1.4초 소요)', 'info');
+            showToast('샘플 미리보기 불러오는 중... 서버 전송·AI 합성은 없습니다.', 'info');
             const before = new Image();
             const after = new Image();
             let count = 0;
@@ -1839,7 +1839,7 @@
                     $('#aiResultStage').slideDown(250);
                     initAiSplitEvents();
                     renderAiCanvas();
-                    showToast('💎 대안 3번 실사 AI 피팅이 완료되었습니다! (A+ 화보급)', 'success');
+                    showToast('샘플 스타일 미리보기입니다. 실제 AI 합성 결과가 아닙니다.', 'success');
                 }
             };
             before.onload = onBoth;
@@ -1851,7 +1851,7 @@
         function handleUserSelfieUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            showToast('⚡ 고객 사진 얼굴 랜드마크 분석 및 실사 인페인팅 중... (1.4초)', 'info');
+            showToast('내 사진과 샘플 스타일을 표시하는 중... 사진은 서버로 전송되지 않습니다.', 'info');
             const reader = new FileReader();
             reader.onload = function(evt) {
                 const uploaded = new Image();
@@ -1863,7 +1863,7 @@
                         $('#aiResultStage').slideDown(250);
                         initAiSplitEvents();
                         renderAiCanvas();
-                        showToast('💎 내 사진에 실사 AI 헤어 피팅이 완성되었습니다!', 'success');
+                        showToast('오른쪽 이미지는 내 얼굴에 합성된 결과가 아닌 샘플 스타일 이미지입니다.', 'success');
                     };
                     after.src = getAiAfterAsset();
                 };
