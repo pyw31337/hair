@@ -620,7 +620,7 @@
         .calendar-current-month strong { margin-top: 0; line-height: 1; }
         .calendar-month-label { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center; }
         .calendar-month-label .calendar-month-label-year { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 600; line-height: 1; opacity: 0.8; }
-        .calendar-month-label .calendar-month-label-month { display: block; margin-top: 2px; font-size: var(--lds-fs-lg, 17px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+        .calendar-month-label .calendar-month-label-month { display: block; margin-top: 0; font-size: var(--lds-fs-lg, 17px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
         .calcovermini, .calcover { width: 100%; max-width: 100%; box-sizing: border-box; margin: 0; padding: var(--lds-sp-5, 20px) 5% var(--lds-sp-12, 48px); }
         .calcovermini .calendar, .calcover .calendar { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
         .calcovermini .calendar th, .calcover .calendar th { height: 42px; padding: 0 2px; color: var(--lh-muted); font-size: var(--lds-fs-body, 15px); font-weight: 800; }
@@ -2273,14 +2273,14 @@
                 <button type="button" class="calendar-month-button" onclick="changeMonthWithAnimation(-1)" aria-label="이전 달 보기" ${canChangeMonth(-1) ? '' : 'disabled aria-disabled="true"'}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <span class="calendar-month-label" aria-label="${prev.year}년 ${prev.month}월"><span class="calendar-month-label-year" aria-hidden="true">${String(prev.year).slice(-2)}</span><span class="calendar-month-label-month" aria-hidden="true">${String(prev.month).padStart(2, '0')}</span></span>
+                <span class="calendar-month-label" aria-label="${prev.year}년 ${prev.month}월"><span class="calendar-month-label-month" aria-hidden="true">${String(prev.month).padStart(2, '0')}</span></span>
             </div>
             <button type="button" class="calendar-current-month" onclick="resetToToday()" aria-label="이번 달로 돌아가기">
                 <span>${currentYear}</span>
                 <strong>${String(currentMonth).padStart(2, '0')}</strong>
             </button>
             <div class="calendar-month-nav calendar-month-nav--next">
-                <span class="calendar-month-label" aria-label="${next.year}년 ${next.month}월"><span class="calendar-month-label-year" aria-hidden="true">${String(next.year).slice(-2)}</span><span class="calendar-month-label-month" aria-hidden="true">${String(next.month).padStart(2, '0')}</span></span>
+                <span class="calendar-month-label" aria-label="${next.year}년 ${next.month}월"><span class="calendar-month-label-month" aria-hidden="true">${String(next.month).padStart(2, '0')}</span></span>
                 <button type="button" class="calendar-month-button calendar-month-button--next" onclick="changeMonthWithAnimation(1)" aria-label="다음 달 보기" ${canChangeMonth(1) ? '' : 'disabled aria-disabled="true"'}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
