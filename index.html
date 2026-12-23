@@ -587,6 +587,13 @@
         .container_tab .tab { appearance: none; -webkit-appearance: none; border: 0; outline: none; background: transparent; color: var(--lh-muted); min-height: 40px; box-sizing: border-box; font: inherit; font-weight: 700; border-radius: var(--lh-radius-pill); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
         .container_tab .tab:hover:not(.tab_select) { background: var(--lh-pink-soft); color: var(--lh-pink-deep); }
         .container_tab .tab.tab_select { background: var(--lh-pink) !important; color: #ffffff !important; box-shadow: 0 4px 14px rgba(243, 83, 129, 0.35); }
+        /* 보기 전환 탭: 흰색 컨테이너 안쪽 여백을 사방 동일(4px)하게 — 핑크 활성 영역이 세로로 컨테이너를 채움 */
+        .container_tab .tabs { padding: 4px; align-items: stretch; }
+        .container_tab .tab,
+        .container_tab .tab.tab_select { align-self: stretch; height: auto; }
+        @media screen and (max-width: 640px) {
+            .container_tab .tab { min-height: 48px; padding: var(--lds-sp-2, 8px); }
+        }
 
         /* Physics-based Calendar Viewport & Track */
         .calendar-carousel-viewport { position: relative; width: 100%; max-width: 100%; margin: 0 auto; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -607,6 +614,13 @@
         .calendar-current-month { min-width: 96px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--lh-ink); cursor: pointer; line-height: 1; text-align: center; }
         .calendar-current-month span { display: block; font-size: var(--lds-fs-lg, 17px); font-weight: 700; }
         .calendar-current-month strong { display: block; margin-top: 1px; font-size: var(--lds-fs-display, clamp(32px, 5vw, 48px)); font-weight: 800; letter-spacing: -0.075em; }
+        /* 달력 연·월 헤더: 연도(작게) 위 / 월(크고 굵게) 아래 한 덩어리 */
+        .calendar-current-month { flex-direction: column; justify-content: center; gap: 0; }
+        .calendar-current-month span { line-height: 1; letter-spacing: 0.02em; }
+        .calendar-current-month strong { margin-top: 0; line-height: 1; }
+        .calendar-month-label { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center; }
+        .calendar-month-label .calendar-month-label-year { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 600; line-height: 1; opacity: 0.8; }
+        .calendar-month-label .calendar-month-label-month { display: block; margin-top: 2px; font-size: var(--lds-fs-lg, 17px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
         .calcovermini, .calcover { width: 100%; max-width: 100%; box-sizing: border-box; margin: 0; padding: var(--lds-sp-5, 20px) 5% var(--lds-sp-12, 48px); }
         .calcovermini .calendar, .calcover .calendar { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
         .calcovermini .calendar th, .calcover .calendar th { height: 42px; padding: 0 2px; color: var(--lh-muted); font-size: var(--lds-fs-body, 15px); font-weight: 800; }
@@ -645,7 +659,7 @@
         .calendar-grid-scroll-hint { display: none; }
         .backdrop { padding-bottom: max(5%, calc(var(--lh-safe-bottom) + 28px)); }
         .catalog-panel { padding-bottom: max(20px, calc(var(--lh-safe-bottom) + 20px)); }
-        .copyright { padding-bottom: max(16px, calc(var(--lh-safe-bottom) + 10px)); }
+        .copyright { padding-top: 4px; padding-bottom: max(24px, calc(var(--lh-safe-bottom) + 16px)); line-height: 1.6; text-align: center; box-sizing: border-box; }
         .aside .close { top: max(18px, calc(var(--lh-safe-top) + 8px)); }
         .aside-bottom-actions { padding-bottom: max(24px, calc(var(--lh-safe-bottom) + 14px)); }
 
@@ -1655,7 +1669,7 @@
         <div class="lds-skeleton-group" aria-hidden="true" style="padding:var(--lds-sp-4, 16px)"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--block"></span></div>
     </div>
 
-    <div class='copyright'>Copyright © 2024 J.Hairshop & Let's Hair All Rights Reserved.</div>
+    <div class='copyright'>Copyright © 2024 J Hairshop &amp; Let's Hair<br>All Rights Reserved</div>
 
     <!-- Let's Hair Design System Holiday Management Modal -->
     <div class="lh-modal-backdrop" id="modalHolidaySettings" role="dialog" aria-modal="true" aria-labelledby="holidayModalTitle" onclick="if (event.target === this) closeHolidayModal();">
@@ -2259,14 +2273,14 @@
                 <button type="button" class="calendar-month-button" onclick="changeMonthWithAnimation(-1)" aria-label="이전 달 보기" ${canChangeMonth(-1) ? '' : 'disabled aria-disabled="true"'}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <span class="calendar-month-label">${prev.year}.${String(prev.month).padStart(2, '0')}</span>
+                <span class="calendar-month-label" aria-label="${prev.year}년 ${prev.month}월"><span class="calendar-month-label-year" aria-hidden="true">${String(prev.year).slice(-2)}</span><span class="calendar-month-label-month" aria-hidden="true">${String(prev.month).padStart(2, '0')}</span></span>
             </div>
             <button type="button" class="calendar-current-month" onclick="resetToToday()" aria-label="이번 달로 돌아가기">
                 <span>${currentYear}</span>
                 <strong>${String(currentMonth).padStart(2, '0')}</strong>
             </button>
             <div class="calendar-month-nav calendar-month-nav--next">
-                <span class="calendar-month-label">${next.year}.${String(next.month).padStart(2, '0')}</span>
+                <span class="calendar-month-label" aria-label="${next.year}년 ${next.month}월"><span class="calendar-month-label-year" aria-hidden="true">${String(next.year).slice(-2)}</span><span class="calendar-month-label-month" aria-hidden="true">${String(next.month).padStart(2, '0')}</span></span>
                 <button type="button" class="calendar-month-button calendar-month-button--next" onclick="changeMonthWithAnimation(1)" aria-label="다음 달 보기" ${canChangeMonth(1) ? '' : 'disabled aria-disabled="true"'}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
