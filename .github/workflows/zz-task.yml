@@ -1,0 +1,81 @@
+name: zz-task
+on:
+  push:
+    branches: [feat-hair-weekly-guard]
+permissions:
+  contents: write
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat-hair-weekly-guard
+      - name: implement
+        run: |
+          cat > /tmp/task.py <<'PY'
+          import pathlib
+          p=pathlib.Path('scripts/collect_hair_salons_live.py')
+          t=p.read_text()
+          if 'empty-list guard' not in t:
+              t=t.replace('    salon_list = list(salons.values())\n',"    salon_list = list(salons.values())\n    if not salon_list:  # empty-list guard: 빈 목록이면 기존 데이터를 덮지 않는다\n        print('[GUARD] empty salon list; keeping existing data')\n        return\n")
+              p.write_text(t); print('guard patched')
+          wf='''name: collect-hair-weekly
+          on:
+            schedule:
+              - cron: '0 3 * * 1'
+            workflow_dispatch:
+          permissions:
+            contents: write
+          jobs:
+            collect:
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@v4
+                - name: check secret name only
+                  env:
+                    KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+                  run: |
+                    if [ -z "$KAKAO_REST_API_KEY" ]; then
+                      echo "::notice::KAKAO_REST_API_KEY secret is not registered; skipping collection (empty guard)"
+                      echo "SKIP_COLLECT=1" >> "$GITHUB_ENV"
+                    else
+                      echo "KAKAO_REST_API_KEY secret is present (name only checked)"
+                    fi
+                - name: collect hair salons
+                  if: env.SKIP_COLLECT != '1'
+                  env:
+                    KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+                  run: python3 scripts/collect_hair_salons_live.py
+                - name: empty-list guard
+                  if: env.SKIP_COLLECT != '1'
+                  run: |
+                    python3 - <<'PY2'
+                    import json, pathlib, sys
+                    p=pathlib.Path('data/salons_live.json')
+                    d=json.loads(p.read_text()) if p.exists() else {}
+                    n=d.get('total_unique_salons') or len(d.get('salons') or [])
+                    print('salons:',n)
+                    if not n:
+                        print('::error::empty salon list; refusing to commit')
+                        sys.exit(1)
+                    PY2
+                - name: commit if changed
+                  if: env.SKIP_COLLECT != '1'
+                  run: |
+                    git config user.name 'github-actions[bot]'
+                    git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                    git add data
+                    git diff --cached --quiet && echo 'no changes' || (git commit -m 'data: 주간 헤어살롱 수집' && git push)
+          '''
+          pathlib.Path('.github/workflows/collect-hair-weekly.yml').write_text(wf)
+          print('weekly workflow written')
+          PY
+          python3 /tmp/task.py
+          python3 -m py_compile scripts/collect_hair_salons_live.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'feat: 빈목록 가드와 주간 수집 워크플로' || echo 'no changes'
+          git push origin HEAD:feat-hair-weekly-guard
