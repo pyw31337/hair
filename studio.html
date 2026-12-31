@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>LET'S HAIR STUDIO · 360° AI 1:1 맞춤 헤어 컨설팅 시뮬레이터</title>
-    <meta name="description" content="미용실 방문 전, 모바일과 태블릿으로 본인의 모발 컨디션에 맞춘 기장, 앞머리, 살롱 컬러를 8각도 360°로 시뮬레이션하고 내 얼굴에 실사 AI로 가상 착용해보세요.">
+    <title>LET'S HAIR STUDIO · 360° 1:1 맞춤 헤어 컨설팅 시뮬레이터</title>
+    <meta name="description" content="미용실 방문 전, 모바일과 태블릿으로 본인의 모발 컨디션에 맞춘 기장, 앞머리, 살롱 컬러를 8각도 360°로 시뮬레이션하고 샘플 스타일 이미지를 상담 참고용으로 확인해보세요.">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
             --studio-pink-soft: rgba(243, 83, 129, 0.14);
             --studio-text: #f8fafc;
             --studio-text-sub: #94a3b8;
-            --studio-text-muted: #64748b;
+            --studio-text-muted: #8390a3;
             --studio-radius-sm: 8px;
             --studio-radius-md: 14px;
             --studio-radius-lg: 22px;
@@ -44,60 +44,64 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            padding: 14px 24px;
+            gap: var(--lds-sp-4, 16px);
+            padding: var(--lds-sp-4, 16px) var(--lds-sp-6, 24px);
             background: rgba(13, 12, 19, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--studio-border);
         }
-        .studio-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+        .studio-brand { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); text-decoration: none; color: inherit; }
         .studio-logo-badge {
             width: 32px;
             height: 32px;
-            border-radius: 9px;
+            border-radius: var(--lds-r-md, 10px);
             background: linear-gradient(135deg, #f35381, #7c3aed);
             display: grid;
             place-items: center;
-            font-size: 1rem;
+            font-size: var(--lds-fs-lg, 17px);
             box-shadow: 0 4px 14px rgba(243, 83, 129, 0.4);
         }
-        .studio-title-wrap h1 { font-size: 1.05rem; font-weight: 900; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
-        .studio-title-wrap h1 span { font-family: 'Playfair Display', serif; font-style: italic; color: #f472b6; font-size: 1.15rem; }
-        .studio-title-wrap small { font-size: 0.68rem; color: var(--studio-text-sub); display: block; }
+        .studio-title-wrap h1 { font-size: var(--lds-fs-lg, 17px); font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: var(--lds-sp-2, 8px); }
+        .studio-title-wrap h1 span { font-family: 'Playfair Display', serif; font-style: italic; color: #f472b6; font-size: var(--lds-fs-lg, 17px); }
+        .studio-title-wrap small { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-sub); display: block; word-break: keep-all; }
 
-        .studio-gender-tabs { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.05); padding: 4px; border-radius: var(--studio-radius-full); border: 1px solid var(--studio-border); }
+        .studio-gender-tabs { display: flex; gap: var(--lds-sp-1, 4px); background: rgba(255, 255, 255, 0.05); padding: var(--lds-sp-1, 4px); border-radius: var(--studio-radius-full); border: 1px solid var(--studio-border); }
         .studio-gender-btn {
             border: 0;
-            padding: 6px 14px;
+            white-space: nowrap;
+            word-break: keep-all;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-full);
             background: transparent;
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.76rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             transition: all 0.16s ease;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--lds-sp-2, 8px);
         }
         .studio-gender-btn.is-active {
             background: var(--studio-pink);
             color: #fff;
             box-shadow: 0 2px 10px rgba(243, 83, 129, 0.45);
         }
-        .studio-gender-btn small { font-size: 0.6rem; opacity: 0.8; font-weight: 600; }
+        .studio-gender-btn small { font-size: var(--lds-fs-caption, 12px); opacity: 0.8; font-weight: 600; }
 
-        .studio-nav-actions { display: flex; align-items: center; gap: 10px; }
+        .studio-nav-actions { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
         .btn-nav-home {
-            padding: 7px 14px;
+            white-space: nowrap;
+            word-break: keep-all;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-full);
             border: 1px solid var(--studio-border);
             background: rgba(255, 255, 255, 0.04);
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.74rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 700;
             text-decoration: none;
             transition: all 0.16s ease;
@@ -108,19 +112,19 @@
         .studio-main {
             display: grid;
             grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
-            gap: 28px;
+            gap: var(--lds-sp-6, 24px);
             max-width: 1540px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--lds-sp-6, 24px);
             align-items: start;
         }
 
         @media (max-width: 1024px) {
-            .studio-main { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+            .studio-main { grid-template-columns: 1fr; gap: var(--lds-sp-5, 20px); padding: var(--lds-sp-4, 16px); }
         }
 
         /* Left Sticky Stage: 8-Angle 360 Turntable Studio */
-        .studio-stage-col { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 16px; }
+        .studio-stage-col { position: sticky; top: 76px; display: flex; flex-direction: column; gap: var(--lds-sp-4, 16px); }
 
         .stage-frame {
             position: relative;
@@ -134,16 +138,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 16px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
             background: rgba(18, 16, 26, 0.85);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--studio-border);
-            font-size: 0.64rem;
-            font-weight: 900;
+            font-size: var(--lds-fs-caption, 12px);
+            font-weight: 800;
             letter-spacing: 0.08em;
             color: var(--studio-text-sub);
         }
-        .stage-topbar-tag { color: var(--studio-pink); display: flex; align-items: center; gap: 5px; }
+        .stage-topbar-tag { color: var(--studio-pink); display: flex; align-items: center; gap: var(--lds-sp-1, 4px); }
         .stage-topbar-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px #10b981; }
 
         .stage-viewport {
@@ -197,12 +201,12 @@
             position: absolute;
             top: 12px;
             left: 12px;
-            padding: 6px 12px;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
             border-radius: var(--studio-radius-full);
             background: rgba(15, 14, 23, 0.78);
             backdrop-filter: blur(10px);
             color: #fff;
-            font-size: 0.7rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             z-index: 3;
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -220,7 +224,7 @@
             backdrop-filter: blur(8px);
             z-index: 3;
         }
-        .stage-compass::before { content: '8-ANG'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.52rem; font-weight: 900; color: #fff; }
+        .stage-compass::before { content: '8-ANG'; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: #fff; }
         .stage-compass::after {
             content: '';
             position: absolute;
@@ -241,13 +245,16 @@
             bottom: 34px;
             left: 12px;
             right: 12px;
-            padding: 6px 14px;
-            border-radius: var(--studio-radius-full);
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px);
+            border-radius: var(--lds-r-box, 16px); /* §28 — 여러 줄이 되는 배경에는 캡슐(999px) 금지 */
+            line-height: 1.45;
+            word-break: keep-all;
+            overflow-wrap: break-word;
             background: rgba(18, 16, 26, 0.82);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: #ffffff;
-            font-size: 0.65rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             text-align: center;
             z-index: 3;
@@ -260,7 +267,7 @@
             bottom: 12px;
             right: 14px;
             color: rgba(255, 255, 255, 0.85);
-            font-size: 0.63rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 700;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
             z-index: 3;
@@ -268,13 +275,13 @@
 
         /* 8-Angle Scrubber Card */
         .stage-scrubber-card {
-            padding: 12px 16px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: var(--studio-surface-card);
             border: 1px solid var(--studio-border);
         }
-        .stage-scrubber-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.74rem; font-weight: 800; }
-        .stage-scrubber-header output { color: var(--studio-pink); background: var(--studio-pink-soft); padding: 2px 8px; border-radius: var(--studio-radius-full); }
+        .stage-scrubber-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--lds-sp-2, 8px); font-size: var(--lds-fs-caption, 12px); font-weight: 800; }
+        .stage-scrubber-header output { color: var(--studio-pink); background: var(--studio-pink-soft); padding: 2px var(--lds-sp-2, 8px);  }
         
         .studio-slider {
             -webkit-appearance: none;
@@ -284,7 +291,7 @@
             border-radius: var(--studio-radius-full);
             background: rgba(255, 255, 255, 0.12);
             outline: none;
-            margin: 8px 0 4px;
+            margin: var(--lds-sp-2, 8px) 0 var(--lds-sp-1, 4px);
             cursor: pointer;
         }
         .studio-slider::-webkit-slider-thumb {
@@ -298,19 +305,19 @@
             box-shadow: 0 2px 8px rgba(243, 83, 129, 0.5);
         }
 
-        .stage-ticks-8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: 4px; }
+        .stage-ticks-8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: var(--lds-sp-1, 4px); }
         .stage-ticks-8 i { height: 3px; border-radius: var(--studio-radius-full); background: rgba(255, 255, 255, 0.15); }
         .stage-ticks-8 i:nth-child(2n + 1) { background: var(--studio-pink); }
 
-        .stage-quick-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .stage-quick-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--lds-sp-2, 8px); }
         .stage-quick-views button {
             border: 1px solid var(--studio-border);
-            padding: 8px 4px;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-1, 4px);
             border-radius: var(--studio-radius-sm);
             background: rgba(255, 255, 255, 0.04);
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.7rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -323,18 +330,18 @@
 
         /* Live Recipe Summary Card */
         .stage-recipe-card {
-            padding: 12px 14px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: linear-gradient(135deg, rgba(243, 83, 129, 0.12), rgba(124, 58, 237, 0.12));
             border: 1px solid rgba(243, 83, 129, 0.25);
-            font-size: 0.72rem;
+            font-size: var(--lds-fs-caption, 12px);
             line-height: 1.5;
             color: #e2e8f0;
         }
-        .stage-recipe-card b { color: var(--studio-pink); font-weight: 900; }
+        .stage-recipe-card b { color: var(--studio-pink); font-weight: 800; }
 
         /* Right Column: Step Journey Consultation Flow */
-        .studio-flow-col { display: flex; flex-direction: column; gap: 18px; }
+        .studio-flow-col { display: flex; flex-direction: column; gap: var(--lds-sp-5, 20px); }
 
         .step-box {
             border-radius: var(--studio-radius-lg);
@@ -354,7 +361,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
+            padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px);
             cursor: pointer;
             user-select: none;
             background: rgba(255, 255, 255, 0.02);
@@ -362,43 +369,43 @@
             border-top-right-radius: var(--studio-radius-lg);
         }
         .step-header:hover { background: rgba(255, 255, 255, 0.04); }
-        .step-title-wrap { display: flex; align-items: center; gap: 12px; }
+        .step-title-wrap { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
         .step-badge {
-            padding: 3px 8px;
+            padding: 3px var(--lds-sp-2, 8px);
             border-radius: var(--studio-radius-full);
             background: rgba(255, 255, 255, 0.08);
             color: var(--studio-text-sub);
-            font-size: 0.65rem;
-            font-weight: 900;
+            font-size: var(--lds-fs-caption, 12px);
+            font-weight: 800;
             letter-spacing: 0.06em;
         }
         .step-box.is-active .step-badge { background: var(--studio-pink); color: #fff; }
-        .step-title-wrap h3 { font-size: 0.94rem; font-weight: 800; }
-        .step-toggle-btn { font-size: 0.72rem; color: var(--studio-text-muted); font-weight: 800; }
+        .step-title-wrap h3 { font-size: var(--lds-fs-body, 15px); font-weight: 800; }
+        .step-toggle-btn { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-muted); font-weight: 800; }
 
         .step-summary-bar {
             display: none;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 20px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px);
             background: rgba(0, 0, 0, 0.2);
             border-top: 1px solid var(--studio-border);
-            font-size: 0.78rem;
+            font-size: var(--lds-fs-caption, 12px);
             cursor: pointer;
         }
-        .step-summary-left { display: flex; align-items: center; gap: 12px; }
-        .step-summary-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--studio-pink); }
+        .step-summary-left { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
+        .step-summary-thumb { width: 38px; height: 38px; border-radius: var(--lds-r-md, 10px); object-fit: cover; border: 1.5px solid var(--studio-pink); }
         .step-summary-bar strong { color: #fff; font-weight: 800; }
-        .step-summary-bar span { color: var(--studio-text-sub); font-size: 0.72rem; }
-        .btn-edit-step { padding: 4px 10px; border-radius: var(--studio-radius-full); border: 1px solid var(--studio-border); background: transparent; color: var(--studio-pink); font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
+        .step-summary-bar span { color: var(--studio-text-sub); font-size: var(--lds-fs-caption, 12px); }
+        .btn-edit-step { padding: var(--lds-sp-1, 4px) var(--lds-sp-3, 12px); border-radius: var(--studio-radius-full); border: 1px solid var(--studio-border); background: transparent; color: var(--studio-pink); font: inherit; font-size: var(--lds-fs-caption, 12px); font-weight: 800; cursor: pointer; }
 
-        .step-body { padding: 20px; border-top: 1px solid var(--studio-border); display: flex; flex-direction: column; gap: 16px; overflow: visible; position: relative; }
+        .step-body { padding: var(--lds-sp-5, 20px); border-top: 1px solid var(--studio-border); display: flex; flex-direction: column; gap: var(--lds-sp-4, 16px); overflow: visible; position: relative; }
 
         /* Step 0: Diagnosis & Custom Select */
-        .diagnosis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; overflow: visible; position: relative; }
+        .diagnosis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--lds-sp-3, 12px); overflow: visible; position: relative; }
         .diagnosis-group { position: relative; }
         .diagnosis-group.is-open, .diagnosis-group:has(.custom-select-wrap.is-open) { z-index: 100; }
-        .diagnosis-group label { display: block; font-size: 0.72rem; font-weight: 800; color: var(--studio-text-sub); margin-bottom: 6px; }
+        .diagnosis-group label { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: var(--studio-text-sub); margin-bottom: var(--lds-sp-2, 8px); }
 
         /* Custom Design System Select & Dropdown Modal */
         .custom-select-wrap {
@@ -410,14 +417,14 @@
         }
         .custom-select-trigger {
             width: 100%;
-            height: 42px;
-            padding: 0 14px;
+            height: var(--lds-btn-h, 40px);
+            padding: 0 var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: var(--studio-surface-raised);
             border: 1px solid var(--studio-border);
             color: #fff;
             font: inherit;
-            font-size: 0.78rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -438,10 +445,10 @@
             color: #fff;
         }
         .custom-select-arrow {
-            font-size: 0.7rem;
+            font-size: var(--lds-fs-caption, 12px);
             color: var(--studio-pink);
             transition: transform 0.2s ease;
-            margin-left: 6px;
+            margin-left: var(--lds-sp-2, 8px);
         }
         .custom-select-wrap.is-open .custom-select-arrow {
             transform: rotate(180deg);
@@ -455,7 +462,7 @@
             border: 1px solid rgba(243, 83, 129, 0.55);
             border-radius: var(--studio-radius-md);
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(243, 83, 129, 0.3);
-            padding: 8px;
+            padding: var(--lds-sp-2, 8px);
             z-index: 9999;
             display: none;
             backdrop-filter: blur(14px);
@@ -465,7 +472,7 @@
         .custom-select-wrap.is-open .custom-select-dropdown {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: var(--lds-sp-1, 4px);
             animation: selectSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes selectSlideDown {
@@ -473,7 +480,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .custom-option {
-            padding: 8px 12px;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
             border-radius: var(--studio-radius-sm);
             cursor: pointer;
             display: flex;
@@ -490,7 +497,7 @@
             border-left: 3px solid var(--studio-pink);
         }
         .custom-opt-title {
-            font-size: 0.78rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             color: #fff;
             display: flex;
@@ -500,24 +507,24 @@
         .custom-option.is-selected .custom-opt-title::after {
             content: '✓';
             color: var(--studio-pink);
-            font-weight: 900;
-            font-size: 0.75rem;
+            font-weight: 800;
+            font-size: var(--lds-fs-caption, 12px);
         }
         .custom-opt-sub {
-            font-size: 0.66rem;
+            font-size: var(--lds-fs-caption, 12px);
             color: #94a3b8;
             line-height: 1.3;
         }
 
         /* Real-time Build-up Stack Card */
         .buildup-stack-card {
-            padding: 12px 14px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: linear-gradient(135deg, rgba(243, 83, 129, 0.1), rgba(99, 102, 241, 0.08));
             border: 1px solid rgba(243, 83, 129, 0.3);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: var(--lds-sp-2, 8px);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
         }
         .stack-card-header {
@@ -528,11 +535,12 @@
         .stack-badge-title {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.74rem;
+            gap: var(--lds-sp-2, 8px);
+            font-size: var(--lds-fs-caption, 12px);
             color: #fff;
         }
         .stack-pulse-dot {
+            flex: none;
             width: 7px;
             height: 7px;
             border-radius: 50%;
@@ -545,25 +553,25 @@
             50% { opacity: 0.4; transform: scale(0.85); }
         }
         .stack-status-label {
-            font-size: 0.65rem;
+            font-size: var(--lds-fs-caption, 12px);
             color: var(--studio-pink);
             font-weight: 700;
         }
         .buildup-chips-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: var(--lds-sp-2, 8px);
         }
         .stack-chip {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 4px 9px;
+            gap: var(--lds-sp-1, 4px);
+            padding: var(--lds-sp-1, 4px) var(--lds-sp-2, 8px);
             border-radius: var(--studio-radius-full);
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #f1f5f9;
-            font-size: 0.68rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -576,7 +584,7 @@
         }
         .stack-chip-label {
             color: #94a3b8;
-            font-size: 0.62rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 600;
         }
         .stack-chip.chip-step0 { border-color: rgba(59, 130, 246, 0.35); }
@@ -586,15 +594,15 @@
         .stack-chip.chip-step4 { border-color: rgba(236, 72, 153, 0.5); }
 
         /* Step 1: Base Styles Grid */
-        .style-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+        .style-filters { display: flex; gap: var(--lds-sp-2, 8px); flex-wrap: wrap; }
         .style-filter-btn {
             border: 0;
-            padding: 6px 12px;
+            padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
             border-radius: var(--studio-radius-full);
             background: rgba(255, 255, 255, 0.06);
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.72rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -604,10 +612,10 @@
         .style-cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 10px;
+            gap: var(--lds-sp-3, 12px);
             max-height: 380px;
             overflow-y: auto;
-            padding-right: 4px;
+            padding-right: var(--lds-sp-1, 4px);
         }
         .style-card-item {
             position: relative;
@@ -624,20 +632,20 @@
         .style-card-item:hover { transform: translateY(-2px); border-color: rgba(243, 83, 129, 0.4); }
         .style-card-item.is-selected { border-color: var(--studio-pink); box-shadow: 0 0 0 3px rgba(243, 83, 129, 0.25); }
         .style-card-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-        .style-card-info { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
-        .style-card-name { font-size: 0.74rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .style-card-length { font-size: 0.64rem; color: var(--studio-text-sub); }
+        .style-card-info { padding: var(--lds-sp-2, 8px); display: flex; flex-direction: column; gap: 2px; }
+        .style-card-name { font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .style-card-length { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-sub); }
 
         /* Step 3: Bangs Choice Group */
-        .choice-btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .choice-btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--lds-sp-2, 8px); }
         .choice-btn {
             border: 1px solid var(--studio-border);
-            padding: 10px 4px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-1, 4px);
             border-radius: var(--studio-radius-sm);
             background: var(--studio-surface-raised);
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.74rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -645,7 +653,7 @@
         .choice-btn:hover, .choice-btn.is-active { border-color: var(--studio-pink); background: var(--studio-pink-soft); color: #fff; }
 
         /* Step 4: Color Palette */
-        .color-swatches-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .color-swatches-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--lds-sp-2, 8px); }
         .color-swatch-circle {
             position: relative;
             width: 100%;
@@ -662,34 +670,34 @@
             transform: scale(1.08);
         }
         .color-desc-card {
-            padding: 10px 14px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-sm);
             background: var(--studio-surface-raised);
             border: 1px solid var(--studio-border);
         }
-        .color-desc-title { font-size: 0.76rem; font-weight: 800; color: #fff; }
-        .color-desc-body { font-size: 0.68rem; color: var(--studio-text-sub); margin-top: 2px; }
+        .color-desc-title { font-size: var(--lds-fs-caption, 12px); font-weight: 800; color: #fff; }
+        .color-desc-body { font-size: var(--lds-fs-caption, 12px); color: var(--studio-text-sub); margin-top: 2px; }
 
         /* Step 5: AI Virtual Try-on Engine */
         .ai-banner {
-            padding: 14px 16px;
+            padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: linear-gradient(135deg, rgba(243, 83, 129, 0.18), rgba(124, 58, 237, 0.18));
             border: 1px solid rgba(243, 83, 129, 0.3);
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: var(--lds-sp-1, 4px);
         }
-        .ai-badge-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-        .badge-ai-spec { padding: 3px 8px; border-radius: var(--studio-radius-full); background: var(--studio-pink); color: #fff; font-size: 0.58rem; font-weight: 900; }
-        .badge-ai-cost { font-size: 0.64rem; color: #cbd5e1; font-weight: 700; }
+        .ai-badge-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--lds-sp-1, 4px); }
+        .badge-ai-spec { padding: 3px var(--lds-sp-2, 8px); border-radius: var(--studio-radius-full); background: var(--studio-pink); color: #fff; font-size: var(--lds-fs-caption, 12px); font-weight: 800; }
+        .badge-ai-cost { font-size: var(--lds-fs-caption, 12px); color: #cbd5e1; font-weight: 700; }
 
         .btn-ai-generate {
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 18px;
+            gap: var(--lds-sp-3, 12px);
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px);
             border: 0;
             border-radius: var(--studio-radius-md);
             background: linear-gradient(90deg, #f35381, #e3376b);
@@ -700,9 +708,9 @@
             text-align: left;
         }
         .btn-ai-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(243, 83, 129, 0.5); }
-        .btn-ai-generate span.sparkle { font-size: 1.4rem; }
-        .btn-ai-generate div strong { font-size: 0.86rem; font-weight: 900; display: block; }
-        .btn-ai-generate div small { font-size: 0.68rem; opacity: 0.9; }
+        .btn-ai-generate span.sparkle { font-size: var(--lds-fs-h2, 24px); }
+        .btn-ai-generate div strong { font-size: var(--lds-fs-sm, 13px); font-weight: 800; display: block; }
+        .btn-ai-generate div small { font-size: var(--lds-fs-caption, 12px); opacity: 0.9; }
 
         .btn-upload-direct {
             width: 100%;
@@ -712,12 +720,12 @@
             background: transparent;
             color: var(--studio-text-sub);
             font: inherit;
-            font-size: 0.74rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: var(--lds-sp-2, 8px);
             cursor: pointer;
             transition: all 0.16s ease;
         }
@@ -725,13 +733,13 @@
 
         /* AI Try-on Live Comparison Stage */
         .ai-result-stage {
-            padding: 16px;
+            padding: var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             background: var(--studio-surface-raised);
             border: 1px solid var(--studio-border);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: var(--lds-sp-3, 12px);
         }
         .ai-canvas-viewport {
             position: relative;
@@ -749,7 +757,7 @@
         }
         .ai-canvas-viewport canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
         .ai-split-bar { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #ffffff; z-index: 4; pointer-events: none; box-shadow: 0 0 10px rgba(0,0,0,0.6); }
-        .ai-split-btn-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: grid; place-items: center; font-size: 0.55rem; color: var(--studio-pink); font-weight: 900; }
+        .ai-split-btn-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: grid; place-items: center; font-size: var(--lds-fs-caption, 12px); color: var(--studio-pink); font-weight: 800; }
 
         .btn-hold-original {
             width: 100%;
@@ -759,7 +767,7 @@
             background: rgba(243, 83, 129, 0.08);
             color: #f472b6;
             font: inherit;
-            font-size: 0.72rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             user-select: none;
@@ -768,13 +776,13 @@
         /* Next Step Action Button */
         .btn-step-next {
             width: 100%;
-            height: 42px;
+            height: var(--lds-btn-h, 40px);
             border-radius: var(--studio-radius-md);
             border: 0;
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
             font: inherit;
-            font-size: 0.78rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -784,7 +792,7 @@
         /* Final Reservation Action */
         .btn-final-book {
             width: 100%;
-            padding: 14px;
+            padding: var(--lds-sp-4, 16px);
             border-radius: var(--studio-radius-md);
             border: 0;
             background: linear-gradient(90deg, #f35381 0%, #e3376b 100%);
@@ -796,8 +804,10 @@
             text-align: center;
         }
         .btn-final-book:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(243, 83, 129, 0.55); }
-        .btn-final-book strong { display: block; font-size: 0.92rem; font-weight: 900; }
-        .btn-final-book small { display: block; margin-top: 3px; font-size: 0.7rem; opacity: 0.9; }
+        .btn-final-book strong { display: block; font-size: var(--lds-fs-body, 15px); font-weight: 800; }
+        .btn-final-book small { display: block; margin-top: 3px; font-size: var(--lds-fs-caption, 12px); opacity: 0.9; }
+        .btn-save-style { display: block; width: 100%; min-height: var(--lds-btn-h, 40px); margin-top: 10px; padding: 10px 16px; border: 1px solid var(--studio-border); border-radius: var(--studio-radius-full); background: rgba(255,255,255,.04); color: var(--studio-text-sub); font: inherit; font-size: var(--lds-fs-sm, 13px); font-weight: 800; cursor: pointer; transition: all 0.16s ease; }
+        .btn-save-style:hover { background: rgba(255,255,255,.1); color: #fff; }
 
         /* Toast notification */
         .studio-toast {
@@ -805,13 +815,13 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(80px);
-            padding: 10px 20px;
+            padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px);
             border-radius: var(--studio-radius-full);
             background: rgba(18, 16, 26, 0.92);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(243, 83, 129, 0.4);
             color: #fff;
-            font-size: 0.78rem;
+            font-size: var(--lds-fs-caption, 12px);
             font-weight: 800;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -819,7 +829,44 @@
             pointer-events: none;
         }
         .studio-toast.is-show { transform: translateX(-50%) translateY(0); }
+
+        /* ---------- 태블릿(721~920px) 대응 — 헤더 한 줄에 다 못 들어가 라벨이 단어 중간에서 꺾이던 문제 (2026-12-19) ---------- */
+        @media (max-width: 920px) {
+            .studio-nav { flex-wrap: wrap; gap: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); }
+            .studio-brand { flex: 1 1 auto; min-width: 0; }
+            .studio-gender-tabs { order: 3; flex: 1 1 100%; min-width: 0; }
+            .studio-gender-btn { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
+            .studio-nav-actions { flex: 0 0 auto; }
+        }
+        @media (max-width: 479px) {
+            .studio-gender-btn { flex-direction: column; gap: 2px; padding: var(--lds-sp-2, 8px) var(--lds-sp-1, 4px); }
+        }
+
+        /* ---------- 좁은 화면(≤720px) 대응 — 헤더·스테이지 넘침 방지 (2026-12-17) ---------- */
+        @media (max-width: 720px) {
+            .studio-nav { flex-wrap: wrap; gap: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); }
+            .studio-brand { flex: 1 1 auto; min-width: 0; }
+            .studio-title-wrap h1 { flex-wrap: wrap; }
+            .studio-gender-tabs { order: 3; flex: 1 1 100%; min-width: 0; }
+            .studio-gender-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); text-align: center; flex-wrap: wrap; }
+            .studio-nav-actions { flex: 0 0 auto; }
+            .studio-main { min-width: 0; }
+            .studio-main > *, .studio-stage-col, .stage-frame { min-width: 0; max-width: 100%; }
+            .stage-quick-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stage-topbar { flex-wrap: wrap; gap: var(--lds-sp-1, 4px); }
+            .stage-scrubber-card, .stage-recipe-card, .buildup-stack-card { max-width: 100%; }
+            .custom-select-dropdown { max-width: calc(100vw - 32px); }
+        }
+        @media (max-width: 400px) {
+            .studio-nav-actions .btn-nav-home { padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); }
+            .stage-pipeline-tag { white-space: normal; }
+        }
     </style>
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
+<script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
+<link href="css/lds-controls.css?v=20261212a" rel="stylesheet" />
 </head>
 <body>
 
@@ -829,7 +876,7 @@
             <div class="studio-logo-badge">✂️</div>
             <div class="studio-title-wrap">
                 <h1>LET'S HAIR <span>Studio</span></h1>
-                <small>360° AI 1:1 맞춤 헤어 컨설팅 시뮬레이터</small>
+                <small>360° 1:1 맞춤 헤어 컨설팅 시뮬레이터</small>
             </div>
         </a>
 
@@ -863,18 +910,19 @@
                      role="slider" aria-label="8각도 회전 턴테이블" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" tabindex="0"
                      onpointerdown="startRotation(event)" onpointermove="moveRotation(event)" onpointerup="endRotation(event)" onpointercancel="endRotation(event)" onkeydown="handleRotationKey(event)">
                     
-                        <img id="stageModelImg" src="image/catalog-turntable/female-len3-side.jpg" alt="헤어 모델 8각도 회전 프리뷰" draggable="false">
+                        <img data-lds-blur id="stageModelImg" src="image/catalog-turntable/female-len3-side.jpg" alt="헤어 모델 8각도 회전 프리뷰" draggable="false">
                         <span class="stage-color-mask" id="stageColorMask"></span>
-                    </div>
 
-                    <span class="stage-angle-badge" id="stageAngleBadge">정면 · 0° · 1/8</span>
-                    <span class="stage-compass" aria-hidden="true"></span>
-                    
-                    <div class="stage-pipeline-tag" id="stagePipelineTag">
-                        <span id="stagePipelineText"><b>MODEL C</b> · 정면 45컷 실사 앞머리 연동 (3단계 · 내추럴 오픈)</span>
-                    </div>
+                        <!-- 이미지 위 정보 칩 — 스테이지 뷰포트 안에 두어 상단바 문구를 가리지 않는다 (2026-12-19) -->
+                        <span class="stage-angle-badge" id="stageAngleBadge">정면 · 0° · 1/8</span>
+                        <span class="stage-compass" aria-hidden="true"></span>
 
-                    <span class="stage-drag-tip">좌우 드래그로 360° 회전</span>
+                        <div class="stage-pipeline-tag" id="stagePipelineTag">
+                            <span id="stagePipelineText"><b>MODEL C</b> · 정면 45컷 실사 앞머리 연동 (3단계 · 내추럴 오픈)</span>
+                        </div>
+
+                        <span class="stage-drag-tip">좌우 드래그로 360° 회전</span>
+                    </div>
                 </div>
             </div>
 
@@ -882,7 +930,7 @@
             <div class="stage-scrubber-card">
                 <div class="stage-scrubber-header">
                     <span>360° 8각도 턴테이블 제어</span>
-                    <output id="stageScrubberOutput">1 / 8 앵글</output>
+                    <output id="stageScrubberOutput" data-lds-roll>1 / 8 앵글</output>
                 </div>
                 <input type="range" class="studio-slider" id="stageScrubber" min="0" max="7" step="1" value="0" oninput="setAngleFrame(this.value)">
                 <div class="stage-ticks-8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -938,7 +986,7 @@
                     <button type="button" class="btn-edit-step">진단 수정</button>
                 </div>
                 <div class="step-body" id="stepBody0">
-                    <p style="font-size:0.76rem; color:var(--studio-text-sub); line-height:1.45;">고객님의 현재 모질과 모량, 손상도를 선택하시면 수석 헤어 디자이너의 관점에서 최적의 스타일과 기장을 자동으로 추천해 드립니다.</p>
+                    <p style="font-size:max(12px, 0.76rem); color:var(--studio-text-sub); line-height:1.45;">고객님의 현재 모질과 모량, 손상도를 선택하시면 수석 헤어 디자이너의 관점에서 최적의 스타일과 기장을 자동으로 추천해 드립니다.</p>
                     <div class="diagnosis-grid">
                         <!-- 1. 모발 상태 (모질) -->
                         <div class="diagnosis-group">
@@ -1060,7 +1108,7 @@
                 </div>
                 <div class="step-summary-bar" id="stepSummary1" onclick="toggleStep(1)">
                     <div class="step-summary-left">
-                        <img class="step-summary-thumb" id="summaryThumb1" src="image/catalog-turntable/thumb-layered.jpg" alt="선택 헤어스타일 썸네일">
+                        <img data-lds-blur class="step-summary-thumb" id="summaryThumb1" src="image/catalog-turntable/thumb-layered.jpg" alt="선택 헤어스타일 썸네일">
                         <div>
                             <strong id="summaryStyleName">소프트 레이어드</strong>
                             <span id="summaryStyleMeta">여성 · 커트 · 미디엄</span>
@@ -1079,7 +1127,7 @@
                     <div class="style-cards-grid" id="styleCardsGrid">
                         <!-- 1. 소프트 레이어드 -->
                         <div class="style-card-item is-selected" data-gender="female" data-category="cut" data-style-key="layered" data-name="소프트 레이어드" data-length="3" data-bangs="side" data-label="미디엄" data-thumb="image/catalog-turntable/thumb-layered.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-layered.jpg" alt="소프트 레이어드">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-layered.jpg" alt="소프트 레이어드">
                             <div class="style-card-info">
                                 <span class="style-card-name">소프트 레이어드</span>
                                 <span class="style-card-length">미디엄 · 사이드 뱅</span>
@@ -1088,7 +1136,7 @@
 
                         <!-- 2. 프렌치 보브 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="frenchbob" data-name="프렌치 보브" data-length="1" data-bangs="open" data-label="숏" data-thumb="image/catalog-turntable/thumb-frenchbob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-frenchbob.jpg" alt="프렌치 보브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-frenchbob.jpg" alt="프렌치 보브">
                             <div class="style-card-info">
                                 <span class="style-card-name">프렌치 보브</span>
                                 <span class="style-card-length">숏 · 내추럴 오픈</span>
@@ -1097,7 +1145,7 @@
 
                         <!-- 3. C컬 보브 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="ccurlbob" data-name="C컬 보브" data-length="2" data-bangs="open" data-label="단발" data-thumb="image/catalog-turntable/thumb-ccurlbob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-ccurlbob.jpg" alt="C컬 보브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-ccurlbob.jpg" alt="C컬 보브">
                             <div class="style-card-info">
                                 <span class="style-card-name">C컬 보브</span>
                                 <span class="style-card-length">단발 · 턱선 라인</span>
@@ -1106,7 +1154,7 @@
 
                         <!-- 4. 허쉬컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="hush" data-name="허쉬컷" data-length="4" data-bangs="bangs" data-label="세미롱" data-thumb="image/catalog-turntable/thumb-hush.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-hush.jpg" alt="허쉬컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-hush.jpg" alt="허쉬컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">허쉬컷</span>
                                 <span class="style-card-length">세미롱 · 시스루 뱅</span>
@@ -1115,7 +1163,7 @@
 
                         <!-- 5. 빌드펌 롱웨이브 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="buildwave" data-name="빌드펌 롱웨이브" data-length="5" data-bangs="side" data-label="롱" data-thumb="image/catalog-turntable/thumb-buildwave.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-buildwave.jpg" alt="빌드펌 롱웨이브">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-buildwave.jpg" alt="빌드펌 롱웨이브">
                             <div class="style-card-info">
                                 <span class="style-card-name">빌드펌 롱웨이브</span>
                                 <span class="style-card-length">롱 · 사이드 뱅</span>
@@ -1124,7 +1172,7 @@
 
                         <!-- 6. 시스루 뱅 롱 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="seethrough" data-name="시스루 뱅 롱" data-length="5" data-bangs="bangs" data-label="롱" data-thumb="image/catalog-turntable/thumb-seethrough.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-seethrough.jpg" alt="시스루 뱅 롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-seethrough.jpg" alt="시스루 뱅 롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">시스루 뱅 롱</span>
                                 <span class="style-card-length">롱 · 시스루 뱅</span>
@@ -1133,7 +1181,7 @@
 
                         <!-- 7. 단발 태슬컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="tassel" data-name="단발 태슬컷" data-length="2" data-bangs="open" data-label="단발" data-thumb="image/catalog-turntable/thumb-tassel.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-tassel.jpg" alt="단발 태슬컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-tassel.jpg" alt="단발 태슬컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">단발 태슬컷</span>
                                 <span class="style-card-length">단발 · 스트레이트</span>
@@ -1142,7 +1190,7 @@
 
                         <!-- 8. 볼륨 C컬 단발 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="volumebob" data-name="볼륨 C컬 단발" data-length="2" data-bangs="bangs" data-label="단발" data-thumb="image/catalog-turntable/thumb-volumebob.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-volumebob.jpg" alt="볼륨 C컬 단발">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-volumebob.jpg" alt="볼륨 C컬 단발">
                             <div class="style-card-info">
                                 <span class="style-card-name">볼륨 C컬 단발</span>
                                 <span class="style-card-length">단발 · 풍성한 볼륨</span>
@@ -1151,7 +1199,7 @@
 
                         <!-- 9. 픽시 숏컷 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="pixie" data-name="픽시 숏컷" data-length="1" data-bangs="open" data-label="숏" data-thumb="image/catalog-turntable/thumb-pixie.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-pixie.jpg" alt="픽시 숏컷">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-pixie.jpg" alt="픽시 숏컷">
                             <div class="style-card-info">
                                 <span class="style-card-name">픽시 숏컷</span>
                                 <span class="style-card-length">숏 · 도회적 무드</span>
@@ -1160,7 +1208,7 @@
 
                         <!-- 10. 히피펌 세미롱 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="hippie" data-name="히피펌 세미롱" data-length="4" data-bangs="open" data-label="세미롱" data-thumb="image/catalog-turntable/thumb-hippie.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-hippie.jpg" alt="히피펌 세미롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-hippie.jpg" alt="히피펌 세미롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">히피펌 세미롱</span>
                                 <span class="style-card-length">세미롱 · 자유로운 컬</span>
@@ -1169,7 +1217,7 @@
 
                         <!-- 11. 슬릭 레이어드 -->
                         <div class="style-card-item" data-gender="female" data-category="cut" data-style-key="sleek" data-name="슬릭 레이어드" data-length="3" data-bangs="open" data-label="미디엄" data-thumb="image/catalog-turntable/thumb-sleek.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-sleek.jpg" alt="슬릭 레이어드">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-sleek.jpg" alt="슬릭 레이어드">
                             <div class="style-card-info">
                                 <span class="style-card-name">슬릭 레이어드</span>
                                 <span class="style-card-length">미디엄 · 매끄러운 결</span>
@@ -1178,7 +1226,7 @@
 
                         <!-- 12. 젤리펌 롱 -->
                         <div class="style-card-item" data-gender="female" data-category="perm" data-style-key="jelly" data-name="젤리펌 롱" data-length="5" data-bangs="bangs" data-label="롱" data-thumb="image/catalog-turntable/thumb-jelly.jpg" onclick="chooseStyle(this)">
-                            <img class="style-card-thumb" src="image/catalog-turntable/thumb-jelly.jpg" alt="젤리펌 롱">
+                            <img data-lds-blur class="style-card-thumb" src="image/catalog-turntable/thumb-jelly.jpg" alt="젤리펌 롱">
                             <div class="style-card-info">
                                 <span class="style-card-name">젤리펌 롱</span>
                                 <span class="style-card-length">롱 · 탱글한 탄력</span>
@@ -1213,10 +1261,10 @@
                     <div class="stage-scrubber-card" style="background:var(--studio-surface-raised);">
                         <div class="stage-scrubber-header">
                             <label for="sliderLength">희망 기장 단계 (1단계 숏 ~ 5단계 롱)</label>
-                            <output id="outputLength">3단계 · 미디엄</output>
+                            <output id="outputLength" data-lds-roll>3단계 · 미디엄</output>
                         </div>
                         <input type="range" class="studio-slider" id="sliderLength" min="1" max="5" step="1" value="3" oninput="changeLength(this.value)">
-                        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:0.65rem; color:var(--studio-text-sub);">
+                        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:max(12px, 0.65rem); color:var(--studio-text-sub);">
                             <span>1단계 (숏)</span>
                             <span>2단계 (단발)</span>
                             <span>3단계 (미디엄)</span>
@@ -1248,7 +1296,7 @@
                     <button type="button" class="btn-edit-step">앞머리 수정</button>
                 </div>
                 <div class="step-body" id="stepBody3" style="display:none;">
-                    <label style="font-size:0.75rem; font-weight:800; color:var(--studio-text-sub);">앞머리 디자인 선택 (선택 시 모델 실사에 즉시 연동)</label>
+                    <label style="font-size:max(12px, 0.75rem); font-weight:800; color:var(--studio-text-sub);">앞머리 디자인 선택 (선택 시 모델 실사에 즉시 연동)</label>
                     <div class="choice-btn-group">
                         <button type="button" class="choice-btn is-active" data-bang="open" onclick="changeBangs(this, 'open')">내추럴 오픈</button>
                         <button type="button" class="choice-btn" data-bang="bangs" onclick="changeBangs(this, 'bangs')">시스루 뱅</button>
@@ -1278,7 +1326,7 @@
                     <button type="button" class="btn-edit-step">컬러 수정</button>
                 </div>
                 <div class="step-body" id="stepBody4" style="display:none;">
-                    <label style="font-size:0.75rem; font-weight:800; color:var(--studio-text-sub);">미용실 실제 시술 인기 10대 살롱 컬러</label>
+                    <label style="font-size:max(12px, 0.75rem); font-weight:800; color:var(--studio-text-sub);">미용실 실제 시술 인기 10대 살롱 컬러</label>
                     <div class="color-swatches-grid">
                         <button type="button" class="color-swatch-circle is-active" style="--swatch-color:#5b3a2d" data-name="내추럴 브라운" data-wash="rgba(91,58,45,0.30)" data-desc="누구에게나 실패 없는 살롱 시그니처 데일리 브라운" onclick="chooseColor(this)"></button>
                         <button type="button" class="color-swatch-circle" style="--swatch-color:#453229" data-name="모카 브라운" data-wash="rgba(69,50,41,0.34)" data-desc="붉은기 없는 차분하고 깊이감 있는 딥 웜 브라운" onclick="chooseColor(this)"></button>
@@ -1300,12 +1348,12 @@
                     <div class="stage-scrubber-card" style="background:var(--studio-surface-raised);">
                         <div class="stage-scrubber-header">
                             <label for="sliderColorStrength">컬러 발색 강도</label>
-                            <output id="outputColorStrength">50%</output>
+                            <output id="outputColorStrength" data-lds-roll>50%</output>
                         </div>
                         <input type="range" class="studio-slider" id="sliderColorStrength" min="0" max="100" step="5" value="50" oninput="changeColorStrength(this.value)">
                     </div>
 
-                    <button type="button" class="btn-step-next" onclick="goToStep(5)">다음: 대안 3번 실사 AI 내 얼굴 가상 착용 →</button>
+                    <button type="button" class="btn-step-next" onclick="goToStep(5)">다음: 샘플 스타일 미리보기 →</button>
                 </div>
             </div>
 
@@ -1314,32 +1362,32 @@
                 <div class="step-header" onclick="toggleStep(5)">
                     <div class="step-title-wrap">
                         <span class="step-badge">STEP 05</span>
-                        <h3>실사 AI 내 얼굴 가상 착용 (Try-On)</h3>
+                        <h3>샘플 스타일 미리보기</h3>
                     </div>
                     <span class="step-toggle-btn" id="stepToggle5">피팅 하기</span>
                 </div>
                 <div class="step-body" id="stepBody5" style="display:none;">
                     <div class="ai-banner">
                         <div class="ai-badge-row">
-                            <span class="badge-ai-spec">✨ 대안 3번 서버리스 AI 인페인팅</span>
-                            <span class="badge-ai-cost">⚡ 1.4s · 💰 건당 약 2.4원 ($0.0018)</span>
+                            <span class="badge-ai-spec">샘플 미리보기 안내</span>
+                            <span class="badge-ai-cost">서버 전송 없음 · AI 합성 아님</span>
                         </div>
-                        <h4 style="font-size:0.88rem; font-weight:800;">초저가 고화질 실사 AI 얼굴 합성 스튜디오</h4>
-                        <p style="font-size:0.72rem; color:var(--studio-text-sub); line-height:1.45;">고객님의 고유한 이목구비 윤곽을 100% 보존하면서 선택하신 기장, 앞머리, 살롱 컬러를 완벽한 스튜디오 화보급으로 정합합니다.</p>
+                        <h4 style="font-size:0.88rem; font-weight:800;">샘플 스타일 미리보기</h4>
+                        <p style="font-size:max(12px, 0.72rem); color:var(--studio-text-sub); line-height:1.45;">이 화면은 실제 AI 합성이 아닙니다. 서버로 사진을 전송하지 않으며, 준비된 샘플 이미지를 상담 참고용으로만 보여드립니다. 표시되는 이미지는 고객님 얼굴에 합성된 결과가 아닙니다.</p>
                     </div>
 
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <button type="button" class="btn-ai-generate" onclick="runAiSampleFitting()">
                             <span class="sparkle">✨</span>
                             <div>
-                                <strong>샘플 고객 실사로 AI 품질 즉시 확인 (Before &amp; After)</strong>
-                                <small>대안 3번 실사 디퓨전 인페인팅 퀄리티 실시간 체감</small>
+                                <strong>샘플 이미지로 스타일 미리보기 (Before &amp; After)</strong>
+                                <small>실제 합성 결과가 아닌 샘플 이미지입니다</small>
                             </div>
                         </button>
 
                         <label for="studioSelfieInput" class="btn-upload-direct">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span>내 사진 직접 촬영 / 업로드하여 피팅</span>
+                            <span>내 사진과 샘플 스타일 나란히 보기 (서버 전송 없음)</span>
                         </label>
                         <input type="file" id="studioSelfieInput" accept="image/*" capture="user" onchange="handleUserSelfieUpload(event)" style="display:none;">
                     </div>
@@ -1353,9 +1401,9 @@
                             </div>
                         </div>
 
-                        <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--studio-text-sub); padding:0 4px;">
+                        <div style="display:flex; justify-content:space-between; font-size:max(12px, 0.68rem); color:var(--studio-text-sub); padding:0 4px;">
                             <span>◀ 좌측: 시술 전 원본 (BEFORE)</span>
-                            <span>우측: 실사 AI 맞춤 합성 (AFTER) ▶</span>
+                            <span>우측: 샘플 스타일 이미지 (AFTER) ▶</span>
                         </div>
 
                         <button type="button" class="btn-hold-original"
@@ -1370,6 +1418,7 @@
                         <strong>✂️ 이 1:1 맞춤 헤어 레시피로 10% 할인 예약하기</strong>
                         <small id="finalCtaMeta">소프트 레이어드 · 미디엄 기장 · 내추럴 오픈 · 내추럴 브라운</small>
                     </button>
+                    <button type="button" class="btn-save-style" onclick="saveStudioStyle()" aria-pressed="false">♡ 이 스타일 저장 — 마이페이지에서 다시 보기</button>
                 </div>
             </div>
 
@@ -1778,7 +1827,7 @@
         }
 
         function runAiSampleFitting() {
-            showToast('⚡ RunPod Serverless GPU 텐서 연산 가동 중... (1.4초 소요)', 'info');
+            showToast('샘플 미리보기 불러오는 중... 서버 전송·AI 합성은 없습니다.', 'info');
             const before = new Image();
             const after = new Image();
             let count = 0;
@@ -1790,7 +1839,7 @@
                     $('#aiResultStage').slideDown(250);
                     initAiSplitEvents();
                     renderAiCanvas();
-                    showToast('💎 대안 3번 실사 AI 피팅이 완료되었습니다! (A+ 화보급)', 'success');
+                    showToast('샘플 스타일 미리보기입니다. 실제 AI 합성 결과가 아닙니다.', 'success');
                 }
             };
             before.onload = onBoth;
@@ -1802,7 +1851,7 @@
         function handleUserSelfieUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            showToast('⚡ 고객 사진 얼굴 랜드마크 분석 및 실사 인페인팅 중... (1.4초)', 'info');
+            showToast('내 사진과 샘플 스타일을 표시하는 중... 사진은 서버로 전송되지 않습니다.', 'info');
             const reader = new FileReader();
             reader.onload = function(evt) {
                 const uploaded = new Image();
@@ -1814,7 +1863,7 @@
                         $('#aiResultStage').slideDown(250);
                         initAiSplitEvents();
                         renderAiCanvas();
-                        showToast('💎 내 사진에 실사 AI 헤어 피팅이 완성되었습니다!', 'success');
+                        showToast('오른쪽 이미지는 내 얼굴에 합성된 결과가 아닌 샘플 스타일 이미지입니다.', 'success');
                     };
                     after.src = getAiAfterAsset();
                 };
@@ -1928,6 +1977,40 @@
             window.location.href = `index.html?openReserve=1&styleRecipe=${encodeURIComponent(recipe)}`;
         }
 
+        function saveStudioStyle() {
+            const lengthLabels = { 1: '숏', 2: '단발', 3: '미디엄', 4: '세미롱', 5: '롱' };
+            const bangLabels = { open: '내추럴 오픈', bangs: '시스루 뱅', side: '사이드 뱅' };
+            const texLabels = { straight: '직모', wavy: '반곱슬', curly: '강한 곱슬' };
+            const volLabels = { normal: '보통 숱', thick: '숱 많음', thin: '얇고 숱 적음' };
+            const damLabels = { healthy: '건강모', colored: '염색/펌 유경험모', bleached: '탈색/극손상모' };
+            const faceLabels = { oval: '계란형', round: '둥근형', square: '각진형', long: '긴형' };
+            const item = {
+                kind: 'studio',
+                label: `${studioState.styleName} · ${lengthLabels[studioState.length]} · ${bangLabels[studioState.bangs]}`,
+                meta: `${studioState.colorName} ${studioState.colorStrength}% · ${texLabels[studioState.diagTexture]} · ${volLabels[studioState.diagVolume]} · ${damLabels[studioState.diagDamage]} · ${faceLabels[studioState.diagFace]}`,
+                at: Date.now()
+            };
+            try {
+                const list = JSON.parse(localStorage.getItem('lets_hair_saved_styles') || '[]');
+                const arr = Array.isArray(list) ? list : [];
+                arr.unshift(item);
+                localStorage.setItem('lets_hair_saved_styles', JSON.stringify(arr.slice(0, 12)));
+                const saveBtn = document.querySelector('.btn-save-style');
+                if (saveBtn) {
+                    saveBtn.setAttribute('aria-pressed', 'true');
+                    if (window.LDSMotion) {
+                        window.LDSMotion.heartBurst(saveBtn, { target: saveBtn, size: 112 });
+                        window.LDSMotion.setButtonDone(saveBtn, { resetAfter: 1600 });
+                    }
+                }
+                showToast('이 스타일을 저장했어요 — 마이페이지에서 다시 볼 수 있습니다');
+            } catch (e) {
+                const saveBtn = document.querySelector('.btn-save-style');
+                if (saveBtn && window.LDSMotion) window.LDSMotion.shake(saveBtn);
+                showToast('스타일을 저장하지 못했어요');
+            }
+        }
+
         function switchGender(g) {
             if (g === 'male') {
                 showToast('👨 남성 스타일 360° 시뮬레이터는 2차 로드맵으로 준비 중입니다! (여성 스타일 완료 후 순차 오픈)', 'info');
@@ -2008,5 +2091,16 @@
             updateStageView();
         });
     </script>
+<script src="js/lds-controls.js" defer></script>
+<script src="js/hair-motion.js?v=20261220a" defer></script>
+
+<script>
+/* 서비스 워커 등록 — /hair/ 스코프 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () { navigator.serviceWorker.register('sw.js').catch(function () {}); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
 </body>
 </html>

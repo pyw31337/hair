@@ -133,6 +133,28 @@
   }
 
   document.querySelectorAll('.gender button').forEach(b => b.onclick = () => setGender(b.dataset.gender));
+  const saveBtn = document.querySelector('#saveStyle');
+  if (saveBtn) saveBtn.addEventListener('click', () => {
+    const entries = Object.keys(state).map(a => ({ axis: axesOf(gender)[a].label, value: findVal(gender, a, state[a]).label }));
+    const item = {
+      kind: 'catalog',
+      label: `${gender === 'female' ? '여성' : '남성'} · ${entries.map(e => e.value).slice(0, 3).join(' / ')}`,
+      meta: entries.map(e => `${e.axis} ${e.value}`).join(' · '),
+      at: Date.now()
+    };
+    try {
+      const list = JSON.parse(localStorage.getItem('lets_hair_saved_styles') || '[]');
+      const arr = Array.isArray(list) ? list : [];
+      arr.unshift(item);
+      localStorage.setItem('lets_hair_saved_styles', JSON.stringify(arr.slice(0, 12)));
+      saveBtn.setAttribute('aria-pressed', 'true');
+      if (window.LDSMotion) {
+        window.LDSMotion.heartBurst(saveBtn, { target: saveBtn, size: 104 });
+        window.LDSMotion.setButtonDone(saveBtn, { resetAfter: 1600 });
+      }
+      toast('이 스타일을 저장했어요');
+    } catch (e) { if (window.LDSMotion) window.LDSMotion.shake(saveBtn); toast('저장하지 못했어요'); }
+  });
   const cmp = $('#cmp');
   const hold = on => { if (!prev) return toast('먼저 옵션을 하나 바꿔보세요'); show(on ? prev : state, on ? '이전 모습' : null); };
   cmp.addEventListener('pointerdown', () => hold(true));

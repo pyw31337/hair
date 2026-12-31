@@ -1,8 +1,12 @@
 <?php 
-    unset($_SESSION['apw']);
+    // 관리자 화면에서 나오면(로그아웃) 관리자 세션 표식을 지운다
+    require_once('admin_auth.php');
+    admin_session_start();
+    admin_logout();
 
-	$year = isset($_GET['year']) ? $_GET['year'] : date('Y');
-	$month = isset($_GET['month']) ? $_GET['month'] : date('m');
+	// 쿼리값은 숫자 형식만 허용(출력에 그대로 쓰이므로 XSS 방지)
+	$year = (isset($_GET['year']) && preg_match('/^\d{4}$/', $_GET['year'])) ? $_GET['year'] : date('Y');
+	$month = (isset($_GET['month']) && preg_match('/^(0?[1-9]|1[0-2])$/', $_GET['month'])) ? sprintf('%02d', (int)$_GET['month']) : date('m');
 
 	$date = "$year-$month-01"; 
 	$time = strtotime($date); 
@@ -13,9 +17,9 @@
     $today = date("Y-m-d");
     $today_time = date("H:i:s");
 
-    $sdate = isset($_REQUEST['date']) ? $_REQUEST['date'] : '';
-    $stime = isset($_REQUEST['time']) ? $_REQUEST['time'] : '';
-    $sname = isset($_REQUEST['name']) ? $_REQUEST['name'] : '';
+    $sdate = (isset($_REQUEST['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_REQUEST['date'])) ? $_REQUEST['date'] : '';
+    $stime = (isset($_REQUEST['time']) && preg_match('/^\d{1,2}$/', $_REQUEST['time'])) ? $_REQUEST['time'] : '';
+    $sname = isset($_REQUEST['name']) ? htmlspecialchars($_REQUEST['name'], ENT_QUOTES, 'UTF-8') : '';
     
     $limit_future = date('Y-m-d', strtotime($today. ' + 90 days'));
     $limit_past = date('Y-m-d', strtotime($today. ' - 30 days'));

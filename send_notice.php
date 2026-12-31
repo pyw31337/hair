@@ -1,14 +1,13 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 
-session_start();
-require_once('dbconn.php');
+require_once('admin_auth.php');
 
-// 관리자 세션 체크
-if (!isset($_SESSION['apw']) || $_SESSION['apw'] !== ADMIN_PASSWORD) {
-    echo "<script>alert('관리자 권한이 없습니다.'); location.href='admin.php';</script>";
-    exit;
-}
+// 관리자 + POST + CSRF 검증(실패 시 종료)
+admin_require_write('admin.php');
+
+// 인증을 통과한 뒤에만 DB 에 연결한다
+require_once('dbconn.php');
 
 $notice = isset($_POST['anotice']) ? trim($_POST['anotice']) : '';
 

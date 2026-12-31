@@ -30,6 +30,12 @@
 - **원클릭 임시 휴무 지정/해제**: 특정 일자를 터치 한 번으로 전체 마감 처리.
 - **상단 공지사항 즉시 수정 및 실시간 반영**.
 
+
+### 관리자 인증 (보안)
+- 관리자 비밀번호는 `config.php`에 **해시**로 저장하세요: `php -r "echo password_hash('비밀번호', PASSWORD_DEFAULT);"` 출력값을 `ADMIN_PASSWORD_HASH`에 넣으면 평문(`ADMIN_PASSWORD`)은 쓰이지 않습니다. 해시를 설정하기 전에는 기존 평문 설정이 그대로 동작합니다.
+- 로그인 실패 5회(15분 창) → 15분 잠금, 세션은 2시간 무활동 시 만료, 세션 쿠키는 HttpOnly·SameSite=Strict(HTTPS면 Secure).
+- 예약·휴무·공지를 바꾸는 요청은 POST + CSRF 토큰이 필요합니다. 점검: `bash tests/admin_auth_test.sh`
+
 ### 5. 🔒 간편한 고객 예약 취소
 - 예약한 시간대를 터치하고 본인 **휴대폰 번호 뒷자리 4자리**만 입력하면 즉시 취소 처리 및 슬롯 자동 복구.
 
@@ -56,7 +62,9 @@ jhair/
 
 ## 🚀 기술 스택
 - **Frontend**: Vanilla JavaScript (ES6+), HTML5, CSS3 Grid/Flexbox, jQuery, PWA
-- **Database & Realtime**: Firebase Cloud Firestore
+- **Database & Realtime**: Firebase Cloud Firestore — 전용 프로젝트 `letshair-app`(무료 Spark, asia-northeast3).
+  2026-12-09 옛 `metro-live-2918e`(캘린더·라임리 통합)에서 분리했다. Firestore 구조는 `hairShops/{shopId}`
+  문서와 하위 `reservations`, `holidays` 컬렉션뿐이다.
 - **Deployment**: GitHub Pages, GitHub Actions CI/CD
 - **Share**: Kakao JavaScript SDK, Web Share API
 

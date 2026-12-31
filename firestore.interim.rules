@@ -1,0 +1,70 @@
+rules_version = '2';
+// 렛츠헤어 Firestore 보안 규칙 — 임시판(관리자 Auth 계정 생성 전용)
+// 적용 전 준비: docs/SECURITY_SETUP.md 의 순서를 먼저 마쳐야 관리자 로그인이 막히지 않습니다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isShopAdmin(shop) {
+      return request.auth != null
+        && request.auth.token.email == shop + '-admin@letshair.app';
+    }
+    function shopPath(shop) {
+      return /databases/$(database)/documents/hairShops/$(shop);
+    }
+
+    match /hairShops/{shop} {
+      // 매장 정보는 공개. 비밀번호 필드는 매장 문서에 둘 수 없습니다.
+      allow read: if true;
+      allow create: if !('adminPw' in request.resource.data);
+      allow update, delete: if isShopAdmin(shop) && !('adminPw' in request.resource.data);
+
+      // 관리자 비밀번호 해시: 누구도 읽을 수 없고, 매장 개설 때 한 번만 만들 수 있습니다.
+      match /private/{doc} {
+        // 임시(관리자 Auth 계정 생성 전): 앱의 첫 로그인 자동 생성 흐름이 해시를 확인할 수 있게 get 만 허용
+        allow get: if doc == 'admin';
+        allow list: if false;
+        allow create: if doc == 'admin';
+        allow update, delete: if isShopAdmin(shop);
+      }
+
+      // 공개 슬롯: 날짜·시간·시술·이름 첫 글자만
+      match /slots/{id} {
+        allow read: if true;
+        allow create: if request.resource.data.keys().hasOnly(['name', 'style', 'reserve_date', 'reserve_time', 'trash', 'createdAt'])
+          && request.resource.data.trash == 0
+          && request.resource.data.name is string && request.resource.data.name.size() <= 1
+          && existsAfter(/databases/$(database)/documents/hairShops/$(shop)/reservations/$(id));
+        allow update: if isShopAdmin(shop)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trash', 'cancelledAt'])
+              && request.resource.data.trash == 1
+              && getAfter(/databases/$(database)/documents/hairShops/$(shop)/reservations/$(id)).data.trash == 1);
+        allow delete: if isShopAdmin(shop);
+      }
+
+      // 예약 원본(이름·연락처): 관리자만 읽기. 고객은 생성과 본인 확인 취소만 가능.
+      match /reservations/{id} {
+        allow get, list: if isShopAdmin(shop);
+        allow create: if request.resource.data.trash == 0
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.tel is string && request.resource.data.tel.size() <= 20
+          && request.resource.data.cancelHash is string;
+        allow update: if isShopAdmin(shop)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trash', 'cancelledAt', 'cancelProof'])
+              && request.resource.data.trash == 1
+              && hashing.sha256(id + ':' + request.resource.data.cancelProof).toBase64() == resource.data.cancelHash);
+        allow delete: if isShopAdmin(shop);
+      }
+
+      match /holidays/{id} {
+        allow read: if true;
+        allow write: if isShopAdmin(shop);
+      }
+
+      // 그 밖의 하위 컬렉션은 관리자만
+      match /{other}/{docId} {
+        allow read: if other != 'reservations' && other != 'private';
+        allow write: if isShopAdmin(shop);
+      }
+    }
+  }
+}
