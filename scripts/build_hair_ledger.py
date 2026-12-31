@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -110,6 +111,47 @@ def nearest_stations(salon, stations):
         }
         for d, st in near
     ]
+
+
+# 미해결 큐 표준 (lets.missing_queue.v1)
+#  - reason 은 not_found / ambiguous / stale / invalid 중 하나. 세부 원인은 ext.cause 에 둔다.
+#  - id = sha1("<service>|<entity_kind>|<NFKC 정규화 이름>") 의 앞 12자리 16진수.
+#  - 표준에 없는 필드는 ext 안에만 둔다.
+QUEUE_SERVICE = "hair"
+ALLOWED_REASONS = {"not_found", "ambiguous", "stale", "invalid"}
+ALLOWED_STATUS = {"open", "resolved", "ignored"}
+STANDARD_ITEM_FIELDS = {
+    "id", "name", "entity_kind", "owner", "source_service", "context_url", "context_snippet",
+    "count", "reason", "status", "first_seen", "last_seen", "raw_id", "candidates_count", "ext",
+}
+
+
+def queue_item_id(service: str, kind: str, name: str) -> str:
+    key = f"{service}|{kind}|{unicodedata.normalize('NFKC', str(name)).strip()}"
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
+
+
+def queue_item(name, kind, owner, context_url, snippet, count, reason, cause, first_seen, last_seen, extra_ext=None):
+    if reason not in ALLOWED_REASONS:
+        raise ValueError(f"허용되지 않은 reason: {reason}")
+    ext = {"cause": cause}
+    if extra_ext:
+        ext.update(extra_ext)
+    return {
+        "id": queue_item_id(QUEUE_SERVICE, kind, name),
+        "name": name,
+        "entity_kind": kind,
+        "owner": owner,
+        "source_service": QUEUE_SERVICE,
+        "context_url": context_url,
+        "context_snippet": snippet,
+        "count": count,
+        "reason": reason,
+        "status": "open",
+        "first_seen": first_seen,
+        "last_seen": last_seen,
+        "ext": ext,
+    }
 
 
 def load_previous_queue(path: Path) -> dict:
@@ -239,36 +281,33 @@ def main() -> int:
         for st_name, ref in metro_refs.items():
             old = prev.get(("metro_station", search_text(st_name))) or {}
             first = ref["salons"][0]
-            items.append({
-                "name": st_name,
-                "entity_kind": "metro_station",
-                "owner": "metro",
-                "source_service": "hair",
-                "context_url": f"{BASE}hair/detail.html?id={first}",
-                "context_snippet": f"미용실 {ref['count']}곳의 가장 가까운 역",
-                "count": ref["count"],
-                "reason": "owner_shard_unavailable",
-                "first_seen": old.get("first_seen") or today,
-                "last_seen": today,
-            })
+            items.append(queue_item(
+                name=st_name, kind="metro_station", owner="metro",
+                context_url=f"{BASE}hair/detail.html?id={first}",
+                snippet=f"미용실 {ref['count']}곳의 가장 가까운 역",
+                count=ref["count"],
+                reason="not_found", cause="owner_shard_unavailable",
+                first_seen=old.get("first_seen") or today, last_seen=today,
+            ))
     # 좌표가 없어 가까운 역을 못 구한 미용실
     for sid, rec in ((k, v) for b in detail_buckets.values() for k, v in b.items()):
         if not rec["nearest_stations"]:
             old = prev.get(("metro_station", search_text(rec["name"]))) or {}
-            items.append({
-                "name": rec["name"], "entity_kind": "metro_station", "owner": "metro",
-                "source_service": "hair", "context_url": f"{BASE}hair/detail.html?id={sid}",
-                "context_snippet": "좌표 없음 — 가까운 역 계산 불가", "count": 1,
-                "reason": "no_coordinates", "raw_id": sid,
-                "first_seen": old.get("first_seen") or today, "last_seen": today,
-            })
+            items.append(queue_item(
+                name=rec["name"], kind="metro_station", owner="metro",
+                context_url=f"{BASE}hair/detail.html?id={sid}",
+                snippet="좌표 없음 — 가까운 역 계산 불가", count=1,
+                reason="invalid", cause="no_coordinates",
+                first_seen=old.get("first_seen") or today, last_seen=today,
+                extra_ext={"salon_id": sid},
+            ))
     items.sort(key=lambda x: (-x["count"], x["name"]))
     queue = {
         "schema": "lets.missing_queue.v1",
         "service": "hair",
         "updated_at": now.isoformat(timespec="seconds"),
-        "metro_ledger_reachable": metro_live,
         "items": items,
+        "ext": {"metro_ledger_reachable": metro_live},
     }
     if qpath.exists():
         try:
