@@ -1,0 +1,22 @@
+{
+  "schema": "lets.ledger_index.v1",
+  "owner": "hair",
+  "updated_at": "2026-12-31T10:44:28+09:00",
+  "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
+  "source": {
+    "path": "data/salons_live.json",
+    "updated_at": "2026-12-03T10:02:10.214903+09:00",
+    "source": "dapi.kakao.com/v2/local/search/keyword"
+  },
+  "kinds": {
+    "hair_salon": {
+      "count": 540,
+      "indexed_keys": 1553,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/salon/{shard}.json",
+      "landing_template": "hair/detail.html?id={id}",
+      "detail_shard_template": "ledger/salons/{id_shard}.json",
+      "detail_shard_rule": "숫자 ID는 int(id) % 256 의 2자리 16진수, 그 외에는 이름 해시 규칙"
+    }
+  }
+}

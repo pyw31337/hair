@@ -28,10 +28,13 @@ jobs:
       - name: empty-list guard
         if: env.SKIP_COLLECT != '1'
         run: python3 scripts/check_salons_not_empty.py
+      - name: rebuild ledger (index, name/detail shards, missing queue)
+        if: env.SKIP_COLLECT != '1'
+        run: python3 scripts/build_hair_ledger.py
       - name: commit if changed
         if: env.SKIP_COLLECT != '1'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
+          git add data ledger
           git diff --cached --quiet && echo 'no changes' || (git commit -m 'data: weekly hair salon collection' && git push)
