@@ -3,7 +3,8 @@
 
 입력
   data/salons_live.json                  미용실 540곳 (카카오 로컬 수집)
-  data/reference/metro_stations.json     렛츠메트로 public/data/master-subway.json 스냅샷 (671역, 좌표)
+  렛츠메트로 ledger/geo/metro_station.json  671역 (st- ID, 좌표). 빌드 때 내려받고
+  data/reference/metro_geo_stations.json 에 마지막 성공본을 보관(내려받기 실패 시 사용)
 
 출력
   ledger/index.json                              lets.ledger_index.v1
@@ -11,7 +12,7 @@
   ledger/salons/{00..ff}.json                    ID→상세(주소·좌표·가까운 역) 상세 샤드
   data/missing-queue.json                        lets.missing_queue.v1 (렛츠메트로로 연결되지 않은 역)
 
-사용: python3 scripts/build_hair_ledger.py [--offline] [--metro-stations PATH]
+사용: python3 scripts/build_hair_ledger.py [--offline] [--metro-geo PATH]
 """
 from __future__ import annotations
 
@@ -34,6 +35,10 @@ BUCKETS = 256
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 HASH_RULE = "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex"
 METRO_INDEX_URL = BASE + "metro/ledger/index.json"
+METRO_GEO_URL = BASE + "metro/ledger/geo/metro_station.json"
+METRO_SHARD_URL = BASE + "metro/ledger/name-shards/station/{shard}.json"
+METRO_GEO_SNAPSHOT = ROOT / "data" / "reference" / "metro_geo_stations.json"
+METRO_ID_RE = re.compile(r"^st-[0-9a-f]{16}$")
 NEAR_RADIUS_M = 1500   # 이 거리 안의 역을 가까운 순으로
 MAX_NEAR = 3
 
@@ -77,6 +82,105 @@ def dump(path: Path, obj, compact=True) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def metro_station_name(name) -> str:
+    """역 이름 정규화: NFKC · 앞뒤 공백 제거 · 끝에 붙은 '역' 제거.
+    단 '서울역'처럼 이름 자체가 '역'으로 끝나고 그것이 정식 이름인 경우는 호출 쪽에서 원문을 먼저 맞춰 본다."""
+    n = unicodedata.normalize("NFKC", "" if name is None else str(name)).strip()
+    if len(n) > 1 and n.endswith("역"):
+        n = n[:-1].strip()
+    return n
+
+
+def metro_formula_id(label: str) -> str:
+    """렛츠메트로 역 ID: 'st-' + sha256('metro_station\0' + NFKC(label)) 앞 16자리."""
+    raw = unicodedata.normalize("NFKC", str(label)).strip()
+    return "st-" + hashlib.sha256(("metro_station\0" + raw).encode("utf-8")).hexdigest()[:16]
+
+
+def fetch_json(url: str, timeout: int = 10):
+    req = urllib.request.Request(url, headers={"User-Agent": "LetsHair-Ledger/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        if r.status != 200:
+            raise urllib.error.HTTPError(url, r.status, "not ok", r.headers, None)
+        return json.loads(r.read().decode("utf-8-sig"))
+
+
+def load_metro_geo(offline: bool, path: str | None):
+    """메트로 geo 원장을 읽는다. 우선순위: --metro-geo 파일 > 라이브 > 보관본."""
+    if path:
+        doc = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+        return doc, "file"
+    if not offline:
+        try:
+            doc = fetch_json(METRO_GEO_URL)
+            if isinstance(doc, dict) and doc.get("items"):
+                METRO_GEO_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+                METRO_GEO_SNAPSHOT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                return doc, "live"
+        except Exception as e:  # 네트워크 실패 → 보관본
+            print(f"metro geo live fetch failed: {e}")
+    if METRO_GEO_SNAPSHOT.exists():
+        return json.loads(METRO_GEO_SNAPSHOT.read_text(encoding="utf-8")), "snapshot"
+    return None, "unavailable"
+
+
+class MetroResolver:
+    """geo 원장의 역을 기준으로 st- ID를 확인하고, 이름 샤드로 한 번 더 확인한다."""
+
+    def __init__(self, geo_doc, metro_live: bool, offline: bool):
+        self.items = list((geo_doc or {}).get("items") or [])
+        self.metro_live = metro_live
+        self.offline = offline
+        self.by_label = {}
+        self.formula_mismatch = []
+        for it in self.items:
+            label = str(it.get("label") or "").strip()
+            sid = str(it.get("id") or "")
+            if not label:
+                continue
+            if not METRO_ID_RE.match(sid) or metro_formula_id(label) != sid:
+                self.formula_mismatch.append((sid, label))
+                continue
+            self.by_label[unicodedata.normalize("NFKC", label).strip()] = it
+        self.shard_cache = {}
+
+    def stations_for_distance(self):
+        return [it for it in self.by_label.values() if it.get("lat") is not None and it.get("lng") is not None]
+
+    def _shard(self, key: str):
+        h = shard_of(key)
+        if h not in self.shard_cache:
+            try:
+                self.shard_cache[h] = fetch_json(METRO_SHARD_URL.replace("{shard}", h))
+            except Exception:
+                self.shard_cache[h] = None
+        return self.shard_cache[h]
+
+    def resolve(self, label: str):
+        """결과: (metro_id 또는 None, 사유). 사유는 연결되면 None."""
+        raw = unicodedata.normalize("NFKC", str(label)).strip()
+        # 정식 이름(label)과 정확히 같으면 그대로, 아니면 끝의 '역'을 떼고 맞춘다.
+        key = raw if raw in self.by_label else metro_station_name(raw)
+        it = self.by_label.get(key)
+        if not self.items:
+            return None, "owner_shard_unavailable"
+        if not it:
+            return None, "not_in_metro_geo"
+        sid = it["id"]
+        if self.offline or not self.metro_live:
+            return sid, None  # 원격 확인을 생략하면 geo 원장 기준으로만 판단
+        table = self._shard(key)
+        if table is None:
+            return None, "owner_shard_unavailable"
+        rows = table.get(search_text(key)) or []
+        ids = {str(r.get("id")) for r in rows if isinstance(r, dict)}
+        if sid in ids:
+            return sid, None
+        if not rows:
+            return None, "not_found"
+        return None, "shard_mismatch"
+
+
 def metro_ledger_live(check: bool) -> bool:
     if not check:
         return False
@@ -98,14 +202,14 @@ def nearest_stations(salon, stations):
             continue
         d = haversine_m(float(lat), float(lng), float(st["lat"]), float(st["lng"]))
         dist.append((d, st))
-    dist.sort(key=lambda x: (x[0], str(x[1].get("name"))))
+    dist.sort(key=lambda x: (x[0], str(x[1].get("label"))))
     near = [(d, st) for d, st in dist if d <= NEAR_RADIUS_M][:MAX_NEAR]
     if not near and dist:
         near = dist[:1]  # 반경 밖이면 가장 가까운 역 1곳(거리 표시)
     return [
         {
-            "id": str(st.get("id") or st.get("name")),
-            "name": str(st.get("name")),
+            "id": str(st.get("id")),
+            "name": str(st.get("label")),
             "lines": list(st.get("lines") or []),
             "distance_m": int(round(d)),
         }
@@ -126,8 +230,18 @@ STANDARD_ITEM_FIELDS = {
 }
 
 
+OFFICIAL_LABELS_KEEP_YEOK = {"서울역"}
+
+
+def queue_name(kind: str, name: str) -> str:
+    n = unicodedata.normalize("NFKC", str(name)).strip()
+    if kind == "metro_station" and n not in OFFICIAL_LABELS_KEEP_YEOK:
+        n = metro_station_name(n)
+    return n
+
+
 def queue_item_id(service: str, kind: str, name: str) -> str:
-    key = f"{service}|{kind}|{unicodedata.normalize('NFKC', str(name)).strip()}"
+    key = f"{service}|{kind}|{queue_name(kind, name)}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
 
 
@@ -170,8 +284,8 @@ def load_previous_queue(path: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--offline", action="store_true", help="렛츠메트로 원장 발행 여부 원격 확인 생략(미발행으로 간주)")
-    ap.add_argument("--metro-stations", default=str(ROOT / "data" / "reference" / "metro_stations.json"))
+    ap.add_argument("--offline", action="store_true", help="원격 확인 생략(보관본 geo 원장 사용)")
+    ap.add_argument("--metro-geo", default=None, help="렛츠메트로 geo 원장 파일 경로(지정하면 내려받지 않음)")
     args = ap.parse_args()
 
     now = datetime.now(KST)
@@ -180,7 +294,12 @@ def main() -> int:
     salons = src.get("salons") or []
     if not salons:
         raise SystemExit("salons_live.json 이 비어 있어 원장을 만들지 않습니다")
-    stations = json.loads(Path(args.metro_stations).read_text(encoding="utf-8-sig"))
+    metro_live = metro_ledger_live(not args.offline)
+    geo_doc, geo_source = load_metro_geo(args.offline, args.metro_geo)
+    metro = MetroResolver(geo_doc, metro_live, args.offline)
+    stations = metro.stations_for_distance()
+    if not stations:
+        raise SystemExit("렛츠메트로 geo 원장을 읽을 수 없어 원장을 다시 만들지 않습니다")
 
     name_buckets = {f"{i:02x}": defaultdict(list) for i in range(BUCKETS)}
     detail_buckets = {f"{i:02x}": {} for i in range(BUCKETS)}
@@ -196,6 +315,9 @@ def main() -> int:
         rows.append(dict(entry))
 
     metro_refs = defaultdict(lambda: {"count": 0, "salons": []})
+    unresolved_refs = defaultdict(lambda: {"count": 0, "salons": [], "cause": ""})
+    resolve_cache = {}
+    link_stats = {"stations_linked": 0, "stations_unresolved": 0, "salons_nearest_linked": 0, "salons_nearest_unresolved": 0}
     ids = []
     for s in salons:
         sid = str(s.get("source_id") or "").strip()
@@ -212,6 +334,24 @@ def main() -> int:
             if addr:
                 add_key(addr, {"id": sid, "label": name, "hint": addr})
         near = nearest_stations(s, stations)
+        for idx_n, n in enumerate(near):
+            if n["name"] not in resolve_cache:
+                resolve_cache[n["name"]] = metro.resolve(n["name"])
+            mid, why = resolve_cache[n["name"]]
+            if mid:
+                n["id"] = mid
+                n["url"] = f"{BASE}metro/?station={mid}"
+                n["resolved"] = True
+                link_stats["stations_linked"] += 1
+            else:
+                n["resolved"] = False
+                link_stats["stations_unresolved"] += 1
+                u = unresolved_refs[n["name"]]
+                u["count"] += 1
+                u["salons"].append(sid)
+                u["cause"] = why or "not_found"
+            if idx_n == 0:
+                link_stats["salons_nearest_linked" if mid else "salons_nearest_unresolved"] += 1
         detail_buckets[id_shard(sid)][sid] = {
             "id": sid,
             "name": name,
@@ -272,27 +412,28 @@ def main() -> int:
             pass
     dump(idx_path, index_doc, compact=False)
 
-    # 미해결 큐: 가장 가까운 역이 렛츠메트로 원장으로 연결되지 않은 경우
-    metro_live = metro_ledger_live(not args.offline)
+    # 미해결 큐: 표시되는 가까운 역 중 렛츠메트로 st- ID로 연결되지 않은 역만 남긴다.
     qpath = ROOT / "data" / "missing-queue.json"
     prev = load_previous_queue(qpath)
     items = []
-    if not metro_live:
-        for st_name, ref in metro_refs.items():
-            old = prev.get(("metro_station", search_text(st_name))) or {}
-            first = ref["salons"][0]
-            items.append(queue_item(
-                name=st_name, kind="metro_station", owner="metro",
-                context_url=f"{BASE}hair/detail.html?id={first}",
-                snippet=f"미용실 {ref['count']}곳의 가장 가까운 역",
-                count=ref["count"],
-                reason="not_found", cause="owner_shard_unavailable",
-                first_seen=old.get("first_seen") or today, last_seen=today,
-            ))
+    for st_name, ref in unresolved_refs.items():
+        old = prev.get(("metro_station", search_text(st_name))) or {}
+        first = ref["salons"][0]
+        cause = ref["cause"]
+        items.append(queue_item(
+            name=st_name, kind="metro_station", owner="metro",
+            context_url=f"{BASE}hair/detail.html?id={first}",
+            snippet=f"미용실 {ref['count']}곳의 가까운 역",
+            count=ref["count"],
+            reason="not_found",
+            cause="owner_shard_unavailable" if cause == "owner_shard_unavailable" else "not_found",
+            first_seen=old.get("first_seen") or today, last_seen=today,
+            extra_ext=None if cause in ("owner_shard_unavailable", "not_found") else {"detail": cause},
+        ))
     # 좌표가 없어 가까운 역을 못 구한 미용실
     for sid, rec in ((k, v) for b in detail_buckets.values() for k, v in b.items()):
         if not rec["nearest_stations"]:
-            old = prev.get(("metro_station", search_text(rec["name"]))) or {}
+            old = prev.get(("metro_station", search_text(metro_station_name(rec["name"])))) or prev.get(("metro_station", search_text(rec["name"]))) or {}
             items.append(queue_item(
                 name=rec["name"], kind="metro_station", owner="metro",
                 context_url=f"{BASE}hair/detail.html?id={sid}",
@@ -307,7 +448,7 @@ def main() -> int:
         "service": "hair",
         "updated_at": now.isoformat(timespec="seconds"),
         "items": items,
-        "ext": {"metro_ledger_reachable": metro_live},
+        "ext": {"metro_ledger_reachable": metro_live, "metro_geo_source": geo_source},
     }
     if qpath.exists():
         try:
@@ -326,6 +467,9 @@ def main() -> int:
         "distinct_nearest_stations": len(metro_refs),
         "metro_ledger_reachable": metro_live,
         "missing_items": len(items),
+        "metro_geo_source": geo_source,
+        "metro_formula_mismatch": len(metro.formula_mismatch),
+        **link_stats,
     }, ensure_ascii=False))
     return 0
 
