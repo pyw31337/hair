@@ -1,1 +1,180 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스타일 상세 — 렛츠헤어</title><script defer src="https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230"></script><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.7}a{color:#0969da}input,button{font:inherit;padding:8px}</style></head><body><p><a href="./">렛츠헤어 홈</a> · <a href="./catalog/">카탈로그</a> · <a href="./studio.html">스튜디오</a></p><h1 id="title">스타일 상세</h1><p id="meta"></p><form id="f"><label>스타일 ID/이름 <input id="q" placeholder="예: 레이어드컷"></label> <button>상세 보기</button></form><ul id="links"></ul><script>addEventListener("DOMContentLoaded",()=>{const p=new URLSearchParams(location.search);const show=v=>{if(!v)return;document.getElementById("title").textContent=v;document.title=v+" — 렛츠헤어";document.getElementById("meta").textContent="상세 ID: "+v;const cart=window.LetsEntity?LetsEntity.url("cart_query",{name:v}):null;document.getElementById("links").innerHTML='<li><a href="./catalog/?q='+encodeURIComponent(v)+'">카탈로그에서 보기</a></li>'+(cart?'<li><a href="'+cart+'">cart에서 관련 상품 찾기</a></li>':"")+'<li><a href="https://pyw31337.github.io/people/people.html?q='+encodeURIComponent(v)+'">people에서 관련 인물 찾기</a></li>';};show(p.get("id")||p.get("name")||p.get("q"));document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=document.getElementById("q").value.trim();history.replaceState(null,"","?id="+encodeURIComponent(v));show(v);};});</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스타일 상세 — 렛츠헤어</title><script defer src="https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230"></script><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.7}a{color:#0969da}input,button{font:inherit;padding:8px}
+/* 미용실 상세 (원장 hair_salon) */
+body.salon-mode{background:#fafafa;color:#1f2328}
+.salon{overflow-wrap:break-word;word-break:keep-all}
+.salon-eyebrow{margin:20px 0 4px;font-size:13px;font-weight:700;color:#b4235a;letter-spacing:.02em}
+.salon h1{margin:0 0 6px;font-size:clamp(22px,6vw,30px);line-height:1.3}
+.salon-region{margin:0 0 18px;color:#57606a;font-size:14px}
+.salon-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.salon-card h2{margin:0 0 10px;font-size:16px;line-height:1.4}
+.salon-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:15px}
+.salon-dl dt{color:#57606a;font-size:14px}
+.salon-dl dd{margin:0;min-width:0}
+.salon-stations{list-style:none;margin:0;padding:0}
+.salon-stations li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-top:1px solid #eef0f2}
+.salon-stations li:first-child{border-top:0;padding-top:2px}
+.st-name{font-size:16px;font-weight:700}
+.st-name a.lds-entity{color:#0969da;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.st-lines{font-size:13px;color:#57606a}
+.st-dist{margin-left:auto;font-size:13px;color:#57606a;white-space:nowrap}
+.st-near{display:inline-block;font-size:12px;font-weight:700;color:#b4235a;border:1px solid #f3b6cb;border-radius:6px;padding:0 6px;line-height:1.6}
+.salon-note{margin:8px 0 0;font-size:12px;color:#6e7781}
+.salon-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.salon-actions a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #d0d7de;border-radius:10px;background:#fff;color:#1f2328;text-decoration:none;font-size:14px;font-weight:600}
+.salon-search{margin-top:22px}
+.salon-search form{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+.salon-search input{flex:1 1 180px;min-width:0;border:1px solid #d0d7de;border-radius:10px}
+.salon-search button{border:1px solid #d0d7de;border-radius:10px;background:#fff;flex:0 0 auto;white-space:nowrap}
+.salon-results{list-style:none;padding:0;margin:8px 0 0}
+.salon-results li{padding:6px 0;border-top:1px solid #eef0f2}
+@media (hover:none){.st-name a.lds-entity:hover{background:transparent}}
+.st-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;flex:1 1 auto;min-width:0}
+.salon-stations li{flex-wrap:nowrap}
+.st-dist{margin-left:0}
+@media (max-width:380px){.salon-dl{grid-template-columns:1fr;gap:2px}.salon-dl dd{margin-bottom:6px}}
+</style></head><body><p><a href="./">렛츠헤어 홈</a> · <a href="./catalog/">카탈로그</a> · <a href="./studio.html">스튜디오</a></p><div id="styleView"><h1 id="title">스타일 상세</h1><p id="meta"></p><form id="f"><label>스타일 ID/이름 <input id="q" placeholder="예: 레이어드컷"></label> <button>상세 보기</button></form><ul id="links"></ul></div><main id="salonView" class="salon" hidden></main><script>addEventListener("DOMContentLoaded",()=>{const p=new URLSearchParams(location.search);const show=v=>{if(!v)return;document.getElementById("title").textContent=v;document.title=v+" — 렛츠헤어";document.getElementById("meta").textContent="상세 ID: "+v;const cart=window.LetsEntity?LetsEntity.url("cart_query",{name:v}):null;document.getElementById("links").innerHTML='<li><a href="./catalog/?q='+encodeURIComponent(v)+'">카탈로그에서 보기</a></li>'+(cart?'<li><a href="'+cart+'">cart에서 관련 상품 찾기</a></li>':"")+'<li><a href="https://pyw31337.github.io/people/people.html?q='+encodeURIComponent(v)+'">people에서 관련 인물 찾기</a></li>';};show(p.get("id")||p.get("name")||p.get("q"));document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=document.getElementById("q").value.trim();history.replaceState(null,"","?id="+encodeURIComponent(v));show(v);};});</script>
+<script>
+/* 미용실 원장 상세: ?id=<미용실 ID> 이면 스타일 상세 대신 미용실 상세를 보여 준다.
+   상세는 ledger/salons/{ID % 256 의 2자리 16진수}.json 에서 읽는다.
+   가까운 역은 렛츠메트로 원장(metro/ledger/index.json)이 발행되어 있고 이름 샤드에서 정확히 1건일 때만 링크,
+   그 밖(미발행·404·0건·여러 건)에는 역 이름을 평문으로 둔다. */
+(function(){
+  var BASE='https://pyw31337.github.io/';
+  var METRO_INDEX=BASE+'metro/ledger/index.json';
+  var METRO_SHARD=BASE+'metro/ledger/name-shards/station/';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){s=String(s==null?'':s);if(s.normalize)s=s.normalize('NFKC');return s.toLowerCase().trim().replace(/\s+/g,' ');}
+  function shardOf(v){var s=norm(v),h=0;for(var i=0;i<s.length;){var cp=s.codePointAt(i);h=(h*31+cp)%256;i+=cp>0xffff?2:1;}var x=h.toString(16);return x.length<2?'0'+x:x;}
+  function idShard(id){id=String(id);if(/^\d+$/.test(id)){var x=(Number(id)%256).toString(16);return x.length<2?'0'+x:x;}return shardOf(id);}
+  function getJson(url){return fetch(url,{credentials:'omit'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  function dist(m){m=Number(m)||0;return m<1000?'약 '+m+'m':'약 '+(m/1000).toFixed(1)+'km';}
+  function lineLabel(l){return String(l||'').replace(/^0(\d)/,'$1');}
+
+  var metroIndexPromise=null;
+  function metroIndex(){
+    if(!metroIndexPromise)metroIndexPromise=getJson(METRO_INDEX).then(function(d){return d&&typeof d==='object'?d:null;},function(){return null;});
+    return metroIndexPromise;
+  }
+  var shardCache={};
+  function metroShard(h){
+    if(!shardCache[h])shardCache[h]=getJson(METRO_SHARD+h+'.json').then(function(d){return d;},function(){return null;});
+    return shardCache[h];
+  }
+  /* 결과: {linked:true,url} 또는 {linked:false,reason} */
+  function resolveStation(st){
+    return metroIndex().then(function(idx){
+      if(!idx)return {linked:false,reason:'owner_shard_unavailable'};
+      var kinds=idx.kinds||{};
+      var k=kinds.metro_station||kinds.station||null;
+      var tpl=(k&&k.shard_template)||'ledger/name-shards/station/{shard}.json';
+      var h=shardOf(st.name);
+      var url=tpl.indexOf('http')===0?tpl.replace('{shard}',h):BASE+'metro/'+tpl.replace(/^\//,'').replace('{shard}',h);
+      var p=shardCache[url]||(shardCache[url]=getJson(url).then(function(d){return d;},function(){return null;}));
+      return p.then(function(table){
+        if(!table)return {linked:false,reason:'owner_shard_unavailable'};
+        var rows=table[norm(st.name)];
+        if(!Array.isArray(rows)||rows.length===0)return {linked:false,reason:'not_found'};
+        if(rows.length>1)return {linked:false,reason:'ambiguous'};
+        var id=rows[0]&&rows[0].id!=null?String(rows[0].id):String(st.id||st.name);
+        /* SDK의 metro_station id 규칙은 한글 역 ID를 받지 못하므로 규격의 캐노니컬 주소를 직접 만든다. */
+        var target=null;
+        if(window.LetsEntity&&typeof LetsEntity.url==='function'){try{target=LetsEntity.url('metro_station',{id:id});}catch(e){target=null;}}
+        if(!target||!/[?&]station=/.test(target))target=BASE+'metro/?station='+encodeURIComponent(id);
+        return {linked:true,url:target+(target.indexOf('?')>=0?'&':'?')+'from=hair'};
+      });
+    });
+  }
+
+  function searchBox(){
+    return '<section class="salon-card salon-search"><h2>미용실 찾기</h2><form id="salonSearch"><label for="salonQ" style="position:absolute;left:-9999px">미용실 이름 또는 주소</label><input id="salonQ" placeholder="미용실 이름 또는 주소" autocomplete="off"><button type="submit">찾기</button></form><ul class="salon-results" id="salonResults"></ul></section>';
+  }
+  function wireSearch(root){
+    var f=root.querySelector('#salonSearch');if(!f)return;
+    f.onsubmit=function(e){
+      e.preventDefault();
+      var q=root.querySelector('#salonQ').value.trim(),out=root.querySelector('#salonResults');
+      if(!q){out.innerHTML='';return;}
+      getJson('ledger/name-shards/salon/'+shardOf(q)+'.json').then(function(t){
+        var key=norm(q),rows=(t&&t[key])||[];
+        if(!rows.length){
+          /* 정확히 같은 이름이 없으면 같은 샤드 안에서 부분 일치 */
+          Object.keys(t||{}).forEach(function(k){if(k.indexOf(key)>=0)rows=rows.concat(t[k]);});
+        }
+        var seen={};rows=rows.filter(function(r){if(seen[r.id])return false;seen[r.id]=1;return true;}).slice(0,30);
+        out.innerHTML=rows.length?rows.map(function(r){return '<li><a href="?id='+encodeURIComponent(r.id)+'">'+esc(r.label||r.id)+'</a>'+(r.hint?' <span class="st-lines">'+esc(r.hint)+'</span>':'')+'</li>';}).join(''):'<li class="st-lines">일치하는 미용실이 없습니다. 이름의 일부만 입력해 보세요.</li>';
+      },function(){out.innerHTML='<li class="st-lines">미용실 목록을 불러오지 못했습니다.</li>';});
+    };
+  }
+
+  function renderSalon(s){
+    var root=document.getElementById('salonView');
+    document.body.classList.add('salon-mode');
+    document.getElementById('styleView').hidden=true;
+    root.hidden=false;
+    document.title=s.name+' — 렛츠헤어';
+    var cat=String(s.category||'').split('>').map(function(x){return x.trim();}).filter(Boolean).slice(2).join(' · ');
+    var rows=[];
+    if(s.road_address)rows.push('<dt>도로명</dt><dd>'+esc(s.road_address)+'</dd>');
+    if(s.jibun_address)rows.push('<dt>지번</dt><dd>'+esc(s.jibun_address)+'</dd>');
+    if(s.phone)rows.push('<dt>전화</dt><dd><a href="tel:'+esc(String(s.phone).replace(/[^0-9+]/g,''))+'">'+esc(s.phone)+'</a></dd>');
+    if(cat)rows.push('<dt>분류</dt><dd>'+esc(cat)+'</dd>');
+    var near=Array.isArray(s.nearest_stations)?s.nearest_stations:[];
+    var stHtml=near.length?'<ul class="salon-stations">'+near.map(function(st,i){
+      return '<li data-station="'+esc(st.name)+'" data-station-id="'+esc(st.id)+'"><span class="st-main"><span class="st-name"><span class="st-label">'+esc(st.name)+'역</span></span>'+(i===0?'<span class="st-near">가장 가까움</span>':'')+'<span class="st-lines">'+esc((st.lines||[]).map(lineLabel).join(' · '))+'</span></span><span class="st-dist">'+esc(dist(st.distance_m))+'</span></li>';
+    }).join('')+'</ul>':'<p class="st-lines">가까운 역 정보가 없습니다.</p>';
+    var acts=[];
+    if(s.place_url)acts.push('<a href="'+esc(s.place_url)+'" target="_blank" rel="noopener">카카오맵 장소 정보</a>');
+    if(s.lat&&s.lng)acts.push('<a href="https://map.kakao.com/link/map/'+encodeURIComponent(s.name)+','+encodeURIComponent(s.lat)+','+encodeURIComponent(s.lng)+'" target="_blank" rel="noopener">지도에서 위치 보기</a>');
+    root.innerHTML='<p class="salon-eyebrow">미용실 상세</p><h1>'+esc(s.name)+'</h1><p class="salon-region">'+esc(s.region||'')+'</p>'
+      +'<section class="salon-card"><h2>매장 정보</h2><dl class="salon-dl">'+rows.join('')+'</dl></section>'
+      +(acts.length?'<div class="salon-actions">'+acts.join('')+'</div>':'')
+      +'<section class="salon-card" id="nearStations"><h2>가까운 지하철역</h2>'+stHtml+'<p class="salon-note" id="stationNote">역까지 거리는 직선거리입니다.</p></section>'
+      +searchBox();
+    wireSearch(root);
+    var linked=0,done=0;
+    near.forEach(function(st,i){
+      resolveStation(st).then(function(res){
+        var li=root.querySelectorAll('#nearStations li[data-station]')[i];
+        if(li&&res.linked){
+          var label=li.querySelector('.st-label');
+          var a=document.createElement('a');
+          a.className='lds-entity';a.href=res.url;a.target='_blank';a.rel='noopener';
+          a.dataset.letsEntity='metro_station';a.title='렛츠메트로에서 보기 (새 탭)';
+          a.textContent=label.textContent;label.parentNode.replaceChild(a,label);
+          li.dataset.linkState='linked';linked++;
+        }else if(li){li.dataset.linkState=res.reason;}
+      }).catch(function(){}).then(function(){
+        done++;
+        if(done===near.length){
+          root.dataset.metroLinked=String(linked);
+          var note=document.getElementById('stationNote');
+          if(note&&near.length&&linked===0)note.textContent='역까지 거리는 직선거리입니다. 렛츠메트로 역 원장이 준비되면 역 이름이 링크로 바뀝니다.';
+        }
+      });
+    });
+  }
+
+  function renderMissing(id,msg){
+    var root=document.getElementById('salonView');
+    document.body.classList.add('salon-mode');
+    document.getElementById('styleView').hidden=true;
+    root.hidden=false;
+    document.title='미용실을 찾을 수 없습니다 — 렛츠헤어';
+    root.innerHTML='<p class="salon-eyebrow">미용실 상세</p><h1>미용실을 찾을 수 없습니다</h1><p class="salon-region">'+esc(msg||('ID '+id+' 에 해당하는 미용실이 없습니다.'))+'</p>'+searchBox();
+    wireSearch(root);
+  }
+
+  function boot(){
+    var p=new URLSearchParams(location.search);
+    var id=(p.get('id')||'').trim();
+    var salonFlag=p.get('type')==='salon'||p.has('salon');
+    if(!/^\d{5,}$/.test(id)&&!salonFlag)return; /* 기존 스타일 상세 유지 */
+    if(!id){renderMissing('', '미용실 이름이나 주소로 찾아보세요.');return;}
+    getJson('ledger/salons/'+idShard(id)+'.json').then(function(t){
+      var s=t&&t[id];
+      if(s)renderSalon(s);else renderMissing(id);
+    },function(){renderMissing(id,'미용실 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script></body></html>
