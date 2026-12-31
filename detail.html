@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스타일 상세 — 렛츠헤어</title><script defer src="https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230"></script><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.7}a{color:#0969da}input,button{font:inherit;padding:8px}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스타일 상세 — 렛츠헤어</title><script defer src="https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261231"></script><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.7}a{color:#0969da}input,button{font:inherit;padding:8px}
 /* 미용실 상세 (원장 hair_salon) */
 body.salon-mode{background:#fafafa;color:#1f2328}
 .salon{overflow-wrap:break-word;word-break:keep-all}
@@ -36,12 +36,11 @@ body.salon-mode{background:#fafafa;color:#1f2328}
 <script>
 /* 미용실 원장 상세: ?id=<미용실 ID> 이면 스타일 상세 대신 미용실 상세를 보여 준다.
    상세는 ledger/salons/{ID % 256 의 2자리 16진수}.json 에서 읽는다.
-   가까운 역은 렛츠메트로 원장(metro/ledger/index.json)이 발행되어 있고 이름 샤드에서 정확히 1건일 때만 링크,
-   그 밖(미발행·404·0건·여러 건)에는 역 이름을 평문으로 둔다. */
+   가까운 역은 빌드 때 렛츠메트로 geo 원장(metro/ledger/geo/metro_station.json)과 이름 샤드로
+   st- ID(st- + sha256 앞 16자리)에 연결된 경우에만 SDK로 metro/?station={st-id} 링크를 건다.
+   연결되지 않은 역(resolved:false 또는 st- ID 없음)은 역 이름을 평문으로 둔다. */
 (function(){
   var BASE='https://pyw31337.github.io/';
-  var METRO_INDEX=BASE+'metro/ledger/index.json';
-  var METRO_SHARD=BASE+'metro/ledger/name-shards/station/';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function norm(s){s=String(s==null?'':s);if(s.normalize)s=s.normalize('NFKC');return s.toLowerCase().trim().replace(/\s+/g,' ');}
   function shardOf(v){var s=norm(v),h=0;for(var i=0;i<s.length;){var cp=s.codePointAt(i);h=(h*31+cp)%256;i+=cp>0xffff?2:1;}var x=h.toString(16);return x.length<2?'0'+x:x;}
@@ -50,40 +49,21 @@ body.salon-mode{background:#fafafa;color:#1f2328}
   function dist(m){m=Number(m)||0;return m<1000?'약 '+m+'m':'약 '+(m/1000).toFixed(1)+'km';}
   function lineLabel(l){return String(l||'').replace(/^0(\d)/,'$1');}
 
-  var metroIndexPromise=null;
-  function metroIndex(){
-    if(!metroIndexPromise)metroIndexPromise=getJson(METRO_INDEX).then(function(d){return d&&typeof d==='object'?d:null;},function(){return null;});
-    return metroIndexPromise;
-  }
-  var shardCache={};
-  function metroShard(h){
-    if(!shardCache[h])shardCache[h]=getJson(METRO_SHARD+h+'.json').then(function(d){return d;},function(){return null;});
-    return shardCache[h];
-  }
+  var METRO_ID_RE=/^st-[0-9a-f]{16}$/;
   /* 결과: {linked:true,url} 또는 {linked:false,reason} */
   function resolveStation(st){
-    return metroIndex().then(function(idx){
-      if(!idx)return {linked:false,reason:'owner_shard_unavailable'};
-      var kinds=idx.kinds||{};
-      var k=kinds.metro_station||kinds.station||null;
-      var tpl=(k&&k.shard_template)||'ledger/name-shards/station/{shard}.json';
-      var h=shardOf(st.name);
-      var url=tpl.indexOf('http')===0?tpl.replace('{shard}',h):BASE+'metro/'+tpl.replace(/^\//,'').replace('{shard}',h);
-      var p=shardCache[url]||(shardCache[url]=getJson(url).then(function(d){return d;},function(){return null;}));
-      return p.then(function(table){
-        if(!table)return {linked:false,reason:'owner_shard_unavailable'};
-        var rows=table[norm(st.name)];
-        if(!Array.isArray(rows)||rows.length===0)return {linked:false,reason:'not_found'};
-        if(rows.length>1)return {linked:false,reason:'ambiguous'};
-        var id=rows[0]&&rows[0].id!=null?String(rows[0].id):String(st.id||st.name);
-        /* SDK의 metro_station id 규칙은 한글 역 ID를 받지 못하므로 규격의 캐노니컬 주소를 직접 만든다. */
-        var target=null;
-        if(window.LetsEntity&&typeof LetsEntity.url==='function'){try{target=LetsEntity.url('metro_station',{id:id});}catch(e){target=null;}}
-        if(!target||!/[?&]station=/.test(target))target=BASE+'metro/?station='+encodeURIComponent(id);
-        return {linked:true,url:target+(target.indexOf('?')>=0?'&':'?')+'from=hair'};
-      });
-    });
+    var id=String(st&&st.id||'');
+    if(st&&st.resolved===false)return {linked:false,reason:'unresolved'};
+    if(!METRO_ID_RE.test(id))return {linked:false,reason:'no_metro_id'};
+    var target=null;
+    if(window.LetsEntity&&typeof LetsEntity.url==='function'){
+      try{target=LetsEntity.url('metro_station',{id:id});}catch(e){target=null;}
+    }
+    /* SDK가 아직 st- ID를 받지 못하는 경우에만 규격 템플릿으로 만든다. */
+    if(!target||target.indexOf('station='+id)<0)target=BASE+'metro/?station='+encodeURIComponent(id);
+    return {linked:true,url:target+(target.indexOf('?')>=0?'&':'?')+'from=hair'};
   }
+  function stationLabel(name){name=String(name||'');return /역$/.test(name)?name:name+'역';}
 
   function searchBox(){
     return '<section class="salon-card salon-search"><h2>미용실 찾기</h2><form id="salonSearch"><label for="salonQ" style="position:absolute;left:-9999px">미용실 이름 또는 주소</label><input id="salonQ" placeholder="미용실 이름 또는 주소" autocomplete="off"><button type="submit">찾기</button></form><ul class="salon-results" id="salonResults"></ul></section>';
@@ -120,7 +100,7 @@ body.salon-mode{background:#fafafa;color:#1f2328}
     if(cat)rows.push('<dt>분류</dt><dd>'+esc(cat)+'</dd>');
     var near=Array.isArray(s.nearest_stations)?s.nearest_stations:[];
     var stHtml=near.length?'<ul class="salon-stations">'+near.map(function(st,i){
-      return '<li data-station="'+esc(st.name)+'" data-station-id="'+esc(st.id)+'"><span class="st-main"><span class="st-name"><span class="st-label">'+esc(st.name)+'역</span></span>'+(i===0?'<span class="st-near">가장 가까움</span>':'')+'<span class="st-lines">'+esc((st.lines||[]).map(lineLabel).join(' · '))+'</span></span><span class="st-dist">'+esc(dist(st.distance_m))+'</span></li>';
+      return '<li data-station="'+esc(st.name)+'" data-station-id="'+esc(st.id)+'"><span class="st-main"><span class="st-name"><span class="st-label">'+esc(stationLabel(st.name))+'</span></span>'+(i===0?'<span class="st-near">가장 가까움</span>':'')+'<span class="st-lines">'+esc((st.lines||[]).map(lineLabel).join(' · '))+'</span></span><span class="st-dist">'+esc(dist(st.distance_m))+'</span></li>';
     }).join('')+'</ul>':'<p class="st-lines">가까운 역 정보가 없습니다.</p>';
     var acts=[];
     if(s.place_url)acts.push('<a href="'+esc(s.place_url)+'" target="_blank" rel="noopener">카카오맵 장소 정보</a>');
@@ -133,7 +113,7 @@ body.salon-mode{background:#fafafa;color:#1f2328}
     wireSearch(root);
     var linked=0,done=0;
     near.forEach(function(st,i){
-      resolveStation(st).then(function(res){
+      Promise.resolve().then(function(){return resolveStation(st);}).then(function(res){
         var li=root.querySelectorAll('#nearStations li[data-station]')[i];
         if(li&&res.linked){
           var label=li.querySelector('.st-label');
@@ -148,7 +128,7 @@ body.salon-mode{background:#fafafa;color:#1f2328}
         if(done===near.length){
           root.dataset.metroLinked=String(linked);
           var note=document.getElementById('stationNote');
-          if(note&&near.length&&linked===0)note.textContent='역까지 거리는 직선거리입니다. 렛츠메트로 역 원장이 준비되면 역 이름이 링크로 바뀝니다.';
+          if(note&&near.length&&linked<near.length)note.textContent='역까지 거리는 직선거리입니다.'+(linked===0?'':' 연결되지 않은 역은 이름으로만 표시합니다.');
         }
       });
     });
